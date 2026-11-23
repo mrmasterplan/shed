@@ -22,7 +22,30 @@ def _build():
     return m, g
 
 
+VIEWER_HELP = """\
+No OCP CAD Viewer is running. In VS Code:
+  1. Open the command palette (Cmd+Shift+P)
+  2. Run "OCP CAD Viewer: Open viewer"  (or click the OCP icon in the
+     activity bar and press the viewer button)
+  3. Run `uv run shed show` again.
+"""
+
+
+def _viewer_running(ports=range(3939, 3950)) -> bool:
+    import socket
+
+    for port in ports:
+        with socket.socket() as s:
+            s.settimeout(0.2)
+            if s.connect_ex(("127.0.0.1", port)) == 0:
+                return True
+    return False
+
+
 def show(groups: list[str]):
+    if not _viewer_running():
+        print(VIEWER_HELP, file=sys.stderr)
+        sys.exit(1)
     from ocp_vscode import show as ocp_show
 
     m, _ = _build()

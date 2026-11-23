@@ -1,0 +1,198 @@
+# Design record
+
+This document holds what is known, what has been decided (and why), what is
+only assumed, and what is still open. Update it as answers come in. The numbers
+themselves live in [src/shed/params.py](../src/shed/params.py).
+
+Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓ open
+
+---
+
+## 1. Purpose
+
+- Now: shelter, storage for tools and equipment, and occasional overnight stays
+  while saving up to build a house on the site.
+- Later: **boat shed**, once the house exists. Choices that affect the boat
+  (door width, floor strength, a clear length inside) should keep this in mind.
+
+## 2. Site
+
+- ✅ Coastal Iceland. At the highest tide the water is roughly **10 m** away.
+  Expect salt spray, strong wind and driving rain.
+- ✅ Rock lies just below the topsoil.
+- ✅ All steel is **A4 (316) stainless** because of the sea.
+- ❓ Q-SITE-1: Which way does the shed face? Where is the sea, and where do the
+  prevailing and storm winds come from?
+- ❓ Q-SITE-2: Which way does the view or path from the future house come?
+  This decides where the boat door goes.
+- ❓ Q-SITE-3: Is the ground sloping or level around the foundation?
+
+## 3. Regulations
+
+- ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
+  high.
+- ❓ Q-REG-1: Exactly how is the 2.5 m measured? From the lowest ground at the
+  wall, the average ground level, the top of the foundation, or the floor? Is
+  it the highest point (ridge) or something else?
+- ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
+  cladding), or as the inside floor area?
+- ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
+  distance to the shoreline, fire separation from the future house, or a
+  ban on sleeping in it? Write down the source (regulation section or link)
+  when found.
+
+## 4. Foundation (as built) ✅
+
+- 15 rods in **3 rows × 5**, on a regular grid **2700 × 4700 mm** centre to
+  centre (rows 1350 apart, rods within a row 1175 apart).
+- Each rod: **M20 A4 threaded rod** cast in a sonotube that goes down to the
+  rock surface. **12 mm rods** were epoxied 300 mm into holes drilled in the
+  rock and cast into the same sonotube.
+- ⚠️ Sonotube diameter 250 mm, depth 400 mm (only affects the picture).
+- ⚠️ Top of concrete is **200 mm above ground** (`GROUND_Z = -200`). This
+  number matters: it feeds straight into the height budget. ❓ Q-FND-1: Measure
+  the top of each sonotube against the ground (and against each other, for
+  level).
+- ❓ Q-FND-2: How far does each M20 rod stick up above the concrete now?
+- ❓ Q-FND-3: Damp-proof layer (e.g. EPDM strip) between concrete and timber?
+
+## 5. Floor
+
+- ✅ **100 × 100 beams, 5 m long**, one on each row of rods. The rods go
+  through them. Beams centred on the rows make the frame **2800 × 5000 mm**.
+- ✅ **Joists span between the beams** (not on top), to keep as much height as
+  possible.
+- ⚠️ Joists 45 × 95, tops flush with the beam tops, in **joist hangers**, at
+  610 mm centres. The clear span is only 1250 mm, so this is generous.
+- ⚠️ The nut and washer on each rod are **counterbored into the beam** so the
+  floor deck can sit flat on top. Rod cut off below the beam top.
+- ⚠️ Floor deck 22 mm sheets, 2440 × 1220, rows staggered.
+- ⚠️ Beams and joists pressure-treated.
+- ❓ Q-FLR-1: Floor material (plywood, OSB, boards)? Thickness? Must it
+  carry a boat on a trailer or stands later?
+- ❓ Q-FLR-2: Insulate the floor now or later? Cover the underside against
+  wind (and mice)?
+
+## 6. Walls
+
+- ⚠️ 45 × 95 studs at 600 mm centres, one bottom plate, double top plate.
+- ⚠️ Long walls (front and back) run the full 5 m. Gable walls (left and right)
+  fit between them.
+- ⚠️ Walls stand on the floor deck (platform framing).
+- ⚠️ Openings framed with king studs, jack studs, a two-ply 45 × 145 header,
+  cripples above, and for windows a sill with cripples below.
+- ⚠️ Simple corners (no extra corner studs for nailing the inside lining).
+- ❓ Q-WALL-1: Stud size and spacing?
+- ❓ Q-WALL-2: Build-up from outside in: cladding type (vertical boards,
+  corrugated steel, …), battens / air gap, wind barrier, sheathing (plywood
+  or OSB for bracing?), insulation (now or later?), vapour barrier, inside
+  lining?
+- ❓ Q-WALL-3: How should the corners be built?
+- ❓ Q-WALL-4: How is the frame braced against wind: sheathing or diagonal
+  braces?
+- ❓ Q-WALL-5: How are the walls anchored to the sill beams / rods (storm
+  uplift)?
+
+## 7. Roof
+
+- ⚠️ Placeholder: **mono-pitch**, rising from the front wall to the back
+  wall, **10°**, rafters 45 × 145 at 610 mm centres with birdsmouths on both
+  long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
+  the gable ends. 18 mm roof deck, 25 × 50 battens, corrugated steel.
+- The roof height is **solved from the height limit**: the highest point is set
+  exactly to `GROUND_Z + HEIGHT_LIMIT`, and the wall heights follow from that.
+- ❓ Q-ROOF-1: Roof shape: mono-pitch, gable (ridge along the 5 m or the 3 m),
+  hipped, flat, or other? (Your pencil sketches have this.)
+- ❓ Q-ROOF-2: Pitch?
+- ❓ Q-ROOF-3: Roofing material (corrugated steel, standing seam, membrane,
+  turf)? Its minimum pitch limits Q-ROOF-2.
+- ❓ Q-ROOF-4: Overhangs at the eaves and gable ends? Fascia and barge boards?
+  Gutters?
+- ❓ Q-ROOF-5: Rafter size? Snow load for the site?
+- ❓ Q-ROOF-6: Roof ventilation if it gets insulated later?
+- ❓ Q-ROOF-7: How are the rafters tied down (hurricane ties, screws)?
+
+## 8. Height budget
+
+This is the tightest limit in the design. With the placeholder roof (10°
+mono-pitch) and the assumed 200 mm from ground to concrete:
+
+| Item | Value |
+|---|---|
+| Highest point above ground | 2500 (at the limit) |
+| Floor deck above ground | 322 |
+| Headroom at front wall, under rafters | ~1465 |
+| Headroom at back wall, under rafters | ~1925 |
+
+Things that change it, roughly:
+- Every 10 mm less between ground and floor adds 10 mm everywhere.
+- A lower pitch evens out the front and back heights: about 50 mm per degree
+  at the low wall.
+- A thinner roof build-up (rafter + deck + battens + roofing) adds height
+  everywhere.
+- A gable roof puts the most height in the middle and less at the walls.
+- Cutting the back overhang shorter lowers the highest point.
+
+❓ Q-HGT-1: What headroom is needed? Standing at the door? Along one side to
+sleep or work? For the boat?
+
+## 9. Openings
+
+Placeholders in the model now (`pos` = centre, from the left end of the wall
+seen from outside; sizes are rough opening):
+
+| Name | Wall | pos | Width | Height | Sill |
+|---|---|---:|---:|---:|---:|
+| door | right (gable) | 1750 | 1200 | 1400 | 0 |
+| window front | front | 2500 | 900 | 500 | 700 |
+| window back | back | 1500 | 600 | 600 | 1000 |
+
+- ❓ Q-OPN-1: Door: which wall, where, how wide and how high? Single or double
+  doors? Opening outward (better against driving rain)? Is it the future boat
+  door? If so, how wide must it be for the boat?
+- ❓ Q-OPN-2: Windows: how many, which walls, sizes and sill heights? Bought
+  units (which sizes are available?) or home-made?
+- ❓ Q-OPN-3: Any other openings: vents, stovepipe, a hatch?
+
+## 10. Materials and purchasing
+
+- ⚠️ Stock lengths assumed for every section: 3000, 3600, 4200, 4800, 5400.
+- ⚠️ Saw kerf 4 mm.
+- ❓ Q-BUY-1: Supplier, and which sections and lengths do they stock? Price per
+  metre, to estimate cost?
+- ❓ Q-BUY-2: Which timber is treated and which is untreated?
+- ❓ Q-BUY-3: Should screws, nails, hangers, ties, membranes and the like be
+  listed too?
+
+## 11. Not modelled yet
+
+- Wall sheathing and cladding, membranes, insulation, inside lining
+- Fascia, barge boards, gutters
+- Trim around doors and windows, the door leaves and window units themselves
+- Hardware: joist hangers, ties, nuts, washers, screws
+- Drawings (elevations and plan views) exported as SVG/PDF for the build. A
+  first attempt was dropped for now, see the log below.
+- Cost estimate
+
+---
+
+## Decision log
+
+Newest first. Record the reasons, not only the numbers.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-11-23 | Modelling tool: build123d (Python), viewed with the VS Code OCP CAD Viewer | Code in git, scripted changes, real solids, STEP export to FreeCAD/Onshape, cut lists from the same pieces that are drawn. |
+| 2026-11-23 | Joist and rafter spacing 610 mm (sheet length / 4) | Sheet ends always land on a joist or rafter. |
+| 2026-11-23 | Nuts counterbored into the sill beams | The floor deck sits directly on the beams, so nothing can stick up. |
+| 2026-11-23 | SVG drawings dropped for now | The first attempt was slow and buggy. Revisit when the design has settled. |
+
+## Session notes
+
+Short notes on what was done and what's next, so work can be picked up later.
+
+- **2026-11-23:** Chose the tool. Built a prototype with the as-built
+  foundation and floor, and placeholder walls, roof and openings. Generated
+  cut list. **Next:** answer the open questions, starting with the height
+  rule (Q-REG-1, Q-FND-1), roof shape (Q-ROOF-1..3) and the door
+  (Q-OPN-1), because they set the overall shape.
