@@ -31,6 +31,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 - ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
   high.
+- ✅ The overall size in the model (2.8 × 5.0 m frame) looks right.
 - ❓ Q-REG-1: Exactly how is the 2.5 m measured? From the lowest ground at the
   wall, the average ground level, the top of the foundation, or the floor? Is
   it the highest point (ridge) or something else?
@@ -95,14 +96,14 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 ## 7. Roof
 
-- ⚠️ Placeholder: **mono-pitch**, rising from the front wall to the back
-  wall, **10°**, rafters 45 × 145 at 610 mm centres with birdsmouths on both
+- ✅ **Mono-pitch**, rising from the front wall to the back wall, with the
+  door in the left gable wall (looks right in the model, 2026-11-23).
+- ⚠️ **10°**, rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
   the gable ends. 18 mm roof deck, 25 × 50 battens, corrugated steel.
 - The roof height is **solved from the height limit**: the highest point is set
   exactly to `GROUND_Z + HEIGHT_LIMIT`, and the wall heights follow from that.
-- ❓ Q-ROOF-1: Roof shape: mono-pitch, gable (ridge along the 5 m or the 3 m),
-  hipped, flat, or other? (Your pencil sketches have this.)
+- ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
 - ❓ Q-ROOF-2: Pitch?
 - ❓ Q-ROOF-3: Roofing material (corrugated steel, standing seam, membrane,
   turf)? Its minimum pitch limits Q-ROOF-2.
@@ -143,7 +144,7 @@ seen from outside; sizes are rough opening):
 
 | Name | Wall | pos | Width | Height | Sill |
 |---|---|---:|---:|---:|---:|
-| door | right (gable) | 1750 | 1200 | 1400 | 0 |
+| door | left (gable) | 860 | 1200 | 1400 | 0 |
 | window front | front | 2500 | 900 | 500 | 700 |
 | window back | back | 1500 | 600 | 600 | 1000 |
 
@@ -182,6 +183,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-23 | Mono-pitch roof rising front → back. Door moved from the right to the left gable wall | Seen in the 3D view: the shape is right but was mirrored. Moving the door and flipping the slope give the same building turned 180°. Moving the door was the simpler change. |
 | 2026-11-23 | Modelling tool: build123d (Python), viewed with the VS Code OCP CAD Viewer | Code in git, scripted changes, real solids, STEP export to FreeCAD/Onshape, cut lists from the same pieces that are drawn. |
 | 2026-11-23 | Joist and rafter spacing 610 mm (sheet length / 4) | Sheet ends always land on a joist or rafter. |
 | 2026-11-23 | Nuts counterbored into the sill beams | The floor deck sits directly on the beams, so nothing can stick up. |
@@ -191,6 +193,10 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-23 (2):** Saw the model in the OCP viewer. Size and roof shape
+  confirmed. Door moved to the left gable wall. **Next:** Q-SITE-1 (how the
+  model's front, back, left and right line up with the site), then the door
+  size and the height rule.
 - **2026-11-23:** Chose the tool. Built a prototype with the as-built
   foundation and floor, and placeholder walls, roof and openings. Generated
   cut list. **Next:** answer the open questions, starting with the height

@@ -90,7 +90,7 @@ class Opening:
 
 OPENINGS: list[Opening] = [
     # ASSUMPTION: placeholders to be moved around.
-    Opening("door", "right", pos=1750, width=1200, height=1400),
+    Opening("door", "left", pos=860, width=1200, height=1400),
     Opening("window front", "front", pos=2500, width=900, height=500, sill=700),
     Opening("window back", "back", pos=1500, width=600, height=600, sill=1000),
 ]
