@@ -21,8 +21,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   Expect salt spray, strong wind and driving rain.
 - ✅ Rock lies just below the topsoil.
 - ✅ All steel is **A4 (316) stainless** because of the sea.
-- ❓ Q-SITE-1: Which way does the shed face? Where is the sea, and where do the
-  prevailing and storm winds come from?
+- ✅ Q-SITE-1: The **back wall** (the high side of the roof) faces **north,
+  towards the sea**. So front = south, right = east, left = west (right and
+  left as seen from the front). In the model, +X is east and +Y is north.
+- ❓ Q-SITE-1b: Where do the prevailing and storm winds come from?
 - ❓ Q-SITE-2: Which way does the view or path from the future house come?
   This decides where the boat door goes.
 - ❓ Q-SITE-3: Is the ground sloping or level around the foundation?
@@ -44,6 +46,23 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 ## 4. Foundation (as built) ✅
 
+- **Tube numbering (used on site):** tube 1 is front-right (south-east).
+  The count goes front to back along each line of three, and the lines go
+  from right to left (east to west). Tube 3 is back-right and tube 15 is
+  back-left (north-west). Seen from above, with north up:
+
+  ```
+          WEST                              EAST
+  north   15 ----- 12 ----- 9 ----- 6 ----- 3    back wall (sea)
+           |        |       |       |       |
+          14 ----- 11 ----- 8 ----- 5 ----- 2
+           |        |       |       |       |
+  south   13 ----- 10 ----- 7 ----- 4 ----- 1    front wall
+  ```
+
+  The model draws these numbers on the tube tops (group `labels`) and names
+  the pieces `tube-NN` and `rod-NN`. ❓ Q-FND-4: Confirm in the viewer that
+  the numbering matches the site.
 - 15 rods in **3 rows × 5**, on a regular grid **2700 × 4700 mm** centre to
   centre (rows 1350 apart, rods within a row 1175 apart).
 - Each rod: **M20 A4 threaded rod** cast in a sonotube that goes down to the
@@ -53,7 +72,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - ⚠️ Top of concrete is **200 mm above ground** (`GROUND_Z = -200`). This
   number matters: it feeds straight into the height budget. ❓ Q-FND-1: Measure
   the top of each sonotube against the ground (and against each other, for
-  level).
+  level). Give them by tube number.
 - ❓ Q-FND-2: How far does each M20 rod stick up above the concrete now?
 - ❓ Q-FND-3: Damp-proof layer (e.g. EPDM strip) between concrete and timber?
 
@@ -139,12 +158,13 @@ sleep or work? For the boat?
 
 ## 9. Openings
 
-Placeholders in the model now (`pos` = centre, from the left end of the wall
+Window positions are ✅ OK as placed (2026-11-23). The door size is still a
+placeholder. Current openings (`pos` = centre, from the left end of the wall
 seen from outside; sizes are rough opening):
 
 | Name | Wall | pos | Width | Height | Sill |
 |---|---|---:|---:|---:|---:|
-| door | left (gable) | 860 | 1200 | 1400 | 0 |
+| door | left (gable, west) | 860 | 1200 | 1400 | 0 |
 | window front | front | 2500 | 900 | 500 | 700 |
 | window back | back | 1500 | 600 | 600 | 1000 |
 
@@ -183,6 +203,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-23 | Back wall (high side) = north = sea side. Window positions accepted | Given by the owner. |
 | 2026-11-23 | Mono-pitch roof rising front → back. Door moved from the right to the left gable wall | Seen in the 3D view: the shape is right but was mirrored. Moving the door and flipping the slope give the same building turned 180°. Moving the door was the simpler change. |
 | 2026-11-23 | Modelling tool: build123d (Python), viewed with the VS Code OCP CAD Viewer | Code in git, scripted changes, real solids, STEP export to FreeCAD/Onshape, cut lists from the same pieces that are drawn. |
 | 2026-11-23 | Joist and rafter spacing 610 mm (sheet length / 4) | Sheet ends always land on a joist or rafter. |
@@ -193,6 +214,9 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-23 (3):** Orientation fixed (back = north = sea). Added the
+  site's tube numbers 1–15 to the model for checking. **Next:** confirm the
+  numbering (Q-FND-4), then give the ground height at each tube (Q-FND-1).
 - **2026-11-23 (2):** Saw the model in the OCP viewer. Size and roof shape
   confirmed. Door moved to the left gable wall. **Next:** Q-SITE-1 (how the
   model's front, back, left and right line up with the site), then the door

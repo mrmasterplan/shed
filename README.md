@@ -67,9 +67,12 @@ to measure or edit the model by hand there.
 - **Origin** is the outer corner of the sill beams at the front-left, seen from
   outside the front wall. **X** runs along the 5 m length, **Y** across the
   2.8 m width (front wall at y = 0, back wall at y = 2800), **Z** is up.
+  On site: **back = north = sea side**, so +X points east and +Y points north.
 - **z = 0** is the top of the concrete sonotubes, which is the underside of the
   sill beams. The ground level is the parameter `GROUND_Z`.
-- The walls are named `front`, `right`, `back`, `left`, going round the
+- The sonotubes are numbered 1–15 as on site (see docs/DESIGN.md §4).
+  `uv run shed show foundation labels` shows just the tubes with their numbers.
+- The walls are named `front` (south), `right` (east), `back` (north), `left` (west), going round the
   building anticlockwise when seen from above. An opening's `pos` is measured
   from the **left end of the wall as seen from outside** to the centre of the
   opening.
