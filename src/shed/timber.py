@@ -33,6 +33,7 @@ COLORS = {
     "treated": "#9bae7a",  # pressure treated (sill, joists)
     "sheet": "#e6cf9c",
     "roofing": "#5b6770",
+    "label": "#d62728",
 }
 
 

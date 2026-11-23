@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable
 
-from build123d import Align, Box, Keep, Location, Plane, Vector
+from build123d import Align, Box, FontStyle, Keep, Location, Plane, Text, Vector, extrude
 
 from . import params as P
 from .timber import Model
@@ -86,23 +86,43 @@ def tiles(x0, x1, y0, y1, L, W, stagger=True):
 # --------------------------------------------------------------------------
 # Foundation & floor
 # --------------------------------------------------------------------------
+def tube_number(i: int, j: int) -> int:
+    """Site numbering of the sonotubes (used when digging and casting).
+
+    i: index along X (0 = west/left end), j: index along Y (0 = front/south).
+    Tube 1 is front-right (south-east). Numbers run front to back within each
+    line of three, and the lines go from right (east) to left (west), so
+    tube 3 is back-right and tube 15 is back-left (north-west).
+    """
+    return (P.ROD_COLS - 1 - i) * P.ROD_ROWS + j + 1
+
+
 def rod_positions():
+    """Yield (number, x, y) for every rod / sonotube, in site-number order."""
+    pts = []
     for j in range(P.ROD_ROWS):
         y = P.SILL[0] / 2 + j * P.ROD_SPAN_Y / (P.ROD_ROWS - 1)
         for i in range(P.ROD_COLS):
             x = P.ROD_X0 + i * P.ROD_SPAN_X / (P.ROD_COLS - 1)
-            yield x, y
+            pts.append((tube_number(i, j), x, y))
+    return sorted(pts)
 
 
 def foundation(m: Model):
-    for x, y in rod_positions():
-        m.cylinder("foundation/sonotube", x, y, -P.SONOTUBE_DEPTH, 0, P.SONOTUBE_DIAMETER, "concrete")
-        m.cylinder("foundation/rod", x, y, -P.SONOTUBE_DEPTH, P.ROD_STICKOUT, P.ROD_DIAMETER, "steel")
+    for n, x, y in rod_positions():
+        m.cylinder("foundation/sonotube", x, y, -P.SONOTUBE_DEPTH, 0, P.SONOTUBE_DIAMETER,
+                   "concrete", name=f"tube-{n:02d}")
+        m.cylinder("foundation/rod", x, y, -P.SONOTUBE_DEPTH, P.ROD_STICKOUT, P.ROD_DIAMETER,
+                   "steel", name=f"rod-{n:02d}")
+        # number on top of the tube, readable from the front (south)
+        label = Text(str(n), 110, font_style=FontStyle.BOLD)
+        label = extrude(label, 10)
+        m.solid("labels/tube", Location((x, y, 0)) * label, "label", name=f"label-{n:02d}")
 
 
 def floor(m: Model, g: Geometry):
     w, h = P.SILL
-    rows = sorted({y for _, y in rod_positions()})
+    rows = sorted({y for _, _, y in rod_positions()})
     for y in rows:
         m.block("floor/sill", 0, P.LENGTH, y - w / 2, y + w / 2, 0, h, material="treated",
                 note=f"drill Ø{P.ROD_DIAMETER + 2} at rods, counterbore for washer+nut")
