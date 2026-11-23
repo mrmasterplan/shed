@@ -1,0 +1,299 @@
+"""Builds the shed, piece by piece. See params.py for the coordinate system."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Callable
+
+from build123d import Align, Box, Keep, Location, Plane, Vector
+
+from . import params as P
+from .timber import Model
+
+T = P.STUD[1]  # wall thickness (framing)
+PLY = P.STUD[0]  # thickness of one 45 mm ply
+
+
+# --------------------------------------------------------------------------
+# Derived geometry
+# --------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Geometry:
+    deck_top: float  # top of floor deck
+    tan: float
+    cos: float
+    y_start: float  # rafter tail (front, plumb cut)
+    y_end: float  # rafter top end (back, plumb cut)
+    z0: float  # rafter underside at y = 0
+
+    def z_under(self, y: float) -> float:
+        """Underside of the rafters at global y."""
+        return self.z0 + y * self.tan
+
+    @property
+    def birdsmouth(self) -> float:
+        return T * self.tan
+
+    @property
+    def front_top(self) -> float:  # top of front wall plates (global z)
+        return self.z_under(0) + self.birdsmouth
+
+    @property
+    def back_top(self) -> float:
+        return self.z_under(P.WIDTH - T) + self.birdsmouth
+
+
+def geometry() -> Geometry:
+    th = math.radians(P.ROOF_PITCH)
+    tan, cos = math.tan(th), math.cos(th)
+    deck_top = P.SILL[1] + P.FLOOR_SHEET[2]
+    y_start, y_end = -P.EAVE_OVERHANG, P.WIDTH + P.BACK_OVERHANG
+    above_rafter = P.ROOF_DECK_SHEET[2] + P.BATTEN[1] + P.ROOFING_THICKNESS
+    # highest point = top back corner of the roofing
+    top = P.GROUND_Z + P.HEIGHT_LIMIT
+    z0 = top - (y_end * tan + P.RAFTER[1] / cos + above_rafter * cos)
+    return Geometry(deck_top, tan, cos, y_start, y_end, z0)
+
+
+def layout(start: float, end: float, spacing: float, origin: float = 0.0) -> list[float]:
+    """Centre lines on a regular grid (origin + k*spacing) strictly inside (start, end)."""
+    k = math.floor((start - origin) / spacing) + 1
+    out = []
+    while (c := origin + k * spacing) < end:
+        out.append(c)
+        k += 1
+    return out
+
+
+def tiles(x0, x1, y0, y1, L, W, stagger=True):
+    """Rectangles covering [x0,x1]x[y0,y1] with sheets of L x W, rows along x."""
+    out = []
+    row, y = 0, y0
+    while y < y1 - 1:
+        off = (L / 2) if (stagger and row % 2) else 0
+        x = x0 - off
+        while x < x1 - 1:
+            a, b = max(x, x0), min(x + L, x1)
+            if b - a > 1:
+                out.append((a, b, y, min(y + W, y1)))
+            x += L
+        y += W
+        row += 1
+    return out
+
+
+# --------------------------------------------------------------------------
+# Foundation & floor
+# --------------------------------------------------------------------------
+def rod_positions():
+    for j in range(P.ROD_ROWS):
+        y = P.SILL[0] / 2 + j * P.ROD_SPAN_Y / (P.ROD_ROWS - 1)
+        for i in range(P.ROD_COLS):
+            x = P.ROD_X0 + i * P.ROD_SPAN_X / (P.ROD_COLS - 1)
+            yield x, y
+
+
+def foundation(m: Model):
+    for x, y in rod_positions():
+        m.cylinder("foundation/sonotube", x, y, -P.SONOTUBE_DEPTH, 0, P.SONOTUBE_DIAMETER, "concrete")
+        m.cylinder("foundation/rod", x, y, -P.SONOTUBE_DEPTH, P.ROD_STICKOUT, P.ROD_DIAMETER, "steel")
+
+
+def floor(m: Model, g: Geometry):
+    w, h = P.SILL
+    rows = sorted({y for _, y in rod_positions()})
+    for y in rows:
+        m.block("floor/sill", 0, P.LENGTH, y - w / 2, y + w / 2, 0, h, material="treated",
+                note=f"drill Ø{P.ROD_DIAMETER + 2} at rods, counterbore for washer+nut")
+    jt, jh = P.JOIST
+    xs = [0] + [c - jt / 2 for c in layout(jt, P.LENGTH - jt, P.JOIST_SPACING)] + [P.LENGTH - jt]
+    for ya, yb in zip(rows, rows[1:]):
+        for x in xs:
+            m.block("floor/joist", x, x + jt, ya + w / 2, yb - w / 2, h - jh, h, material="treated",
+                    note="joist hangers both ends")
+    for a, b, c, d in tiles(0, P.LENGTH, 0, P.WIDTH, *P.FLOOR_SHEET[:2]):
+        m.sheet("floor/deck", a, b, c, d, h, P.FLOOR_SHEET[2])
+
+
+# --------------------------------------------------------------------------
+# Walls
+# --------------------------------------------------------------------------
+@dataclass
+class Wall:
+    name: str
+    origin: tuple[float, float]
+    direction: tuple[float, float]
+    length: float
+    top: Callable[[float], float]  # local s -> top of top plates (global z)
+
+    @property
+    def loc(self) -> Location:
+        ox, oy = self.origin
+        dx, dy = self.direction
+        return Location(Plane(origin=(ox, oy, 0), x_dir=(dx, dy, 0), z_dir=(0, 0, 1)))
+
+
+def walls(g: Geometry) -> list[Wall]:
+    L, W = P.LENGTH, P.WIDTH
+    return [
+        Wall("front", (0, 0), (1, 0), L, lambda s: g.front_top),
+        Wall("right", (L, T), (0, 1), W - 2 * T, lambda s: g.z_under(T + s)),
+        Wall("back", (L, W), (-1, 0), L, lambda s: g.back_top),
+        Wall("left", (0, W - T), (0, -1), W - 2 * T, lambda s: g.z_under(W - T - s)),
+    ]
+
+
+def wall(m: Model, w: Wall, g: Geometry):
+    grp = f"wall-{w.name}"
+    L = w.length
+    z_bot = g.deck_top
+    slope = (w.top(L) - w.top(0)) / L
+    vplate = PLY * math.sqrt(1 + slope**2)  # vertical thickness of one sloped plate
+
+    def under_plates(s: float) -> float:
+        return w.top(s) - P.TOP_PLATES * vplate
+
+    # plane of the underside of the top plates, for trimming members
+    top_plane = Plane(origin=(0, 0, under_plates(0)), z_dir=(-slope, 0, 1))
+    trim_top = [(top_plane, Keep.BOTTOM)]
+
+    def vertical(s0, z0, z1, part="stud"):
+        """A vertical member at s0..s0+45, from z0 up to z1 (inf = up to the plates)."""
+        lo, hi = sorted((under_plates(s0), under_plates(s0 + PLY)))
+        trims = ()
+        if z1 >= lo - 1e-6:
+            z1 = hi
+            if hi - lo > 1e-6:
+                trims = trim_top
+        if z1 - z0 < 60:  # too short to be worth a cripple; use blocking
+            return
+        m.block(f"{grp}/{part}", s0, s0 + PLY, 0, T, z0, z1, axis="z", trims=trims)
+
+    with m.at(w.loc):
+        openings = [o for o in P.OPENINGS if o.wall == w.name]
+        cut_bottom = []
+        blocked = []
+        for o in openings:
+            a, b = o.pos - o.width / 2, o.pos + o.width / 2
+            if a - 2 * PLY < 0 or b + 2 * PLY > L:
+                m.warnings.append(f"{o.name}: does not fit in {w.name} wall (needs king+jack studs)")
+            ro_bot = z_bot + (o.sill if o.sill else 0)
+            ro_top = z_bot + o.sill + o.height
+            hdr_h = P.HEADER[1]
+            room = min(under_plates(a - PLY), under_plates(b + PLY)) - ro_top
+            if room < hdr_h:
+                m.warnings.append(
+                    f"{o.name}: only {room:.0f} mm between opening and top plates, "
+                    f"header needs {hdr_h} – lower the opening by {hdr_h - room:.0f} mm"
+                )
+            # header plies
+            for k in range(P.HEADER_PLIES):
+                m.block(f"{grp}/header", a - PLY, b + PLY, k * PLY, (k + 1) * PLY,
+                        ro_top, ro_top + hdr_h, name=None,
+                        trims=trim_top if abs(slope) > 1e-9 else ())
+            # jack + king studs
+            for s in (a - PLY, b):
+                vertical(s, z_bot + PLY, ro_top, part="jack")
+            for s in (a - 2 * PLY, b + PLY):
+                vertical(s, z_bot + PLY, math.inf, part="king")
+            # cripples above header
+            for c in layout(a - PLY, b + PLY - PLY, P.STUD_SPACING):
+                vertical(c - PLY / 2, ro_top + hdr_h, math.inf, part="cripple")
+            if o.sill:  # window: sill + cripples below
+                m.block(f"{grp}/sill", a, b, 0, T, ro_bot - PLY, ro_bot)
+                for c in layout(a, b - PLY, P.STUD_SPACING):
+                    vertical(c - PLY / 2, z_bot + PLY, ro_bot - PLY, part="cripple")
+            else:
+                cut_bottom.append((a, b))
+            blocked.append((a - 2 * PLY, b + 2 * PLY))
+
+        # bottom plate, split at door openings
+        s = 0.0
+        for a, b in sorted(cut_bottom) + [(L, L)]:
+            if a - s > 1:
+                m.block(f"{grp}/bottom-plate", s, a, 0, T, z_bot, z_bot + PLY)
+            s = b
+
+        # top plates (sloped on gable walls), plumb cut at the ends
+        ends = [(Plane(origin=(0, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
+                (Plane(origin=(L, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)]
+        for k in range(P.TOP_PLATES):
+            dz = k * vplate
+            m.stick(f"{grp}/top-plate", (0, T / 2, w.top(0) - dz), (L, T / 2, w.top(L) - dz),
+                    (T, PLY), align_z=Align.MAX, extend=100, trims=ends)
+
+        # regular studs: end studs + layout
+        studs = [0.0, L - PLY] + [c - PLY / 2 for c in layout(PLY, L - PLY, P.STUD_SPACING)]
+        for s in studs:
+            if any(a - PLY < s < b for a, b in blocked):
+                continue
+            vertical(s, z_bot + PLY, math.inf)
+
+
+# --------------------------------------------------------------------------
+# Roof
+# --------------------------------------------------------------------------
+def roof(m: Model, g: Geometry):
+    rt, rh = P.RAFTER
+    big = 10_000
+    # wall top plates as cutters for the birdsmouths
+    seats = [
+        Location((-big / 2, 0, g.front_top - big)) * Box(2 * big, T, big, align=(Align.MIN,) * 3),
+        Location((-big / 2, P.WIDTH - T, g.back_top - big)) * Box(2 * big, T, big, align=(Align.MIN,) * 3),
+    ]
+    plumb = [(Plane(origin=(0, g.y_start, 0), z_dir=(0, 1, 0)), Keep.TOP),
+             (Plane(origin=(0, g.y_end, 0), z_dir=(0, 1, 0)), Keep.BOTTOM)]
+    x0 = -P.GABLE_OVERHANG
+    xs = [0] + [c - rt / 2 for c in layout(rt, P.LENGTH - rt, P.RAFTER_SPACING, origin=x0)] + [P.LENGTH - rt]
+    for x in xs:
+        p0 = (x + rt / 2, g.y_start, g.z_under(g.y_start))
+        p1 = (x + rt / 2, g.y_end, g.z_under(g.y_end))
+        m.stick("roof/rafter", p0, p1, (rt, rh), align_z=Align.MIN, extend=200, trims=plumb,
+                note=f"birdsmouth {g.birdsmouth:.0f} deep").cut(*seats)
+
+    # sloped frame on top of the rafters: x along building, y up the slope
+    slope_len = (g.y_end - g.y_start) / g.cos
+    z_top = g.z_under(g.y_start) + rh / g.cos
+    loc = Location((x0, g.y_start, z_top), (math.degrees(math.atan(g.tan)), 0, 0))
+    Lr = P.LENGTH + 2 * P.GABLE_OVERHANG
+    dt = P.ROOF_DECK_SHEET[2]
+    bw, bh = P.BATTEN
+    with m.at(loc):
+        for a, b, c, d in tiles(0, Lr, 0, slope_len, *P.ROOF_DECK_SHEET[:2]):
+            m.sheet("roof/deck", a, b, c, d, 0, dt)
+        ys = [0.0] + layout(0, slope_len - bw, P.BATTEN_SPACING) + [slope_len - bw]
+        for y in ys:
+            m.block("roof/batten", 0, Lr, y, y + bw, dt, dt + bh)
+        m.solid("roof/roofing",
+                Location((0, 0, dt + bh)) * Box(Lr, slope_len, P.ROOFING_THICKNESS, align=(Align.MIN,) * 3),
+                "roofing", name="roofing", note=f"{Lr * slope_len / 1e6:.1f} m²")
+
+
+# --------------------------------------------------------------------------
+def build() -> tuple[Model, Geometry]:
+    m = Model()
+    g = geometry()
+    foundation(m)
+    floor(m, g)
+    for w in walls(g):
+        wall(m, w, g)
+    roof(m, g)
+    return m, g
+
+
+def summary(m: Model, g: Geometry) -> str:
+    bb = m.to_compound().bounding_box()
+    rows = [
+        ("Footprint (sill beams)", f"{P.LENGTH} x {P.WIDTH} mm = {P.LENGTH * P.WIDTH / 1e6:.2f} m²"),
+        ("Highest point above ground", f"{bb.max.Z - P.GROUND_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
+        ("Floor deck above ground", f"{g.deck_top - P.GROUND_Z:.0f} mm"),
+        ("Roof pitch", f"{P.ROOF_PITCH}°"),
+        ("Headroom at front wall (inside)", f"{g.z_under(T) - g.deck_top:.0f} mm under rafters"),
+        ("Headroom at back wall (inside)", f"{g.z_under(P.WIDTH - T) - g.deck_top:.0f} mm under rafters"),
+        ("Birdsmouth depth", f"{g.birdsmouth:.0f} mm"),
+    ]
+    out = ["## Key dimensions", "", "| | |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows]
+    if m.warnings:
+        out += ["", "## Warnings", ""] + [f"- {w}" for w in m.warnings]
+    return "\n".join(out) + "\n"

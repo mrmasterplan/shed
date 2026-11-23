@@ -1,0 +1,19 @@
+[project]
+name = "shed"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Simon Heisterkamp", email = "simon@heisterkamp.dk" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "build123d>=0.13.0",
+    "ocp-vscode>=4.3.0",
+]
+
+[project.scripts]
+shed = "shed:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
