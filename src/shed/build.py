@@ -181,8 +181,12 @@ def floor(m: Model, g: Geometry):
             axis="y", material="treated", name="threshold-beam",
             note=f"under the sills across tubes 13-15; drill Ø{P.ROD_DIAMETER + 2} at rods")
     jt, jh = P.JOIST
-    xs = [0] + [c - jt / 2 for c in layout(jt, P.LENGTH - jt, P.JOIST_SPACING)] + [P.LENGTH - jt]
+    west = P.WEST_END_JOISTS * jt
+    xs = [c - jt / 2 for c in layout(west, P.LENGTH - jt, P.JOIST_SPACING)] + [P.LENGTH - jt]
     for ya, yb in zip(rows, rows[1:]):
+        for k in range(P.WEST_END_JOISTS):
+            m.block("floor/joist", k * jt, (k + 1) * jt, ya + w / 2, yb - w / 2, h - jh, h,
+                    material="treated", note="west end: on the threshold beam, 5 mm packers")
         for x in xs:
             m.block("floor/joist", x, x + jt, ya + w / 2, yb - w / 2, h - jh, h, material="treated",
                     note="joist hangers both ends")
@@ -402,6 +406,9 @@ def summary(m: Model, g: Geometry) -> str:
     bb = m.to_compound().bounding_box()
     rows = [
         ("Footprint (sill beams)", f"{P.LENGTH} x {P.WIDTH} mm = {P.LENGTH * P.WIDTH / 1e6:.2f} m²"),
+        ("Outside, incl. {} mm cladding".format(P.CLADDING), "{:.0f} x {:.0f} mm = {:.2f} m² (limit 5000 x 3000)".format(
+            P.LENGTH + 2 * P.CLADDING, P.WIDTH + 2 * P.CLADDING,
+            (P.LENGTH + 2 * P.CLADDING) * (P.WIDTH + 2 * P.CLADDING) / 1e6)),
         ("Highest point above underside of sill beams", f"{bb.max.Z - P.HEIGHT_REF_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
         ("Measured ground at the tubes", "{:.0f} (tube {}) to {:.0f} (tube {}) mm".format(
             *max(((t.ground, n) for n, t in tubes().items())),

@@ -36,11 +36,16 @@ GROUND_MARGIN = 2000  # how far the ground surface is drawn past the tubes
 # Sill beams (10x10 on each row of rods)
 # --------------------------------------------------------------------------
 SILL = (100, 100)  # width (Y) x height (Z)
-LENGTH = 5000  # sill beam length = building length
+# The rods sit at the ends of the beams, so the beam frame is the rod grid
+# plus one beam width: 4800 x 2800.
+LENGTH = ROD_SPAN_X + SILL[0]  # 4800
 # Sill beams are centred on the rod rows, so the building is
 # ROD_SPAN_Y + one beam width wide.
 WIDTH = ROD_SPAN_Y + SILL[0]  # 2800
-ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 150: beam overhang past the end rods
+ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 50: rods centred in the beam ends
+# Budget for cladding and weather protection on every outside face. Outside
+# size = 4900 x 2900, i.e. 100 mm inside the 5 x 3 m limit each way.
+CLADDING = 50
 
 # --------------------------------------------------------------------------
 # Floor
@@ -49,6 +54,10 @@ ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 150: beam overhang past the end rods
 # (cast 10 cm lower to make room). Carries the wide door's threshold and the ramp.
 THRESHOLD_BEAM = (100, 100)  # along X x height
 THRESHOLD_LENGTH = WIDTH  # ASSUMPTION: flush with the outside of the sills
+# The west end joist is doubled under the door threshold and rests on the
+# threshold beam (no hangers). ASSUMPTION: 5 mm packers between them, since the
+# joists are 95 high and their tops are flush with the 100 high sills.
+WEST_END_JOISTS = 2
 
 JOIST = (45, 95)  # hung between sill beams, top flush with beam tops
 FLOOR_SHEET = (2440, 1220, 22)  # length, width, thickness (plywood / OSB)

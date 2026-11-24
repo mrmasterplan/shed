@@ -33,7 +33,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 - ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
   high.
-- ✅ The overall size in the model (2.8 × 5.0 m frame) looks right.
+- ✅ **Size:** beam frame **4800 × 2800**. With 50 mm budgeted for cladding
+  and weather protection on every face, the outside is **4900 × 2900**,
+  100 mm inside the 5 × 3 m limit each way (14.2 m²).
 - ✅ Q-REG-1: **The 2.5 m is measured from the underside of the main sill
   beams (model z = 0) to the highest point of the building.** (Decision
   2026-11-24.) Background: a builder said sheds like this are normally only
@@ -43,7 +45,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   480 mm at tube 15), so measured from the ground the shed is taller than
   2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
-  cladding), or as the inside floor area?
+  cladding), or as the inside floor area? Note that the roof overhangs
+  (250 front, 150 back, 100 at the gables) make the roof larger than the
+  walls (about 5.0 × 3.2 m in plan).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
   distance to the shoreline, fire separation from the future house, or a
   ban on sleeping in it? Write down the source (regulation section or link)
@@ -127,8 +131,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - ⚠️ Length 2800, flush with the outside of the sills. Could be longer if
     the ramp needs it.
 
-- ✅ **100 × 100 beams, 5 m long**, one on each row of rods. The rods go
-  through them. Beams centred on the rows make the frame **2800 × 5000 mm**.
+- ✅ **100 × 100 beams, 4.8 m long**, one on each row of rods. The rods go
+  through the beams 50 mm from each end (rod grid 4700 × 2700 + one beam
+  width), so the frame is **4800 × 2800 mm**. (Corrected 2026-11-24: an
+  earlier version had the beams 5 m long, overhanging the end rods by 150.)
 - ✅ **Joists span between the beams** (not on top), to keep as much height as
   possible.
 - ⚠️ Joists 45 × 95, tops flush with the beam tops, in **joist hangers**, at
@@ -137,12 +143,12 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   floor deck can sit flat on top. Rod cut off below the beam top.
 - ⚠️ Floor deck 22 mm sheets, 2440 × 1220, rows staggered.
 - ⚠️ Beams and joists pressure-treated.
-- ✅ West end: the end joist is doubled under the door threshold and rests
-  on the threshold beam below the sills instead of hanging in hangers.
-  ❓ Q-FLR-3: In the model the threshold beam is centred on tubes 13–15
-  (x = 100–200) and the end joists sit at the very end (x = 0–90), so they
-  don't overlap, and the 95 mm joists stop 5 mm above the beam. Where
-  exactly do the double end joist and the beam sit?
+- ✅ West end: the end joist is **doubled** (x = 0–90) under the door
+  threshold and **rests on the threshold beam** (x = 0–100, under the
+  sills) instead of hanging in hangers. The west gable wall stands right
+  above the threshold beam.
+  - ⚠️ The joists are 95 high with tops flush with the 100 high sills, so
+    the model assumes 5 mm packers between them and the threshold beam.
 - ❓ Q-FLR-1: Floor material (plywood, OSB, boards)? Thickness? Must it
   carry a boat on a trailer or stands later?
 - ❓ Q-FLR-2: Insulate the floor now or later? Cover the underside against
@@ -151,7 +157,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 ## 6. Walls
 
 - ⚠️ 45 × 95 studs at 600 mm centres, one bottom plate, double top plate.
-- ⚠️ Long walls (front and back) run the full 5 m. Gable walls (left and right)
+- ⚠️ Long walls (front and back) run the full 4.8 m. Gable walls (left and right)
   fit between them.
 - ⚠️ Walls stand on the floor deck (platform framing).
 - ⚠️ Openings framed with king studs, jack studs, a two-ply 45 × 145 header,
@@ -346,6 +352,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | Frame 4800 × 2800 (rods 50 mm from the beam ends); 50 mm cladding budget → 4900 × 2900 outside. West end joist doubled, resting on the threshold beam | The owner's original plan, corrected in the model. Keeps 100 mm margin to the 5 × 3 m limit. The gable wall stands over the threshold beam, which carries the end joists where there's no room for hangers. |
 | 2026-11-24 | West door: BYKO 150×200 double door against the back corner; floor deck cut out under it; single top plate and no header on the west wall. Model pitch set to 3° (suggested) | Gains 67 mm so the 2 m door fits under a low roof. The west gable wall carries no roof load. |
 | 2026-11-24 | Green roof, 30–50 mm soil, an edge level with the soil; plants don't count towards the height | The owner's choice. Corrugated steel and battens removed from the model. |
 | 2026-11-24 | Height limit (2.5 m) measured from the underside of the main sill beams | The owner's reading of the rule, backed up by a builder: sheds like this are rarely challenged unless a neighbour complains. Gains 200 mm of headroom compared with the earlier assumed reference. |
@@ -362,6 +369,9 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (7):** Corrected the frame to 4800 × 2800 (it was
+  5000 × 2800). Doubled the west end joist on the threshold beam. **Next:**
+  confirm the 5 mm packers, the pitch, Q-FND-1b.
 - **2026-11-24 (6):** Modelled the BYKO door with the floor cut and a
   single plate; pitch set to 3° (fits up to ~4.2°). **Next:** confirm the
   pitch, the threshold support (Q-OPN-1c), and Q-FND-1b.

@@ -1,6 +1,6 @@
 # Shed
 
-A parametric 3D model of a 3 × 5 m timber shed on a coastal site in Iceland,
+A parametric 3D model of a timber shed (4.8 × 2.8 m frame, inside the 3 × 5 m limit) on a coastal site in Iceland,
 built down to each piece of timber. The model is used to decide where doors and
 windows go, to work out the framing around them and the roof, and to produce a
 cut list and shopping list.
@@ -65,7 +65,7 @@ to measure or edit the model by hand there.
 
 - Units are **millimetres** and **degrees**.
 - **Origin** is the outer corner of the sill beams at the front-left, seen from
-  outside the front wall. **X** runs along the 5 m length, **Y** across the
+  outside the front wall. **X** runs along the 4.8 m length, **Y** across the
   2.8 m width (front wall at y = 0, back wall at y = 2800), **Z** is up.
   On site: **back = north = sea side**, so +X points east and +Y points north.
 - **z = 0** is the top of the concrete sonotubes, which is the underside of the
