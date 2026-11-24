@@ -36,6 +36,9 @@ COLORS = {
     "membrane": "#2b2b2b",
     "soil": "#5d7a2e",
     "label": "#d62728",
+    "door": "#e8d9a8",
+    "hardwood": "#8b5a2b",
+    "glass": ("#a8d8ea", 0.4),
     "ground": ("#5c3a1e", 0.25),
 }
 

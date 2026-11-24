@@ -119,16 +119,22 @@ class Opening:
     # True: the floor deck is cut out and the opening starts on the beams /
     # rim joist (z = top of sill beams) instead of on the deck.
     floor_cut: bool = False
+    # Bought unit to draw in the opening (see doors.py), or None.
+    unit: str | None = None
 
 
 OPENINGS: list[Opening] = [
     # BYKO / Palmako double door, rough opening 150 x 200, against the back
     # (north) end of the west wall with one stud between it and the corner.
     Opening("door", "left", pos=45 + 1500 / 2, width=1500, height=2000,
-            header=False, floor_cut=True),
+            header=False, floor_cut=True, unit="byko-double"),
     Opening("window front", "front", pos=2500, width=900, height=500, sill=700),
     Opening("window back", "back", pos=1500, width=600, height=600, sill=1000),
 ]
+
+# Door leaves' opening angle in degrees, (left, right) seen from outside. The
+# door opens outwards; the right (south) leaf is the active one.
+DOOR_OPEN = (0, 0)
 
 # --------------------------------------------------------------------------
 # Purchasing

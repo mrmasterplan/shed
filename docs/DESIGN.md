@@ -310,6 +310,19 @@ seen from outside; sizes are rough opening):
   - In the model: rough opening y = 1160–2660 (s = 45–1545 from the back
     corner), one full-height stud each side, and the bottom plate and floor
     deck cut out across the opening.
+  - **Drawn in the model** (group `door`, `src/shed/doors.py`):
+    - glulam frame 44 × 105 (1470 × 1970) and a hardwood threshold 28 × 95
+      (from the maker's build-up drawing)
+    - two equal 60 mm leaves (10 ply + 40 EPS + 10 ply), with three hinges
+      each on the outside face
+    - a window in each leaf with 2 × 3 panes, about 415 × 650, its top about
+      225 below the top of the frame (⚠️ scaled from the product photo)
+    - a handle on the right leaf
+    - ⚠️ The frame is set 10 mm proud of the outer face of the framing (into
+      the 50 mm cladding zone). The threshold sits on the beams, 6 mm above
+      the floor deck.
+    - `DOOR_OPEN = (left, right)` in params.py swings the leaves open (in
+      degrees) to check clearances, e.g. against the ramp.
   - ✅ The door **opens outwards**. The **right leaf seen from outside (the
     south leaf, towards the middle of the shed) opens first**, which is the
     convenient side.
@@ -369,6 +382,8 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (8):** Drew the BYKO door in the model from the product
+  photo and build-up drawing, with leaves that can be swung open.
 - **2026-11-24 (7):** Corrected the frame to 4800 × 2800 (it was
   5000 × 2800). Doubled the west end joist on the threshold beam. **Next:**
   confirm the 5 mm packers, the pitch, Q-FND-1b.

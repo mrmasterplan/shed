@@ -11,6 +11,7 @@ from build123d import (
 )
 
 from . import params as P
+from .doors import byko_double_door
 from .site import tubes
 from .timber import Model
 
@@ -265,6 +266,8 @@ def wall(m: Model, w: Wall, g: Geometry):
                 for p in m.group("floor/deck"):
                     if p.shape.bounding_box().overlaps(cutter.bounding_box()):
                         p.cut(cutter)
+            if o.unit == "byko-double":
+                byko_double_door(m, "door", a, b, ro_bot, open_deg=P.DOOR_OPEN)
             if not o.header:
                 # studs either side, full height; the top plate is the head
                 if a - PLY < 0 or b + PLY > L:

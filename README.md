@@ -56,6 +56,7 @@ to measure or edit the model by hand there.
 |---|---|
 | [src/shed/params.py](src/shed/params.py) | **Every dimension and design choice.** Most changes start here. |
 | [src/shed/build.py](src/shed/build.py) | Builds the foundation, floor, walls (with openings) and roof from the params. Also holds the key-dimensions summary. |
+| [src/shed/doors.py](src/shed/doors.py) | Bought door units drawn in their openings (BYKO double door). |
 | [src/shed/timber.py](src/shed/timber.py) | The modelling layer: `Model`, `Piece`, `stick()`, `block()`, `sheet()`, trims and cuts. |
 | [src/shed/cutlist.py](src/shed/cutlist.py) | Cut list, stock-length optimiser, sheet counts, and the CUTLIST.md report. |
 | [src/shed/\_\_init\_\_.py](src/shed/__init__.py) | The `shed` command line (`show`, `export`). |
