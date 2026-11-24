@@ -70,16 +70,19 @@ HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
 # The 2.5 m is measured from the underside of the main sill beams (model zero),
 # i.e. the top of the foundation (owner's decision 2026-11-24, see DESIGN.md).
 HEIGHT_REF_Z = 0
-ROOF_PITCH = 10.0  # degrees. ASSUMPTION: check minimum for chosen roofing
+ROOF_PITCH = 10.0  # degrees. ASSUMPTION. Green roof: fine up to ~15-20° without anti-slip
 RAFTER = (45, 145)  # thickness x depth
 EAVE_OVERHANG = 250  # horizontal, past front wall outer face
 BACK_OVERHANG = 150  # horizontal, past back wall outer face
-GABLE_OVERHANG = 100  # roof deck / battens past gable walls
+GABLE_OVERHANG = 100  # roof deck past gable walls
 ROOF_DECK_SHEET = (2440, 1220, 18)
 RAFTER_SPACING = ROOF_DECK_SHEET[0] / 4
-BATTEN = (50, 25)  # width x height, runs along X across the rafters
-BATTEN_SPACING = 500
-ROOFING_THICKNESS = 20  # corrugated steel incl. profile height
+# Green roof on the deck. The height limit counts to the top of the soil and
+# the edge; plants don't count.
+GREEN_ROOF_LAYERS = 10  # ASSUMPTION: membrane + root barrier + drainage/protection mat
+SUBSTRATE = 50  # soil, 30-50 mm planned; the max is used for height and load
+ROOF_EDGE_WIDTH = 45  # timber edge round the roof, top level with the soil
+GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 
 # --------------------------------------------------------------------------
 # Openings. `wall` is one of "front", "back", "left", "right".

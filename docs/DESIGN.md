@@ -166,18 +166,47 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 - ✅ **Mono-pitch**, rising from the front wall to the back wall, with the
   door in the left gable wall (looks right in the model, 2026-11-23).
+- ✅ **Green roof** (2026-11-24): 30–50 mm of soil, with an edge round the
+  roof at the same height as the soil. The plants don't count towards the
+  height. The model uses:
+  - 18 mm roof deck
+  - ⚠️ 10 mm for membrane + root barrier + drainage/protection mat
+  - 50 mm soil (the top of the range, for height and load)
+  - a 45 mm wide timber edge all round, 60 mm high (top level with the
+    soil), ripped from 45 × 95. The eave edge needs drainage gaps or outlets.
+  - The highest point (2.5 m) is the top of the edge at the back.
 - ⚠️ **10°**, rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
-  the gable ends. 18 mm roof deck, 25 × 50 battens, corrugated steel.
+  the gable ends.
 - The roof height is **solved from the height limit**: the highest point is set
   exactly to `HEIGHT_REF_Z + HEIGHT_LIMIT` (= 2500 above the beam underside), and the wall heights follow from that.
 - ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
-- ❓ Q-ROOF-2: Pitch?
-- ❓ Q-ROOF-3: Roofing material (corrugated steel, standing seam, membrane,
-  turf)? Its minimum pitch limits Q-ROOF-2.
+- ❓ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
+  Model results (the back is fixed by the height limit, so a lower pitch
+  mostly lifts the front):
+
+  | Pitch | Fall | Headroom front | Headroom back |
+  |---:|---:|---:|---:|
+  | 10° | 1:6 | 1651 | 2111 |
+  | 5° | 1:11 | 1905 | 2133 |
+  | 4° | 1:14 | 1955 | 2138 |
+  | 3° | 1:19 | 2005 | 2142 |
+  | 2° | 1:29 | 2055 | 2146 |
+  | 1.5° | 1:38 | 2080 | 2149 |
+
+  General membrane and green-roof practice treats about 1:40 (≈1.5°) as the
+  minimum *finished* fall, and designers aim steeper to allow for rafter sag
+  and tolerances; ponding is bad for the membrane and for sedum. Suggested:
+  **3°**, with 2° as the floor. Check the minimum given by the membrane /
+  green-roof supplier.
+- ✅ Q-ROOF-3: Green roof (see above). ❓ Which membrane and which
+  green-roof system (sedum mat or loose substrate)?
 - ❓ Q-ROOF-4: Overhangs at the eaves and gable ends? Fascia and barge boards?
   Gutters?
-- ❓ Q-ROOF-5: Rafter size? Snow load for the site?
+- ❓ Q-ROOF-5: Rafter size? Snow load for the site? A green roof is heavy:
+  50 mm of saturated soil plus layers is very roughly 70–100 kg/m², on top of
+  snow. The rafters (45 × 145 at 610 over ~2.7 m) and the 18 mm deck should
+  be checked for this.
 - ❓ Q-ROOF-6: Roof ventilation if it gets insulated later?
 - ❓ Q-ROOF-7: How are the rafters tied down (hurricane ties, screws)?
 
@@ -256,6 +285,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | Green roof, 30–50 mm soil, an edge level with the soil; plants don't count towards the height | The owner's choice. Corrugated steel and battens removed from the model. |
 | 2026-11-24 | Height limit (2.5 m) measured from the underside of the main sill beams | The owner's reading of the rule, backed up by a builder: sheds like this are rarely challenged unless a neighbour complains. Gains 200 mm of headroom compared with the earlier assumed reference. |
 | 2026-11-24 | Model zero = underside of the sill beams = laser reading 98 (2 cm above tube 1) | Tube 1 sits at ground level. A 2 cm gap lets water run off under the beam. |
 | 2026-11-24 | 100 × 100 threshold beam across tubes 13–15, under the sills | Stronger threshold for the wide west door, and support for the ramp. Tubes 13–15 were cast 10 cm lower for it. |
@@ -270,6 +300,9 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (4):** Roof changed to a green roof. Compared headroom
+  at pitches from 1.5° to 10° (see Q-ROOF-2). **Next:** choose the pitch
+  (3° suggested), then the door (Q-OPN-1) and Q-FND-1b.
 - **2026-11-24 (3):** Height reference set to the underside of the sill
   beams (Q-REG-1). Headroom is now about 1665 at the front and 2125 at the
   back. **Next:** Q-FND-1b, the door size (Q-OPN-1), roof pitch and material

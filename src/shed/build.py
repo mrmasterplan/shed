@@ -52,8 +52,8 @@ def geometry() -> Geometry:
     tan, cos = math.tan(th), math.cos(th)
     deck_top = P.SILL[1] + P.FLOOR_SHEET[2]
     y_start, y_end = -P.EAVE_OVERHANG, P.WIDTH + P.BACK_OVERHANG
-    above_rafter = P.ROOF_DECK_SHEET[2] + P.BATTEN[1] + P.ROOFING_THICKNESS
-    # highest point = top back corner of the roofing
+    above_rafter = P.ROOF_DECK_SHEET[2] + P.GREEN_ROOF_BUILDUP
+    # highest point = top back corner of the roof edge / soil
     top = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT
     z0 = top - (y_end * tan + P.RAFTER[1] / cos + above_rafter * cos)
     return Geometry(deck_top, tan, cos, y_start, y_end, z0)
@@ -332,16 +332,27 @@ def roof(m: Model, g: Geometry):
     loc = Location((x0, g.y_start, z_top), (math.degrees(math.atan(g.tan)), 0, 0))
     Lr = P.LENGTH + 2 * P.GABLE_OVERHANG
     dt = P.ROOF_DECK_SHEET[2]
-    bw, bh = P.BATTEN
+    ew, eh = P.ROOF_EDGE_WIDTH, P.GREEN_ROOF_BUILDUP
     with m.at(loc):
         for a, b, c, d in tiles(0, Lr, 0, slope_len, *P.ROOF_DECK_SHEET[:2]):
             m.sheet("roof/deck", a, b, c, d, 0, dt)
-        ys = [0.0] + layout(0, slope_len - bw, P.BATTEN_SPACING) + [slope_len - bw]
-        for y in ys:
-            m.block("roof/batten", 0, Lr, y, y + bw, dt, dt + bh)
-        m.solid("roof/roofing",
-                Location((0, 0, dt + bh)) * Box(Lr, slope_len, P.ROOFING_THICKNESS, align=(Align.MIN,) * 3),
-                "roofing", name="roofing", note=f"{Lr * slope_len / 1e6:.1f} m²")
+        # edge on the deck all round: eave and top edges full length, gable
+        # edges in between. Top level with the soil.
+        m.block("roof/edge", 0, Lr, 0, ew, dt, dt + eh, axis="x", name="roof-edge-eave",
+                note="drainage gaps / outlets needed")
+        m.block("roof/edge", 0, Lr, slope_len - ew, slope_len, dt, dt + eh, axis="x", name="roof-edge-top")
+        for x in (0, Lr - ew):
+            m.block("roof/edge", x, x + ew, ew, slope_len - ew, dt, dt + eh, axis="y")
+        inner = (Lr - 2 * ew) * (slope_len - 2 * ew)
+        m.solid("roof/membrane",
+                Location((ew, ew, dt)) * Box(Lr - 2 * ew, slope_len - 2 * ew, P.GREEN_ROOF_LAYERS,
+                                             align=(Align.MIN,) * 3),
+                "membrane", name="membrane",
+                note=f"{Lr * slope_len / 1e6:.1f} m² deck; turned up over the edges")
+        m.solid("roof/soil",
+                Location((ew, ew, dt + P.GREEN_ROOF_LAYERS)) * Box(Lr - 2 * ew, slope_len - 2 * ew,
+                                                                   P.SUBSTRATE, align=(Align.MIN,) * 3),
+                "soil", name="soil", note=f"{inner / 1e6:.1f} m², {inner * P.SUBSTRATE / 1e9:.2f} m³")
 
 
 # --------------------------------------------------------------------------
@@ -357,6 +368,15 @@ def build() -> tuple[Model, Geometry]:
     return m, g
 
 
+def roof_area(g: Geometry) -> float:
+    return (P.LENGTH + 2 * P.GABLE_OVERHANG) * (g.y_end - g.y_start) / g.cos
+
+
+def soil_area(g: Geometry) -> float:
+    e = P.ROOF_EDGE_WIDTH
+    return (P.LENGTH + 2 * P.GABLE_OVERHANG - 2 * e) * ((g.y_end - g.y_start) / g.cos - 2 * e)
+
+
 def summary(m: Model, g: Geometry) -> str:
     bb = m.to_compound().bounding_box()
     rows = [
@@ -370,6 +390,9 @@ def summary(m: Model, g: Geometry) -> str:
         ("Headroom at front wall (inside)", f"{g.z_under(T) - g.deck_top:.0f} mm under rafters"),
         ("Headroom at back wall (inside)", f"{g.z_under(P.WIDTH - T) - g.deck_top:.0f} mm under rafters"),
         ("Birdsmouth depth", f"{g.birdsmouth:.0f} mm"),
+        ("Roof deck area (sloped)", f"{roof_area(g) / 1e6:.1f} m² (membrane: add turn-ups over the edges)"),
+        ("Soil inside the edges", "{:.1f} m², {:.2f} m³ at {} mm".format(
+            soil_area(g) / 1e6, soil_area(g) * P.SUBSTRATE / 1e9, P.SUBSTRATE)),
     ]
     out = ["## Key dimensions", "", "| | |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows]
     if m.warnings:
