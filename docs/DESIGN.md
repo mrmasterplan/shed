@@ -250,6 +250,36 @@ seen from outside; sizes are rough opening):
 - ✅ The door is in the west gable wall, wider than a standard door. Door
   units of **145 cm** have been found. ❓ Exact unit and size to follow; the
   model still uses a 1200 × 1400 placeholder.
+- Candidate door (2026-11-24): BYKO / Palmako *Útihurð geymslu tvöföld
+  með gluggum*, VNR 0114066,
+  <https://byko.is/vara/utihurd-geymslu-tvofold-147x197cm-h-krossvidur-med-glugga-248195>
+  - Frame 147 × 197 cm, **rough opening 150 × 200 cm**. Double leaf, a
+    window in each, right-hand opening ("hægri opnun").
+  - Glulam frame 44 × 105, hardwood threshold. Leaves: 10 mm pine ply /
+    40 mm EPS / 10 mm pine ply. Lock, handles and hinges included.
+  - Delivered untreated: paint it, and seal between the glazing beads and
+    the cladding, before outdoor use.
+  - Not stated on the page: opening in or out, threshold height, price.
+  - **Fit check (model, door pushed against the back wall with one stud
+    between):** with a normal 145 mm header it needs ~2235 mm under the
+    rafters, which is not available at any pitch. Without a header it fits:
+    the west gable wall doesn't carry the roof (the end rafter spans front to
+    back on the long walls), so the top plate and end rafter can serve as the
+    head (to be confirmed by a structural check). Room above the opening at
+    its low (front) side:
+
+    | Pitch | Double top plate | Single top plate |
+    |---:|---:|---:|
+    | 1.5° | 2018 | 2063 |
+    | 2° | 2002 | 2047 |
+    | 3° | 1971 | 2016 |
+    | 4° | 1939 | 1984 |
+    | 10° | 1747 | ~1790 |
+
+    So it fits at **3° with a single top plate on the west wall**, or at 2°
+    with a double plate. More margin: put the threshold on the sill /
+    threshold beam instead of the floor deck (+22), go slightly over 2.5 m,
+    or use a thinner roof build-up.
 - ❓ Q-OPN-1: Door: exact position, width and height? Single or double
   doors? Opening outward (better against driving rain)? Is it the future boat
   door? If so, how wide must it be for the boat?
@@ -300,6 +330,10 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (5):** Checked the BYKO 150 × 200 double door against the
+  west wall (see §9). It fits only without a header and at a low pitch.
+  **Next:** decide the pitch and whether to frame the west wall without a
+  header.
 - **2026-11-24 (4):** Roof changed to a green roof. Compared headroom
   at pitches from 1.5° to 10° (see Q-ROOF-2). **Next:** choose the pitch
   (3° suggested), then the door (Q-OPN-1) and Q-FND-1b.
