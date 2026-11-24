@@ -137,6 +137,12 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   floor deck can sit flat on top. Rod cut off below the beam top.
 - ⚠️ Floor deck 22 mm sheets, 2440 × 1220, rows staggered.
 - ⚠️ Beams and joists pressure-treated.
+- ✅ West end: the end joist is doubled under the door threshold and rests
+  on the threshold beam below the sills instead of hanging in hangers.
+  ❓ Q-FLR-3: In the model the threshold beam is centred on tubes 13–15
+  (x = 100–200) and the end joists sit at the very end (x = 0–90), so they
+  don't overlap, and the 95 mm joists stop 5 mm above the beam. Where
+  exactly do the double end joist and the beam sit?
 - ❓ Q-FLR-1: Floor material (plywood, OSB, boards)? Thickness? Must it
   carry a boat on a trailer or stands later?
 - ❓ Q-FLR-2: Insulate the floor now or later? Cover the underside against
@@ -298,9 +304,13 @@ seen from outside; sizes are rough opening):
   - In the model: rough opening y = 1160–2660 (s = 45–1545 from the back
     corner), one full-height stud each side, and the bottom plate and floor
     deck cut out across the opening.
-  - ❓ Q-OPN-1c: The door frame (105 deep) only partly rests on the 45 mm end
-    joist between the sill beams. Add blocking or a wider member under the
-    threshold? Does it open in or out?
+  - ✅ The door **opens outwards**. The **right leaf seen from outside (the
+    south leaf, towards the middle of the shed) opens first**, which is the
+    convenient side.
+  - ✅ Q-OPN-1c: Under the threshold the **end joist is doubled**. That leaves
+    no room for joist hangers, which is why there is a cross beam under the
+    sill beams at this end: it **carries the end joists**. (Exact geometry:
+    see Q-FLR-3.)
 - ❓ Q-OPN-1: Door: exact position, width and height? Single or double
   doors? Opening outward (better against driving rain)? Is it the future boat
   door? If so, how wide must it be for the boat?
