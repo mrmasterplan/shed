@@ -164,12 +164,23 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     both sides of every opening, and in the middle of any clear bay wider
     than 2.4 m.
   - ✅ **Full-height diagonal braces** in every clear bay between posts,
-    corner to corner, plus **knee braces** where a full diagonal would be
-    steeper than 60° (narrow bays).
+    corner to corner.
+  - ✅ **Narrow bays** (where one diagonal would be steeper than 60°): a
+    **pair of braces** from the foot and the head of the post at the
+    wall-end side, meeting halfway up the post on the other side, as in the
+    inspiration plan (Helden der Werkstatt *Gartenhaus selber bauen*,
+    <https://heldenderwerkstatt.de/wp-content/uploads/2023/03/Gartenhaus-selber-bauen-V1.pdf>).
+    The two braces are cut to meet on a horizontal line at the post. This
+    replaced knee braces (2026-11-24): the owner didn't like them.
+    - North wall, east bay: about 44°, meeting on the window post.
+    - West wall, south bay: about 48°, meeting on the door post.
+  - Why the 60° limit: a brace resists racking by its axial force. The
+    steeper it is, the less of that force acts sideways and the more it
+    lifts the post foot. Racking stiffness per metre of wall height peaks
+    at about 35–45° and is roughly halved at 60°. Usual advice: about 45°,
+    never steeper than about 60°.
   - ⚠️ Braces are 95 × 95 and lean out towards the wall ends (heads at the
     ends, feet towards the middle), so each wall has braces both ways.
-  - ⚠️ Knee braces at 45°, up to 600 reach (less in narrow bays so the two
-    heads don't clash).
   - ⚠️ Intermediate studs 45 × 95, evenly spaced in each bay, at most 1.2 m
     apart. Where a stud crosses a brace it's cut in two around it.
   - ⚠️ Openings: a two-ply 45 × 145 header and a 45 × 95 sill rail between the
@@ -181,9 +192,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     stand on the floor deck. Bottom plate 45 × 95, double top plate (single on
     the west wall).
   - Current layout: front wall `\ | window | /`. Back wall: two braced
-    bays, the window, then a narrow bay with knee braces. East wall `\ | /`
-    around a centre post. West wall: the door, then a narrow bay with knee
-    braces.
+    bays, the window, then a narrow bay with a brace pair (`<`). East wall `\ | /`
+    around a centre post. West wall: the door, then a narrow bay
+    with a brace pair.
 - ✅ Q-WALL-1: see above.
 - ❓ Q-WALL-2: Build-up from outside in: cladding type (vertical boards,
   corrugated steel, …), battens / air gap, wind barrier, sheathing (plywood
@@ -400,6 +411,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | Narrow bays: a pair of braces meeting halfway up the opening post, replacing knee braces | The owner disliked the knee braces. This is the pattern from the Helden der Werkstatt plan, and keeps both braces near 45°. |
 | 2026-11-24 | German-style wall framing: 95×95 posts, full-height diagonals and knee braces, few 45×95 studs; wall depth stays 95 | The coastal site is erosive with extreme wind; the owner doesn't trust sheathing-braced thin-stud walls. Keeping 95 depth keeps the door fit and the inside size. |
 | 2026-11-24 | North and south windows: the same Genua 550 × 550 top-hung window at the same height | Owner's choice. |
 | 2026-11-24 | Door moved 50 mm south (rough opening starts 95 from the north corner) | Room for a 95 × 95 post between the door and the corner. |
@@ -420,6 +432,8 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (10):** Replaced the knee braces in the two narrow bays with
+  plan-style brace pairs. **Next:** window sill height (Q-OPN-2b).
 - **2026-11-24 (9):** Walls reframed in German style (posts, diagonals,
   knee braces). Both windows replaced with the Genua 550 unit, drawn in the
   model. All framing, door and window pieces checked for overlaps (none).
