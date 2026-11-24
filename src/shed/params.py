@@ -60,6 +60,10 @@ JOIST_SPACING = FLOOR_SHEET[0] / 4  # 610 c/c so sheet ends land on a joist
 STUD = (45, 95)  # thickness along wall x depth of wall
 STUD_SPACING = 600
 TOP_PLATES = 2  # double top plate
+# Walls with a different number of top plates. The west gable wall carries no
+# roof load (the end rafter spans front to back), so one plate gives the door
+# more height.
+TOP_PLATES_BY_WALL = {"left": 1}
 HEADER = (45, 145)  # each ply, on edge; two plies + a filler make a header
 HEADER_PLIES = 2
 
@@ -70,7 +74,7 @@ HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
 # The 2.5 m is measured from the underside of the main sill beams (model zero),
 # i.e. the top of the foundation (owner's decision 2026-11-24, see DESIGN.md).
 HEIGHT_REF_Z = 0
-ROOF_PITCH = 10.0  # degrees. ASSUMPTION. Green roof: fine up to ~15-20° without anti-slip
+ROOF_PITCH = 3.0  # degrees. Suggested; the west door fits up to ~4.2° (see DESIGN.md)
 RAFTER = (45, 145)  # thickness x depth
 EAVE_OVERHANG = 250  # horizontal, past front wall outer face
 BACK_OVERHANG = 150  # horizontal, past back wall outer face
@@ -100,11 +104,19 @@ class Opening:
     width: float
     height: float
     sill: float = 0.0  # 0 = door
+    # False: no header or jack studs; the top plate (and the roof above) is
+    # the head. Only for walls that don't carry roof load.
+    header: bool = True
+    # True: the floor deck is cut out and the opening starts on the beams /
+    # rim joist (z = top of sill beams) instead of on the deck.
+    floor_cut: bool = False
 
 
 OPENINGS: list[Opening] = [
-    # ASSUMPTION: placeholders to be moved around.
-    Opening("door", "left", pos=860, width=1200, height=1400),
+    # BYKO / Palmako double door, rough opening 150 x 200, against the back
+    # (north) end of the west wall with one stud between it and the corner.
+    Opening("door", "left", pos=45 + 1500 / 2, width=1500, height=2000,
+            header=False, floor_cut=True),
     Opening("window front", "front", pos=2500, width=900, height=500, sill=700),
     Opening("window back", "back", pos=1500, width=600, height=600, sill=1000),
 ]

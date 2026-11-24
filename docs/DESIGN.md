@@ -175,13 +175,15 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - a 45 mm wide timber edge all round, 60 mm high (top level with the
     soil), ripped from 45 × 95. The eave edge needs drainage gaps or outlets.
   - The highest point (2.5 m) is the top of the edge at the back.
-- ⚠️ **10°**, rafters 45 × 145 at 610 mm centres with birdsmouths on both
+- ⚠️ **3°** (suggested, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
   the gable ends.
 - The roof height is **solved from the height limit**: the highest point is set
   exactly to `HEIGHT_REF_Z + HEIGHT_LIMIT` (= 2500 above the beam underside), and the wall heights follow from that.
 - ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
-- ❓ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
+- ⚠️ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
+  **The model uses 3°.** The west door (§9) fits up to about 4.2°, with
+  38 mm to spare at 3°. At 3° the birdsmouths are only 5 mm deep.
   Model results (the back is fixed by the height limit, so a lower pitch
   mostly lifts the front):
 
@@ -243,7 +245,7 @@ seen from outside; sizes are rough opening):
 
 | Name | Wall | pos | Width | Height | Sill |
 |---|---|---:|---:|---:|---:|
-| door | left (gable, west) | 860 | 1200 | 1400 | 0 |
+| door (BYKO 150×200) | left (gable, west) | 795 | 1500 | 2000 | 0, on the beams |
 | window front | front | 2500 | 900 | 500 | 700 |
 | window back | back | 1500 | 600 | 600 | 1000 |
 
@@ -280,6 +282,25 @@ seen from outside; sizes are rough opening):
     with a double plate. More margin: put the threshold on the sill /
     threshold beam instead of the floor deck (+22), go slightly over 2.5 m,
     or use a thinner roof build-up.
+  - ✅ **Decided (2026-11-24):** cut the floor deck out under the door, so
+    the threshold sits on the beams and end joist (z = 100, +22 mm), and use
+    a **single top plate** on the west wall with **no header** (+45 mm).
+    Then the door fits up to about 4.2°:
+
+    | Pitch | Spare above the 2000 opening |
+    |---:|---:|
+    | 2° | 69 |
+    | 3° | 38 |
+    | 3.5° | 22 |
+    | 4° | 7 |
+    | 4.2° | 0 |
+
+  - In the model: rough opening y = 1160–2660 (s = 45–1545 from the back
+    corner), one full-height stud each side, and the bottom plate and floor
+    deck cut out across the opening.
+  - ❓ Q-OPN-1c: The door frame (105 deep) only partly rests on the 45 mm end
+    joist between the sill beams. Add blocking or a wider member under the
+    threshold? Does it open in or out?
 - ❓ Q-OPN-1: Door: exact position, width and height? Single or double
   doors? Opening outward (better against driving rain)? Is it the future boat
   door? If so, how wide must it be for the boat?
@@ -315,6 +336,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | West door: BYKO 150×200 double door against the back corner; floor deck cut out under it; single top plate and no header on the west wall. Model pitch set to 3° (suggested) | Gains 67 mm so the 2 m door fits under a low roof. The west gable wall carries no roof load. |
 | 2026-11-24 | Green roof, 30–50 mm soil, an edge level with the soil; plants don't count towards the height | The owner's choice. Corrugated steel and battens removed from the model. |
 | 2026-11-24 | Height limit (2.5 m) measured from the underside of the main sill beams | The owner's reading of the rule, backed up by a builder: sheds like this are rarely challenged unless a neighbour complains. Gains 200 mm of headroom compared with the earlier assumed reference. |
 | 2026-11-24 | Model zero = underside of the sill beams = laser reading 98 (2 cm above tube 1) | Tube 1 sits at ground level. A 2 cm gap lets water run off under the beam. |
@@ -330,6 +352,9 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (6):** Modelled the BYKO door with the floor cut and a
+  single plate; pitch set to 3° (fits up to ~4.2°). **Next:** confirm the
+  pitch, the threshold support (Q-OPN-1c), and Q-FND-1b.
 - **2026-11-24 (5):** Checked the BYKO 150 × 200 double door against the
   west wall (see §9). It fits only without a header and at a low pitch.
   **Next:** decide the pitch and whether to frame the west wall without a

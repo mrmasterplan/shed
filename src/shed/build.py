@@ -225,8 +225,10 @@ def wall(m: Model, w: Wall, g: Geometry):
     slope = (w.top(L) - w.top(0)) / L
     vplate = PLY * math.sqrt(1 + slope**2)  # vertical thickness of one sloped plate
 
+    n_plates = P.TOP_PLATES_BY_WALL.get(w.name, P.TOP_PLATES)
+
     def under_plates(s: float) -> float:
-        return w.top(s) - P.TOP_PLATES * vplate
+        return w.top(s) - n_plates * vplate
 
     # plane of the underside of the top plates, for trimming members
     top_plane = Plane(origin=(0, 0, under_plates(0)), z_dir=(-slope, 0, 1))
@@ -250,10 +252,29 @@ def wall(m: Model, w: Wall, g: Geometry):
         blocked = []
         for o in openings:
             a, b = o.pos - o.width / 2, o.pos + o.width / 2
+            ro_bot = (P.SILL[1] if o.floor_cut else z_bot) + o.sill
+            ro_top = ro_bot + o.height
+            if o.floor_cut:
+                # cut the floor deck out under the opening
+                cutter = w.loc * (Location((a, 0, P.SILL[1])) * Box(
+                    b - a, T, P.FLOOR_SHEET[2] + 1, align=(Align.MIN,) * 3))
+                for p in m.group("floor/deck"):
+                    if p.shape.bounding_box().overlaps(cutter.bounding_box()):
+                        p.cut(cutter)
+            if not o.header:
+                # studs either side, full height; the top plate is the head
+                if a - PLY < 0 or b + PLY > L:
+                    m.warnings.append(f"{o.name}: does not fit in {w.name} wall")
+                room = min(under_plates(a), under_plates(b)) - ro_top
+                if room < 0:
+                    m.warnings.append(f"{o.name}: {-room:.0f} mm too high for the {w.name} wall")
+                for s in (a - PLY, b):
+                    vertical(s, z_bot + PLY, math.inf, part="king")
+                cut_bottom.append((a, b))
+                blocked.append((a - PLY, b + PLY))
+                continue
             if a - 2 * PLY < 0 or b + 2 * PLY > L:
                 m.warnings.append(f"{o.name}: does not fit in {w.name} wall (needs king+jack studs)")
-            ro_bot = z_bot + (o.sill if o.sill else 0)
-            ro_top = z_bot + o.sill + o.height
             hdr_h = P.HEADER[1]
             room = min(under_plates(a - PLY), under_plates(b + PLY)) - ro_top
             if room < hdr_h:
@@ -292,7 +313,7 @@ def wall(m: Model, w: Wall, g: Geometry):
         # top plates (sloped on gable walls), plumb cut at the ends
         ends = [(Plane(origin=(0, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
                 (Plane(origin=(L, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)]
-        for k in range(P.TOP_PLATES):
+        for k in range(n_plates):
             dz = k * vplate
             m.stick(f"{grp}/top-plate", (0, T / 2, w.top(0) - dz), (L, T / 2, w.top(L) - dz),
                     (T, PLY), align_z=Align.MAX, extend=100, trims=ends)
