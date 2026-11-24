@@ -260,13 +260,14 @@ def wall(m: Model, w: Wall, g: Geometry):
 
     braces = []  # (foot (s,z), head (s,z)) centre lines, for cutting studs
 
-    def brace(foot, head, s_lo, s_hi, part):
+    def brace(foot, head, s_lo, s_hi, part, trims=()):
         """Brace from foot to head, trimmed to the bay s_lo..s_hi and between plates."""
         (sf, zf), (sh, zh) = foot, head
         m.stick(f"{grp}/{part}", (sf, T / 2, zf), (sh, T / 2, zh), (T, BW),
                 extend=BW * 2,
                 trims=[s_plane(s_lo, Keep.TOP), s_plane(s_hi, Keep.BOTTOM),
-                       (Plane(origin=(0, 0, zb), z_dir=(0, 0, 1)), Keep.TOP)] + trim_top)
+                       (Plane(origin=(0, 0, zb), z_dir=(0, 0, 1)), Keep.TOP)] + trim_top
+                + list(trims))
         braces.append(((sf, zf), (sh, zh)))
 
     with m.at(w.loc):
@@ -345,13 +346,17 @@ def wall(m: Model, w: Wall, g: Geometry):
             height = under_plates(head_s) - zb
             if math.degrees(math.atan2(height, width)) <= P.BRACE_MAX_ANGLE:
                 brace((foot_s, zb), (head_s, under_plates(head_s)), lo, hi, "brace")
-            else:  # knee braces from both sides of the bay
-                # leave room for the braces' flared heads to clear each other
-                r = min(P.KNEE_REACH, width / 2 - BW)
-                for s_post, d in ((lo, 1), (hi, -1)):
-                    zt = under_plates(s_post)
-                    brace((s_post, zt - r), (s_post + d * r, under_plates(s_post + d * r)),
-                          lo, hi, "knee-brace")
+            else:
+                # Narrow bay: a pair of braces from the foot and the head of
+                # the post at the wall-end side, meeting halfway up the post on
+                # the other side (as in the Helden der Werkstatt plan). They
+                # are cut to meet on a horizontal line at the post.
+                s_meet = foot_s
+                z_meet = (zb + under_plates(s_meet)) / 2
+                mitre = Plane(origin=(0, 0, z_meet), z_dir=(0, 0, 1))
+                brace((head_s, zb), (s_meet, z_meet), lo, hi, "brace", [(mitre, Keep.BOTTOM)])
+                brace((head_s, under_plates(head_s)), (s_meet, z_meet), lo, hi, "brace",
+                      [(mitre, Keep.TOP)])
 
         # intermediate studs, cut around any brace that crosses them
         for s0 in studs:

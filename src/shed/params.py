@@ -73,8 +73,10 @@ STUD_MAX_SPACING = 1200  # studs evenly spaced in each bay, at most this far apa
 POST = (95, 95)  # long-wall corners, both sides of openings, bay-splitting posts
 BRACE = (95, 95)  # diagonals and knee braces: in-plane width x wall depth
 BRACE_MAX_BAY = 2400  # a clear bay wider than this gets a post in the middle
-BRACE_MAX_ANGLE = 60  # steeper than this (from horizontal): knee braces instead
-KNEE_REACH = 600  # horizontal (and vertical) reach of a 45° knee brace
+# A single diagonal steeper than this (from horizontal) is replaced by a pair
+# of braces from the foot and head of the wall-end post, meeting halfway up the
+# post on the other side of the bay (Helden der Werkstatt plan).
+BRACE_MAX_ANGLE = 60
 TOP_PLATES = 2  # double top plate
 # Walls with a different number of top plates. The west gable wall carries no
 # roof load (the end rafter spans front to back), so one plate gives the door
