@@ -125,11 +125,24 @@ def foundation(m: Model):
         m.solid("labels/tube", Location((x, y, t.top)) * label, "label", name=f"label-{n:02d}")
 
 
+def ground_plane() -> tuple[float, float, float]:
+    """Least-squares plane z = a + b*x + c*y through the ground level at all tubes."""
+    import numpy as np
+
+    measured = tubes()
+    pts = [(x, y, measured[n].ground) for n, x, y in rod_positions()]
+    A = np.array([(1, x, y) for x, y, _ in pts])
+    z = np.array([z for *_, z in pts])
+    a, b, c = np.linalg.lstsq(A, z, rcond=None)[0]
+    return float(a), float(b), float(c)
+
+
 def ground(m: Model):
     """Transparent terrain through the measured ground level at each tube.
 
     The tubes form a regular grid, so the surface is triangulated over that
-    grid and extended flat (edge values repeated) by GROUND_MARGIN.
+    grid. It is extended by GROUND_MARGIN on every side; the heights on that
+    outer edge come from the best-fit plane through all the tube readings.
     """
     measured = tubes()
     pos = {n: (x, y) for n, x, y in rod_positions()}
@@ -138,11 +151,13 @@ def ground(m: Model):
     z = {pos[n]: t.ground for n, t in measured.items()}
     gx = [xs[0] - P.GROUND_MARGIN] + xs + [xs[-1] + P.GROUND_MARGIN]
     gy = [ys[0] - P.GROUND_MARGIN] + ys + [ys[-1] + P.GROUND_MARGIN]
+    pa, pb, pc = ground_plane()
 
     def pt(i, j):
-        xi = min(max(i - 1, 0), len(xs) - 1)
-        yj = min(max(j - 1, 0), len(ys) - 1)
-        return (gx[i], gy[j], z[(xs[xi], ys[yj])])
+        x, y = gx[i], gy[j]
+        if (x, y) in z:
+            return (x, y, z[(x, y)])
+        return (x, y, pa + pb * x + pc * y)
 
     faces = []
     for i in range(len(gx) - 1):

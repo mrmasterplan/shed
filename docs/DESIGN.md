@@ -101,8 +101,12 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
   - The ground falls about 460 mm from the south-east corner (tube 1) to the
     north-west (tube 15), i.e. towards the sea and the west end.
+  - Best-fit plane through the 15 ground readings: the ground falls about
+    **93 mm/m towards the north** (the sea) and **40 mm/m towards the west**,
+    about 10 % (5.8°) overall.
   - The model draws the ground as a transparent brown surface through these
-    points, extended flat 2 m beyond the tubes (group `ground`).
+    points (group `ground`). It extends 2 m beyond the tubes, and the outer
+    edge follows the best-fit plane.
 - ⚠️ The height limit is still measured from a single reference ground level,
   `GROUND_Z = -200`. Which ground level counts is open (Q-REG-1). The measured
   range is -20 to -480.
@@ -262,6 +266,8 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (2):** The ground beyond the tubes now follows the
+  best-fit plane instead of being extended level.
 - **2026-11-24:** Added the site levels from `docs/concrete.csv`: measured
   tube tops and rock depths, a transparent ground surface, and the threshold
   beam. **Next:** how the beams bear across the gap above the tubes
