@@ -68,15 +68,58 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - Each rod: **M20 A4 threaded rod** cast in a sonotube that goes down to the
   rock surface. **12 mm rods** were epoxied 300 mm into holes drilled in the
   rock and cast into the same sonotube.
-- ⚠️ Sonotube diameter 250 mm, depth 400 mm (only affects the picture).
-- ⚠️ Top of concrete is **200 mm above ground** (`GROUND_Z = -200`). This
-  number matters: it feeds straight into the height budget. ❓ Q-FND-1: Measure
-  the top of each sonotube against the ground (and against each other, for
-  level). Give them by tube number.
+- ⚠️ Sonotube diameter 250 mm (only affects the picture).
+- ✅ **Site levels** are in [concrete.csv](concrete.csv), measured with a
+  laser level at an arbitrary height. Readings are in cm below the laser line
+  (bigger = lower). They were taken to estimate concrete, so the real tube
+  tops are slightly lower (except tube 1), but not by much. The model reads
+  the file directly (`src/shed/site.py`).
+  - Tube 1 was cast to ground level (reading 100).
+  - **Model zero (underside of the sill beams) = 2 cm above the top of tube 1
+    = reading 98** (`LASER_ZERO`), leaving a gap for water to run off.
+  - The other tubes were cast to stop at or below the beams. Tubes 13–15 were
+    cast a further 10 cm lower to make room for the threshold beam (§5).
+  - Derived levels (mm, model z):
+
+    | Tube | Rock | Ground | Tube top | Gap to the beam above |
+    |---:|---:|---:|---:|---:|
+    | 1 | -250 | -20 | -20 | 20 |
+    | 2 | -580 | -250 | -120 | 120 |
+    | 3 | -730 | -330 | -120 | 120 |
+    | 4 | -400 | -90 | -90 | 90 |
+    | 5 | -470 | -290 | -120 | 120 |
+    | 6 | -760 | -420 | -120 | 120 |
+    | 7 | -650 | -190 | -120 | 120 |
+    | 8 | -570 | -320 | -120 | 120 |
+    | 9 | -730 | -470 | -120 | 120 |
+    | 10 | -860 | -290 | -120 | 120 |
+    | 11 | -710 | -350 | -120 | 120 |
+    | 12 | -930 | -460 | -120 | 120 |
+    | 13 | -980 | -320 | -220 | 120 (to threshold beam) |
+    | 14 | -830 | -360 | -220 | 120 (to threshold beam) |
+    | 15 | -1170 | -480 | -220 | 120 (to threshold beam) |
+
+  - The ground falls about 460 mm from the south-east corner (tube 1) to the
+    north-west (tube 15), i.e. towards the sea and the west end.
+  - The model draws the ground as a transparent brown surface through these
+    points, extended flat 2 m beyond the tubes (group `ground`).
+- ⚠️ The height limit is still measured from a single reference ground level,
+  `GROUND_Z = -200`. Which ground level counts is open (Q-REG-1). The measured
+  range is -20 to -480.
+- ❓ Q-FND-1b: How do the beams bear on the tubes across the 90–120 mm gap
+  (levelling nuts and washers on the rods, packers, grout)? This decides
+  whether nuts are needed under the beams, and the rod lengths.
 - ❓ Q-FND-2: How far does each M20 rod stick up above the concrete now?
 - ❓ Q-FND-3: Damp-proof layer (e.g. EPDM strip) between concrete and timber?
 
 ## 5. Floor
+
+- ✅ **Threshold beam:** an extra 100 × 100 beam runs across tubes 13–15
+  (west end, front to back), **under** the three sill beams (z -100 to 0). It
+  stiffens the threshold of the wide door in the west wall and helps carry
+  the ramp up to that end.
+  - ⚠️ Length 2800, flush with the outside of the sills. Could be longer if
+    the ramp needs it.
 
 - ✅ **100 × 100 beams, 5 m long**, one on each row of rods. The rods go
   through them. Beams centred on the rows make the frame **2800 × 5000 mm**.
@@ -168,7 +211,10 @@ seen from outside; sizes are rough opening):
 | window front | front | 2500 | 900 | 500 | 700 |
 | window back | back | 1500 | 600 | 600 | 1000 |
 
-- ❓ Q-OPN-1: Door: which wall, where, how wide and how high? Single or double
+- ✅ The door is in the west gable wall, wider than a standard door. Door
+  units of **145 cm** have been found. ❓ Exact unit and size to follow; the
+  model still uses a 1200 × 1400 placeholder.
+- ❓ Q-OPN-1: Door: exact position, width and height? Single or double
   doors? Opening outward (better against driving rain)? Is it the future boat
   door? If so, how wide must it be for the boat?
 - ❓ Q-OPN-2: Windows: how many, which walls, sizes and sill heights? Bought
@@ -203,6 +249,8 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | Model zero = underside of the sill beams = laser reading 98 (2 cm above tube 1) | Tube 1 sits at ground level. A 2 cm gap lets water run off under the beam. |
+| 2026-11-24 | 100 × 100 threshold beam across tubes 13–15, under the sills | Stronger threshold for the wide west door, and support for the ramp. Tubes 13–15 were cast 10 cm lower for it. |
 | 2026-11-23 | Back wall (high side) = north = sea side. Window positions accepted | Given by the owner. |
 | 2026-11-23 | Mono-pitch roof rising front → back. Door moved from the right to the left gable wall | Seen in the 3D view: the shape is right but was mirrored. Moving the door and flipping the slope give the same building turned 180°. Moving the door was the simpler change. |
 | 2026-11-23 | Modelling tool: build123d (Python), viewed with the VS Code OCP CAD Viewer | Code in git, scripted changes, real solids, STEP export to FreeCAD/Onshape, cut lists from the same pieces that are drawn. |
@@ -214,6 +262,11 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24:** Added the site levels from `docs/concrete.csv`: measured
+  tube tops and rock depths, a transparent ground surface, and the threshold
+  beam. **Next:** how the beams bear across the gap above the tubes
+  (Q-FND-1b), the door size (Q-OPN-1), and which ground level the 2.5 m is
+  measured from (Q-REG-1).
 - **2026-11-23 (3):** Orientation fixed (back = north = sea). Added the
   site's tube numbers 1–15 to the model for checking. **Next:** confirm the
   numbering (Q-FND-4), then give the ground height at each tube (Q-FND-1).

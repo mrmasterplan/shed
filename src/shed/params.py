@@ -23,11 +23,18 @@ ROD_COLS = 5  # rods per row
 ROD_SPAN_X = 4700  # c/c first to last rod along a row
 ROD_SPAN_Y = 2700  # c/c first to last row
 ROD_DIAMETER = 20  # M20 A4 threaded rod
-ROD_STICKOUT = 85  # rod above concrete; nut + washer counterbored into the sill
-# beam so nothing protrudes above it (the floor deck sits directly on top).
+ROD_STICKOUT = 85  # rod top above the beam underside (z=0); nut + washer
+# counterbored into the sill beam so nothing protrudes above it.
 SONOTUBE_DIAMETER = 250  # ASSUMPTION
-SONOTUBE_DEPTH = 400  # ASSUMPTION: from top of concrete down to rock
-GROUND_Z = -200  # ASSUMPTION: terrain level relative to top of concrete
+# Tube heights, ground and rock levels come from docs/concrete.csv (see
+# site.py). LASER_ZERO is the laser reading (cm) of the beam underside: 2 cm
+# above the top of tube 1, which was cast to ground level at reading 100.
+LASER_ZERO = 98
+# Reference ground level for the HEIGHT_LIMIT. ASSUMPTION: how the limit is
+# measured is still open (Q-REG-1). Measured ground at the tubes ranges from
+# -20 (tube 1, SE) to -480 (tube 15, NW).
+GROUND_Z = -200
+GROUND_MARGIN = 2000  # how far the ground surface is drawn past the tubes
 
 # --------------------------------------------------------------------------
 # Sill beams (10x10 on each row of rods)
@@ -42,6 +49,11 @@ ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 150: beam overhang past the end rods
 # --------------------------------------------------------------------------
 # Floor
 # --------------------------------------------------------------------------
+# Threshold beam under the west ends of the sill beams, across tubes 13-15
+# (cast 10 cm lower to make room). Carries the wide door's threshold and the ramp.
+THRESHOLD_BEAM = (100, 100)  # along X x height
+THRESHOLD_LENGTH = WIDTH  # ASSUMPTION: flush with the outside of the sills
+
 JOIST = (45, 95)  # hung between sill beams, top flush with beam tops
 FLOOR_SHEET = (2440, 1220, 22)  # length, width, thickness (plywood / OSB)
 JOIST_SPACING = FLOOR_SHEET[0] / 4  # 610 c/c so sheet ends land on a joist

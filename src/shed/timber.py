@@ -34,6 +34,7 @@ COLORS = {
     "sheet": "#e6cf9c",
     "roofing": "#5b6770",
     "label": "#d62728",
+    "ground": ("#5c3a1e", 0.25),
 }
 
 
@@ -194,7 +195,8 @@ class Model:
         for p in self.pieces:
             s = p.shape
             s.label = p.name
-            s.color = Color(COLORS.get(p.material, "#cccccc"))
+            c = COLORS.get(p.material, "#cccccc")
+            s.color = Color(*c) if isinstance(c, tuple) else Color(c)
             groups[p.group.split("/")[0]].append(s)
         children = []
         for g, shapes in groups.items():

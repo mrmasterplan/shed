@@ -6,9 +6,12 @@ import math
 from dataclasses import dataclass
 from typing import Callable
 
-from build123d import Align, Box, FontStyle, Keep, Location, Plane, Text, Vector, extrude
+from build123d import (
+    Align, Box, Face, FontStyle, Keep, Location, Plane, Shell, Text, Vector, Wire, extrude,
+)
 
 from . import params as P
+from .site import tubes
 from .timber import Model
 
 T = P.STUD[1]  # wall thickness (framing)
@@ -109,15 +112,45 @@ def rod_positions():
 
 
 def foundation(m: Model):
+    measured = tubes()
     for n, x, y in rod_positions():
-        m.cylinder("foundation/sonotube", x, y, -P.SONOTUBE_DEPTH, 0, P.SONOTUBE_DIAMETER,
-                   "concrete", name=f"tube-{n:02d}")
-        m.cylinder("foundation/rod", x, y, -P.SONOTUBE_DEPTH, P.ROD_STICKOUT, P.ROD_DIAMETER,
+        t = measured[n]
+        m.cylinder("foundation/sonotube", x, y, t.bottom, t.top, P.SONOTUBE_DIAMETER,
+                   "concrete", name=f"tube-{n:02d}",
+                   note=f"rock {t.bottom:.0f}, ground {t.ground:.0f}, top {t.top:.0f}")
+        m.cylinder("foundation/rod", x, y, t.bottom, P.ROD_STICKOUT, P.ROD_DIAMETER,
                    "steel", name=f"rod-{n:02d}")
         # number on top of the tube, readable from the front (south)
-        label = Text(str(n), 110, font_style=FontStyle.BOLD)
-        label = extrude(label, 10)
-        m.solid("labels/tube", Location((x, y, 0)) * label, "label", name=f"label-{n:02d}")
+        label = extrude(Text(str(n), 110, font_style=FontStyle.BOLD), 10)
+        m.solid("labels/tube", Location((x, y, t.top)) * label, "label", name=f"label-{n:02d}")
+
+
+def ground(m: Model):
+    """Transparent terrain through the measured ground level at each tube.
+
+    The tubes form a regular grid, so the surface is triangulated over that
+    grid and extended flat (edge values repeated) by GROUND_MARGIN.
+    """
+    measured = tubes()
+    pos = {n: (x, y) for n, x, y in rod_positions()}
+    xs = sorted({x for x, _ in pos.values()})
+    ys = sorted({y for _, y in pos.values()})
+    z = {pos[n]: t.ground for n, t in measured.items()}
+    gx = [xs[0] - P.GROUND_MARGIN] + xs + [xs[-1] + P.GROUND_MARGIN]
+    gy = [ys[0] - P.GROUND_MARGIN] + ys + [ys[-1] + P.GROUND_MARGIN]
+
+    def pt(i, j):
+        xi = min(max(i - 1, 0), len(xs) - 1)
+        yj = min(max(j - 1, 0), len(ys) - 1)
+        return (gx[i], gy[j], z[(xs[xi], ys[yj])])
+
+    faces = []
+    for i in range(len(gx) - 1):
+        for j in range(len(gy) - 1):
+            a, b, c, d = pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)
+            faces.append(Face(Wire.make_polygon([a, b, c], close=True)))
+            faces.append(Face(Wire.make_polygon([a, c, d], close=True)))
+    m.solid("ground/surface", Shell(faces), "ground", name="ground")
 
 
 def floor(m: Model, g: Geometry):
@@ -126,6 +159,12 @@ def floor(m: Model, g: Geometry):
     for y in rows:
         m.block("floor/sill", 0, P.LENGTH, y - w / 2, y + w / 2, 0, h, material="treated",
                 note=f"drill Ø{P.ROD_DIAMETER + 2} at rods, counterbore for washer+nut")
+    # threshold beam under the west ends of the sills, on tubes 13-15
+    tw, th = P.THRESHOLD_BEAM
+    xw = P.ROD_X0
+    m.block("floor/threshold-beam", xw - tw / 2, xw + tw / 2, 0, P.THRESHOLD_LENGTH, -th, 0,
+            axis="y", material="treated", name="threshold-beam",
+            note=f"under the sills across tubes 13-15; drill Ø{P.ROD_DIAMETER + 2} at rods")
     jt, jh = P.JOIST
     xs = [0] + [c - jt / 2 for c in layout(jt, P.LENGTH - jt, P.JOIST_SPACING)] + [P.LENGTH - jt]
     for ya, yb in zip(rows, rows[1:]):
@@ -294,6 +333,7 @@ def roof(m: Model, g: Geometry):
 def build() -> tuple[Model, Geometry]:
     m = Model()
     g = geometry()
+    ground(m)
     foundation(m)
     floor(m, g)
     for w in walls(g):
@@ -307,7 +347,11 @@ def summary(m: Model, g: Geometry) -> str:
     rows = [
         ("Footprint (sill beams)", f"{P.LENGTH} x {P.WIDTH} mm = {P.LENGTH * P.WIDTH / 1e6:.2f} m²"),
         ("Highest point above ground", f"{bb.max.Z - P.GROUND_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
-        ("Floor deck above ground", f"{g.deck_top - P.GROUND_Z:.0f} mm"),
+        ("Measured ground at the tubes", "{:.0f} (tube {}) to {:.0f} (tube {}) mm".format(
+            *max(((t.ground, n) for n, t in tubes().items())),
+            *min(((t.ground, n) for n, t in tubes().items())))),
+        ("Height-limit reference ground (GROUND_Z)", f"{P.GROUND_Z} mm (assumption)"),
+        ("Floor deck above reference ground", f"{g.deck_top - P.GROUND_Z:.0f} mm"),
         ("Roof pitch", f"{P.ROOF_PITCH}°"),
         ("Headroom at front wall (inside)", f"{g.z_under(T) - g.deck_top:.0f} mm under rafters"),
         ("Headroom at back wall (inside)", f"{g.z_under(P.WIDTH - T) - g.deck_top:.0f} mm under rafters"),
