@@ -11,7 +11,7 @@ from build123d import (
 )
 
 from . import params as P
-from .doors import byko_double_door
+from .doors import byko_double_door, genua_window
 from .site import tubes
 from .timber import Model
 
@@ -224,43 +224,66 @@ def walls(g: Geometry) -> list[Wall]:
 
 
 def wall(m: Model, w: Wall, g: Geometry):
+    """German-style wall: posts at corners and openings, full-height diagonal
+    braces (or knee braces in narrow bays), a few intermediate studs."""
     grp = f"wall-{w.name}"
     L = w.length
     z_bot = g.deck_top
+    zb = z_bot + PLY  # top of the bottom plate
     slope = (w.top(L) - w.top(0)) / L
     vplate = PLY * math.sqrt(1 + slope**2)  # vertical thickness of one sloped plate
-
     n_plates = P.TOP_PLATES_BY_WALL.get(w.name, P.TOP_PLATES)
+    PW = P.POST[0]
+    BW = P.BRACE[0]
+    long_wall = w.name in ("front", "back")
 
     def under_plates(s: float) -> float:
         return w.top(s) - n_plates * vplate
 
-    # plane of the underside of the top plates, for trimming members
     top_plane = Plane(origin=(0, 0, under_plates(0)), z_dir=(-slope, 0, 1))
     trim_top = [(top_plane, Keep.BOTTOM)]
 
-    def vertical(s0, z0, z1, part="stud"):
-        """A vertical member at s0..s0+45, from z0 up to z1 (inf = up to the plates)."""
-        lo, hi = sorted((under_plates(s0), under_plates(s0 + PLY)))
-        trims = ()
+    def vertical(s0, width, z0, z1, part, trims=()):
+        """Vertical member s0..s0+width from z0 to z1 (inf = up to the plates)."""
+        lo, hi = sorted((under_plates(s0), under_plates(s0 + width)))
+        trims = list(trims)
         if z1 >= lo - 1e-6:
             z1 = hi
             if hi - lo > 1e-6:
-                trims = trim_top
-        if z1 - z0 < 60:  # too short to be worth a cripple; use blocking
-            return
-        m.block(f"{grp}/{part}", s0, s0 + PLY, 0, T, z0, z1, axis="z", trims=trims)
+                trims += trim_top
+        if z1 - z0 < 30:
+            return None
+        return m.block(f"{grp}/{part}", s0, s0 + width, 0, T, z0, z1, axis="z", trims=trims)
+
+    def s_plane(s, keep):  # vertical plane at s, normal +s
+        return (Plane(origin=(s, 0, 0), z_dir=(1, 0, 0)), keep)
+
+    braces = []  # (foot (s,z), head (s,z)) centre lines, for cutting studs
+
+    def brace(foot, head, s_lo, s_hi, part):
+        """Brace from foot to head, trimmed to the bay s_lo..s_hi and between plates."""
+        (sf, zf), (sh, zh) = foot, head
+        m.stick(f"{grp}/{part}", (sf, T / 2, zf), (sh, T / 2, zh), (T, BW),
+                extend=BW * 2,
+                trims=[s_plane(s_lo, Keep.TOP), s_plane(s_hi, Keep.BOTTOM),
+                       (Plane(origin=(0, 0, zb), z_dir=(0, 0, 1)), Keep.TOP)] + trim_top)
+        braces.append(((sf, zf), (sh, zh)))
 
     with m.at(w.loc):
         openings = [o for o in P.OPENINGS if o.wall == w.name]
+        # occupied intervals along the wall: (s0, s1, kind)
+        members: list[tuple[float, float, str]] = []
+        gaps: list[tuple[float, float]] = []  # opening widths (not bays)
         cut_bottom = []
-        blocked = []
         for o in openings:
             a, b = o.pos - o.width / 2, o.pos + o.width / 2
+            if a - PW < -1e-6 or b + PW > L + 1e-6:
+                m.warnings.append(f"{o.name}: does not fit in the {w.name} wall with its posts")
             ro_bot = (P.SILL[1] if o.floor_cut else z_bot) + o.sill
             ro_top = ro_bot + o.height
+            members += [(a - PW, a, "post"), (b, b + PW, "post")]
+            gaps.append((a, b))
             if o.floor_cut:
-                # cut the floor deck out under the opening
                 cutter = w.loc * (Location((a, 0, P.SILL[1])) * Box(
                     b - a, T, P.FLOOR_SHEET[2] + 1, align=(Align.MIN,) * 3))
                 for p in m.group("floor/deck"):
@@ -268,47 +291,83 @@ def wall(m: Model, w: Wall, g: Geometry):
                         p.cut(cutter)
             if o.unit == "byko-double":
                 byko_double_door(m, "door", a, b, ro_bot, open_deg=P.DOOR_OPEN)
-            if not o.header:
-                # studs either side, full height; the top plate is the head
-                if a - PLY < 0 or b + PLY > L:
-                    m.warnings.append(f"{o.name}: does not fit in {w.name} wall")
-                room = min(under_plates(a), under_plates(b)) - ro_top
-                if room < 0:
-                    m.warnings.append(f"{o.name}: {-room:.0f} mm too high for the {w.name} wall")
-                for s in (a - PLY, b):
-                    vertical(s, z_bot + PLY, math.inf, part="king")
-                cut_bottom.append((a, b))
-                blocked.append((a - PLY, b + PLY))
-                continue
-            if a - 2 * PLY < 0 or b + 2 * PLY > L:
-                m.warnings.append(f"{o.name}: does not fit in {w.name} wall (needs king+jack studs)")
-            hdr_h = P.HEADER[1]
-            room = min(under_plates(a - PLY), under_plates(b + PLY)) - ro_top
-            if room < hdr_h:
-                m.warnings.append(
-                    f"{o.name}: only {room:.0f} mm between opening and top plates, "
-                    f"header needs {hdr_h} – lower the opening by {hdr_h - room:.0f} mm"
-                )
-            # header plies
-            for k in range(P.HEADER_PLIES):
-                m.block(f"{grp}/header", a - PLY, b + PLY, k * PLY, (k + 1) * PLY,
-                        ro_top, ro_top + hdr_h, name=None,
-                        trims=trim_top if abs(slope) > 1e-9 else ())
-            # jack + king studs
-            for s in (a - PLY, b):
-                vertical(s, z_bot + PLY, ro_top, part="jack")
-            for s in (a - 2 * PLY, b + PLY):
-                vertical(s, z_bot + PLY, math.inf, part="king")
-            # cripples above header
-            for c in layout(a - PLY, b + PLY - PLY, P.STUD_SPACING):
-                vertical(c - PLY / 2, ro_top + hdr_h, math.inf, part="cripple")
-            if o.sill:  # window: sill + cripples below
-                m.block(f"{grp}/sill", a, b, 0, T, ro_bot - PLY, ro_bot)
-                for c in layout(a, b - PLY, P.STUD_SPACING):
-                    vertical(c - PLY / 2, z_bot + PLY, ro_bot - PLY, part="cripple")
+            elif o.unit == "genua-550":
+                genua_window(m, f"window/{o.name.replace(' ', '-')}", a, b, ro_bot, ro_top,
+                             open_deg=P.WINDOW_OPEN)
+            room = min(under_plates(a), under_plates(b)) - ro_top
+            if o.header:
+                hdr_h = P.HEADER[1]
+                if room < hdr_h:
+                    m.warnings.append(f"{o.name}: only {room:.0f} mm above the opening, "
+                                      f"header needs {hdr_h}")
+                for k in range(P.HEADER_PLIES):
+                    m.block(f"{grp}/header", a, b, k * PLY, (k + 1) * PLY, ro_top, ro_top + hdr_h,
+                            trims=trim_top if abs(slope) > 1e-9 else ())
+                vertical(a + (b - a) / 2 - PLY / 2, PLY, ro_top + hdr_h, math.inf, "cripple")
+            elif room < 0:
+                m.warnings.append(f"{o.name}: {-room:.0f} mm too high for the {w.name} wall")
+            if o.sill:
+                m.block(f"{grp}/sill", a, b, 0, T, ro_bot - PLY, ro_bot, axis="x")
             else:
                 cut_bottom.append((a, b))
-            blocked.append((a - 2 * PLY, b + 2 * PLY))
+
+        # wall ends: posts on the long walls; nailer studs on the gable walls
+        # unless an opening post already sits there
+        end_w = PW if long_wall else PLY
+        for s0, s1 in ((0, end_w), (L - end_w, L)):
+            if not any(a < s1 and s0 < b for a, b, _ in members):
+                members.append((s0, s1, "post" if long_wall else "stud"))
+        members.sort()
+
+        # clear bays between members (excluding the openings themselves)
+        bays = []
+        for (a0, a1, _), (b0, b1, _) in zip(members, members[1:]):
+            if b0 - a1 < 1 or any(abs(a1 - ga) < 1 and abs(b0 - gb) < 1 for ga, gb in gaps):
+                continue
+            if b0 - a1 > P.BRACE_MAX_BAY:  # split with a post in the middle
+                mid = (a1 + b0) / 2
+                members.append((mid - PW / 2, mid + PW / 2, "post"))
+                bays += [(a1, mid - PW / 2), (mid + PW / 2, b0)]
+            else:
+                bays.append((a1, b0))
+
+        for s0, s1, kind in members:
+            vertical(s0, s1 - s0, zb, math.inf, kind)
+
+        # braces
+        studs = []  # intermediate stud positions (s0)
+        for lo, hi in bays:
+            width = hi - lo
+            n = math.ceil(width / P.STUD_MAX_SPACING) - 1
+            studs += [lo + width * (k + 1) / (n + 1) - PLY / 2 for k in range(n)]
+            # head at the end of the bay nearer to the end of the wall
+            head_s, foot_s = (lo, hi) if (lo + hi) / 2 < L / 2 else (hi, lo)
+            height = under_plates(head_s) - zb
+            if math.degrees(math.atan2(height, width)) <= P.BRACE_MAX_ANGLE:
+                brace((foot_s, zb), (head_s, under_plates(head_s)), lo, hi, "brace")
+            else:  # knee braces from both sides of the bay
+                # leave room for the braces' flared heads to clear each other
+                r = min(P.KNEE_REACH, width / 2 - BW)
+                for s_post, d in ((lo, 1), (hi, -1)):
+                    zt = under_plates(s_post)
+                    brace((s_post, zt - r), (s_post + d * r, under_plates(s_post + d * r)),
+                          lo, hi, "knee-brace")
+
+        # intermediate studs, cut around any brace that crosses them
+        for s0 in studs:
+            sc = s0 + PLY / 2
+            crossing = [(f, h) for f, h in braces if min(f[0], h[0]) < sc < max(f[0], h[0])]
+            if not crossing:
+                vertical(s0, PLY, zb, math.inf, "stud")
+                continue
+            (sf, zf), (sh, zh) = crossing[0]
+            k = (zh - zf) / (sh - sf)
+            dz = BW / 2 * math.sqrt(1 + k * k)
+            lower = Plane(origin=(sf, 0, zf - dz), z_dir=(-k, 0, 1))
+            upper = Plane(origin=(sf, 0, zf + dz), z_dir=(-k, 0, 1))
+            z_at = [zf + (s - sf) * k for s in (s0, s0 + PLY)]
+            vertical(s0, PLY, zb, max(z_at) - dz, "stud", trims=[(lower, Keep.BOTTOM)])
+            vertical(s0, PLY, min(z_at) + dz, math.inf, "stud", trims=[(upper, Keep.TOP)])
 
         # bottom plate, split at door openings
         s = 0.0
@@ -318,19 +377,11 @@ def wall(m: Model, w: Wall, g: Geometry):
             s = b
 
         # top plates (sloped on gable walls), plumb cut at the ends
-        ends = [(Plane(origin=(0, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
-                (Plane(origin=(L, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)]
+        ends = [s_plane(0, Keep.TOP), s_plane(L, Keep.BOTTOM)]
         for k in range(n_plates):
             dz = k * vplate
             m.stick(f"{grp}/top-plate", (0, T / 2, w.top(0) - dz), (L, T / 2, w.top(L) - dz),
                     (T, PLY), align_z=Align.MAX, extend=100, trims=ends)
-
-        # regular studs: end studs + layout
-        studs = [0.0, L - PLY] + [c - PLY / 2 for c in layout(PLY, L - PLY, P.STUD_SPACING)]
-        for s in studs:
-            if any(a - PLY < s < b for a, b in blocked):
-                continue
-            vertical(s, z_bot + PLY, math.inf)
 
 
 # --------------------------------------------------------------------------

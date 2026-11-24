@@ -156,21 +156,41 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 ## 6. Walls
 
-- ⚠️ 45 × 95 studs at 600 mm centres, one bottom plate, double top plate.
-- ⚠️ Long walls (front and back) run the full 4.8 m. Gable walls (left and right)
-  fit between them.
-- ⚠️ Walls stand on the floor deck (platform framing).
-- ⚠️ Openings framed with king studs, jack studs, a two-ply 45 × 145 header,
-  cripples above, and for windows a sill with cripples below.
-- ⚠️ Simple corners (no extra corner studs for nailing the inside lining).
-- ❓ Q-WALL-1: Stud size and spacing?
+- ✅ **"German style" framing** (decision 2026-11-24): fewer, heavier members
+  and large triangles, not thin studs held square only by sheathing and its
+  screws. The reason is the coastal site: erosion (salt, damp) and extreme
+  wind. In the model (`wall()` in build.py):
+  - ✅ Wall depth stays **95**. **95 × 95 posts** at the long-wall corners,
+    both sides of every opening, and in the middle of any clear bay wider
+    than 2.4 m.
+  - ✅ **Full-height diagonal braces** in every clear bay between posts,
+    corner to corner, plus **knee braces** where a full diagonal would be
+    steeper than 60° (narrow bays).
+  - ⚠️ Braces are 95 × 95 and lean out towards the wall ends (heads at the
+    ends, feet towards the middle), so each wall has braces both ways.
+  - ⚠️ Knee braces at 45°, up to 600 reach (less in narrow bays so the two
+    heads don't clash).
+  - ⚠️ Intermediate studs 45 × 95, evenly spaced in each bay, at most 1.2 m
+    apart. Where a stud crosses a brace it's cut in two around it.
+  - ⚠️ Openings: a two-ply 45 × 145 header and a 45 × 95 sill rail between the
+    posts (housed or screwed into the posts), one cripple above the header.
+    No jack studs.
+  - ⚠️ Gable walls end in 45 × 95 nailer studs against the long-wall corner
+    posts.
+  - ⚠️ Long walls run the full 4.8 m. Gable walls fit between them. Walls
+    stand on the floor deck. Bottom plate 45 × 95, double top plate (single on
+    the west wall).
+  - Current layout: front wall `\ | window | /`. Back wall: two braced
+    bays, the window, then a narrow bay with knee braces. East wall `\ | /`
+    around a centre post. West wall: the door, then a narrow bay with knee
+    braces.
+- ✅ Q-WALL-1: see above.
 - ❓ Q-WALL-2: Build-up from outside in: cladding type (vertical boards,
   corrugated steel, …), battens / air gap, wind barrier, sheathing (plywood
   or OSB for bracing?), insulation (now or later?), vapour barrier, inside
   lining?
 - ❓ Q-WALL-3: How should the corners be built?
-- ❓ Q-WALL-4: How is the frame braced against wind: sheathing or diagonal
-  braces?
+- ✅ Q-WALL-4: Diagonal braces (see above). ❓ Sheathing as well?
 - ❓ Q-WALL-5: How are the walls anchored to the sill beams / rods (storm
   uplift)?
 
@@ -251,15 +271,30 @@ sleep or work? For the boat?
 
 ## 9. Openings
 
+**Windows** ✅ (2026-11-24): the north and south windows are the same unit
+at the same height: **Genua / RODA top-hung window 550 × 550**, untreated
+pine, BAUHAUS 1008583, 59,995 kr.
+<https://www.bauhaus.is/gluggi-toppstyrdur-550-x-550-mm-omedhondladur>
+- From the maker's declaration of performance (RODA DoP D56:24-387): pine D56
+  profile (56 mm deep) with a 24 mm double-glazed unit, made for **outward
+  opening**. Uw ≈ 1.5 W/m²K, wind resistance class C3, watertightness AE1100.
+- The face widths of the frame (~55) and sash (~50) are ⚠️ scaled from the
+  photo.
+- ⚠️ Rough opening 570 × 570 (10 mm fitting gap all round).
+- ⚠️ **Sill height 1000 above the floor deck** (bottom of the rough opening).
+  Not given yet. ❓ Q-OPN-2b: what sill height?
+- Drawn in the model (`genua_window` in doors.py). `WINDOW_OPEN` swings the
+  sash out.
+
 Window positions are ✅ OK as placed (2026-11-23). The door size is still a
 placeholder. Current openings (`pos` = centre, from the left end of the wall
 seen from outside; sizes are rough opening):
 
 | Name | Wall | pos | Width | Height | Sill |
 |---|---|---:|---:|---:|---:|
-| door (BYKO 150×200) | left (gable, west) | 795 | 1500 | 2000 | 0, on the beams |
-| window front | front | 2500 | 900 | 500 | 700 |
-| window back | back | 1500 | 600 | 600 | 1000 |
+| door (BYKO 150×200) | left (gable, west) | 845 | 1500 | 2000 | 0, on the beams |
+| window front | front | 2500 | 570 | 570 | 1000 |
+| window back | back | 1500 | 570 | 570 | 1000 |
 
 - ✅ The door is in the west gable wall, wider than a standard door. Door
   units of **145 cm** have been found. ❓ Exact unit and size to follow; the
@@ -365,6 +400,9 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | German-style wall framing: 95×95 posts, full-height diagonals and knee braces, few 45×95 studs; wall depth stays 95 | The coastal site is erosive with extreme wind; the owner doesn't trust sheathing-braced thin-stud walls. Keeping 95 depth keeps the door fit and the inside size. |
+| 2026-11-24 | North and south windows: the same Genua 550 × 550 top-hung window at the same height | Owner's choice. |
+| 2026-11-24 | Door moved 50 mm south (rough opening starts 95 from the north corner) | Room for a 95 × 95 post between the door and the corner. |
 | 2026-11-24 | Frame 4800 × 2800 (rods 50 mm from the beam ends); 50 mm cladding budget → 4900 × 2900 outside. West end joist doubled, resting on the threshold beam | The owner's original plan, corrected in the model. Keeps 100 mm margin to the 5 × 3 m limit. The gable wall stands over the threshold beam, which carries the end joists where there's no room for hangers. |
 | 2026-11-24 | West door: BYKO 150×200 double door against the back corner; floor deck cut out under it; single top plate and no header on the west wall. Model pitch set to 3° (suggested) | Gains 67 mm so the 2 m door fits under a low roof. The west gable wall carries no roof load. |
 | 2026-11-24 | Green roof, 30–50 mm soil, an edge level with the soil; plants don't count towards the height | The owner's choice. Corrugated steel and battens removed from the model. |
@@ -382,6 +420,11 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (9):** Walls reframed in German style (posts, diagonals,
+  knee braces). Both windows replaced with the Genua 550 unit, drawn in the
+  model. All framing, door and window pieces checked for overlaps (none).
+  **Next:** window sill height (Q-OPN-2b), and whether to add sheathing
+  too.
 - **2026-11-24 (8):** Drew the BYKO door in the model from the product
   photo and build-up drawing, with leaves that can be swung open.
 - **2026-11-24 (7):** Corrected the frame to 4800 × 2800 (it was

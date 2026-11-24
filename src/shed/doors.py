@@ -103,3 +103,40 @@ def byko_double_door(m: Model, group: str, a: float, b: float, z0: float,
                 l_a, l_b = sorted((tface + d * 12, tface + d * 30))
                 lever = _box(hs - 9, hs + 130, l_a, l_b, hz - 9, hz + 9)
                 m.solid(group, swing * (rose + lever), "steel", name=None)
+
+
+# Genua / RODA top-hung window 550 x 550 (BAUHAUS 1008583): pine D56 profile,
+# 24 mm double glazing, opens outwards. Face widths scaled from the photo.
+WIN_SIZE = 550
+WIN_DEPTH = 56
+WIN_FRAME = 55  # frame face width
+WIN_SASH = 50  # sash face width
+WIN_GLASS = 24
+
+
+def genua_window(m: Model, group: str, a: float, b: float, z0: float, z1: float,
+                 t_out: float = -10, open_deg: float = 0):
+    """Window centred in the rough opening s = a..b, z = z0..z1.
+
+    The sash is hinged at the top on the outer face; open_deg swings it out.
+    """
+    sc, zc = (a + b) / 2, (z0 + z1) / 2
+    h = WIN_SIZE / 2
+    s0, s1, f0, f1 = sc - h, sc + h, zc - h, zc + h
+    t_in = t_out + WIN_DEPTH
+    fw = WIN_FRAME
+    frame = _box(s0, s1, t_out, t_in, f0, f1) - _box(s0 + fw, s1 - fw, t_out - 1, t_in + 1,
+                                                    f0 + fw, f1 - fw)
+    name = group.split("/")[-1]
+    m.solid(group, frame, "door", name=f"{name}-frame")
+    # sash in the frame opening, flush with the outer face
+    q0, q1, r0, r1 = s0 + fw + 2, s1 - fw - 2, f0 + fw + 2, f1 - fw - 2
+    swing = (Location((0, t_out, r1)) * Location((0, 0, 0), (-open_deg, 0, 0))
+             * Location((0, -t_out, -r1)))
+    sw = WIN_SASH
+    sash = _box(q0, q1, t_out, t_out + 45, r0, r1) - _box(q0 + sw, q1 - sw, t_out - 1,
+                                                          t_out + 46, r0 + sw, r1 - sw)
+    m.solid(group, swing * sash, "door", name=f"{name}-sash")
+    glass = _box(q0 + sw - 10, q1 - sw + 10, t_out + 10, t_out + 10 + WIN_GLASS,
+                 r0 + sw - 10, r1 - sw + 10)
+    m.solid(group, swing * glass, "glass", name=f"{name}-glass")

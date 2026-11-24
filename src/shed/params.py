@@ -66,14 +66,21 @@ JOIST_SPACING = FLOOR_SHEET[0] / 4  # 610 c/c so sheet ends land on a joist
 # --------------------------------------------------------------------------
 # Walls
 # --------------------------------------------------------------------------
-STUD = (45, 95)  # thickness along wall x depth of wall
-STUD_SPACING = 600
+# "German style" framing (owner's choice 2026-11-24): fewer, heavier members
+# and large triangles instead of relying on sheathing for bracing.
+STUD = (45, 95)  # intermediate studs: thickness along wall x depth of wall
+STUD_MAX_SPACING = 1200  # studs evenly spaced in each bay, at most this far apart
+POST = (95, 95)  # long-wall corners, both sides of openings, bay-splitting posts
+BRACE = (95, 95)  # diagonals and knee braces: in-plane width x wall depth
+BRACE_MAX_BAY = 2400  # a clear bay wider than this gets a post in the middle
+BRACE_MAX_ANGLE = 60  # steeper than this (from horizontal): knee braces instead
+KNEE_REACH = 600  # horizontal (and vertical) reach of a 45° knee brace
 TOP_PLATES = 2  # double top plate
 # Walls with a different number of top plates. The west gable wall carries no
 # roof load (the end rafter spans front to back), so one plate gives the door
 # more height.
 TOP_PLATES_BY_WALL = {"left": 1}
-HEADER = (45, 145)  # each ply, on edge; two plies + a filler make a header
+HEADER = (45, 145)  # each ply, on edge, between the opening posts
 HEADER_PLIES = 2
 
 # --------------------------------------------------------------------------
@@ -105,6 +112,15 @@ GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 # --------------------------------------------------------------------------
 
 
+# Window: Genua / RODA top-hung window 550 x 550, untreated pine, D56 profile,
+# double glazing, opens outwards (BAUHAUS 1008583). Both windows the same size
+# and height. ASSUMPTIONS: 10 mm fitting gap all round; sill height.
+WINDOW_UNIT = 550
+WINDOW_RO = WINDOW_UNIT + 20
+WINDOW_SILL = 1000  # ASSUMPTION: bottom of the rough opening above the floor deck
+WINDOW_OPEN = 0  # sash opening angle in degrees, to check it in the model
+
+
 @dataclass
 class Opening:
     name: str
@@ -113,7 +129,7 @@ class Opening:
     width: float
     height: float
     sill: float = 0.0  # 0 = door
-    # False: no header or jack studs; the top plate (and the roof above) is
+    # False: no header; the top plate (and the roof above) is
     # the head. Only for walls that don't carry roof load.
     header: bool = True
     # True: the floor deck is cut out and the opening starts on the beams /
@@ -125,11 +141,13 @@ class Opening:
 
 OPENINGS: list[Opening] = [
     # BYKO / Palmako double door, rough opening 150 x 200, against the back
-    # (north) end of the west wall with one stud between it and the corner.
-    Opening("door", "left", pos=45 + 1500 / 2, width=1500, height=2000,
+    # (north) end of the west wall with one post between it and the corner.
+    Opening("door", "left", pos=POST[0] + 1500 / 2, width=1500, height=2000,
             header=False, floor_cut=True, unit="byko-double"),
-    Opening("window front", "front", pos=2500, width=900, height=500, sill=700),
-    Opening("window back", "back", pos=1500, width=600, height=600, sill=1000),
+    Opening("window front", "front", pos=2500, width=WINDOW_RO, height=WINDOW_RO,
+            sill=WINDOW_SILL, unit="genua-550"),
+    Opening("window back", "back", pos=1500, width=WINDOW_RO, height=WINDOW_RO,
+            sill=WINDOW_SILL, unit="genua-550"),
 ]
 
 # Door leaves' opening angle in degrees, (left, right) seen from outside. The

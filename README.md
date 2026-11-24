@@ -56,7 +56,7 @@ to measure or edit the model by hand there.
 |---|---|
 | [src/shed/params.py](src/shed/params.py) | **Every dimension and design choice.** Most changes start here. |
 | [src/shed/build.py](src/shed/build.py) | Builds the foundation, floor, walls (with openings) and roof from the params. Also holds the key-dimensions summary. |
-| [src/shed/doors.py](src/shed/doors.py) | Bought door units drawn in their openings (BYKO double door). |
+| [src/shed/doors.py](src/shed/doors.py) | Bought units drawn in their openings: the BYKO double door and the Genua 550 window. |
 | [src/shed/timber.py](src/shed/timber.py) | The modelling layer: `Model`, `Piece`, `stick()`, `block()`, `sheet()`, trims and cuts. |
 | [src/shed/cutlist.py](src/shed/cutlist.py) | Cut list, stock-length optimiser, sheet counts, and the CUTLIST.md report. |
 | [src/shed/\_\_init\_\_.py](src/shed/__init__.py) | The `shed` command line (`show`, `export`). |
@@ -91,7 +91,7 @@ to measure or edit the model by hand there.
 `uv run shed export` (and `show`) prints warnings, which are also written into
 CUTLIST.md, for:
 
-- an opening too close to a wall end for its king and jack studs
+- an opening too close to a wall end for its posts
 - a header that doesn't fit between an opening and the top plates
 
 The key-dimensions table in CUTLIST.md shows the highest point above ground
