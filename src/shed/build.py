@@ -54,7 +54,7 @@ def geometry() -> Geometry:
     y_start, y_end = -P.EAVE_OVERHANG, P.WIDTH + P.BACK_OVERHANG
     above_rafter = P.ROOF_DECK_SHEET[2] + P.BATTEN[1] + P.ROOFING_THICKNESS
     # highest point = top back corner of the roofing
-    top = P.GROUND_Z + P.HEIGHT_LIMIT
+    top = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT
     z0 = top - (y_end * tan + P.RAFTER[1] / cos + above_rafter * cos)
     return Geometry(deck_top, tan, cos, y_start, y_end, z0)
 
@@ -361,12 +361,11 @@ def summary(m: Model, g: Geometry) -> str:
     bb = m.to_compound().bounding_box()
     rows = [
         ("Footprint (sill beams)", f"{P.LENGTH} x {P.WIDTH} mm = {P.LENGTH * P.WIDTH / 1e6:.2f} m²"),
-        ("Highest point above ground", f"{bb.max.Z - P.GROUND_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
+        ("Highest point above underside of sill beams", f"{bb.max.Z - P.HEIGHT_REF_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
         ("Measured ground at the tubes", "{:.0f} (tube {}) to {:.0f} (tube {}) mm".format(
             *max(((t.ground, n) for n, t in tubes().items())),
             *min(((t.ground, n) for n, t in tubes().items())))),
-        ("Height-limit reference ground (GROUND_Z)", f"{P.GROUND_Z} mm (assumption)"),
-        ("Floor deck above reference ground", f"{g.deck_top - P.GROUND_Z:.0f} mm"),
+        ("Floor deck above underside of sill beams", f"{g.deck_top:.0f} mm"),
         ("Roof pitch", f"{P.ROOF_PITCH}°"),
         ("Headroom at front wall (inside)", f"{g.z_under(T) - g.deck_top:.0f} mm under rafters"),
         ("Headroom at back wall (inside)", f"{g.z_under(P.WIDTH - T) - g.deck_top:.0f} mm under rafters"),

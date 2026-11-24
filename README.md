@@ -69,7 +69,8 @@ to measure or edit the model by hand there.
   2.8 m width (front wall at y = 0, back wall at y = 2800), **Z** is up.
   On site: **back = north = sea side**, so +X points east and +Y points north.
 - **z = 0** is the top of the concrete sonotubes, which is the underside of the
-  sill beams. The ground level is the parameter `GROUND_Z`.
+  sill beams. The 2.5 m height limit is measured from here
+  (`HEIGHT_REF_Z`). The measured ground comes from docs/concrete.csv.
 - The sonotubes are numbered 1–15 as on site (see docs/DESIGN.md §4).
   `uv run shed show foundation labels` shows just the tubes with their numbers.
 - The walls are named `front` (south), `right` (east), `back` (north), `left` (west), going round the

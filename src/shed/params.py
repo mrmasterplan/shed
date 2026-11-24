@@ -30,10 +30,6 @@ SONOTUBE_DIAMETER = 250  # ASSUMPTION
 # site.py). LASER_ZERO is the laser reading (cm) of the beam underside: 2 cm
 # above the top of tube 1, which was cast to ground level at reading 100.
 LASER_ZERO = 98
-# Reference ground level for the HEIGHT_LIMIT. ASSUMPTION: how the limit is
-# measured is still open (Q-REG-1). Measured ground at the tubes ranges from
-# -20 (tube 1, SE) to -480 (tube 15, NW).
-GROUND_Z = -200
 GROUND_MARGIN = 2000  # how far the ground surface is drawn past the tubes
 
 # --------------------------------------------------------------------------
@@ -70,7 +66,10 @@ HEADER_PLIES = 2
 # --------------------------------------------------------------------------
 # Roof: mono-pitch, rising from the front wall (y=0) to the back wall
 # --------------------------------------------------------------------------
-HEIGHT_LIMIT = 2500  # above GROUND_Z, highest point of the building
+HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
+# The 2.5 m is measured from the underside of the main sill beams (model zero),
+# i.e. the top of the foundation (owner's decision 2026-11-24, see DESIGN.md).
+HEIGHT_REF_Z = 0
 ROOF_PITCH = 10.0  # degrees. ASSUMPTION: check minimum for chosen roofing
 RAFTER = (45, 145)  # thickness x depth
 EAVE_OVERHANG = 250  # horizontal, past front wall outer face

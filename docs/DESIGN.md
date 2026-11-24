@@ -34,9 +34,14 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
   high.
 - ✅ The overall size in the model (2.8 × 5.0 m frame) looks right.
-- ❓ Q-REG-1: Exactly how is the 2.5 m measured? From the lowest ground at the
-  wall, the average ground level, the top of the foundation, or the floor? Is
-  it the highest point (ridge) or something else?
+- ✅ Q-REG-1: **The 2.5 m is measured from the underside of the main sill
+  beams (model z = 0) to the highest point of the building.** (Decision
+  2026-11-24.) Background: a builder said sheds like this are normally only
+  challenged if a neighbour complains. Measuring from the highest point of
+  the foundation is almost certainly fine, and a small overshoot would
+  probably not bother anyone. The ground falls away below the beams (by up to
+  480 mm at tube 15), so measured from the ground the shed is taller than
+  2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
   cladding), or as the inside floor area?
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
@@ -107,9 +112,6 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - The model draws the ground as a transparent brown surface through these
     points (group `ground`). It extends 2 m beyond the tubes, and the outer
     edge follows the best-fit plane.
-- ⚠️ The height limit is still measured from a single reference ground level,
-  `GROUND_Z = -200`. Which ground level counts is open (Q-REG-1). The measured
-  range is -20 to -480.
 - ❓ Q-FND-1b: How do the beams bear on the tubes across the 90–120 mm gap
   (levelling nuts and washers on the rods, packers, grout)? This decides
   whether nuts are needed under the beams, and the rod lengths.
@@ -168,7 +170,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
   the gable ends. 18 mm roof deck, 25 × 50 battens, corrugated steel.
 - The roof height is **solved from the height limit**: the highest point is set
-  exactly to `GROUND_Z + HEIGHT_LIMIT`, and the wall heights follow from that.
+  exactly to `HEIGHT_REF_Z + HEIGHT_LIMIT` (= 2500 above the beam underside), and the wall heights follow from that.
 - ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
 - ❓ Q-ROOF-2: Pitch?
 - ❓ Q-ROOF-3: Roofing material (corrugated steel, standing seam, membrane,
@@ -181,18 +183,19 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 ## 8. Height budget
 
-This is the tightest limit in the design. With the placeholder roof (10°
-mono-pitch) and the assumed 200 mm from ground to concrete:
+This is the tightest limit in the design. The 2.5 m runs from the underside
+of the sill beams (Q-REG-1). With the placeholder roof (10° mono-pitch):
 
 | Item | Value |
 |---|---|
-| Highest point above ground | 2500 (at the limit) |
-| Floor deck above ground | 322 |
-| Headroom at front wall, under rafters | ~1465 |
-| Headroom at back wall, under rafters | ~1925 |
+| Highest point above underside of sill beams | 2500 (at the limit) |
+| Floor deck above underside of sill beams | 122 |
+| Headroom at front wall, under rafters | ~1665 |
+| Headroom at back wall, under rafters | ~2125 |
 
 Things that change it, roughly:
-- Every 10 mm less between ground and floor adds 10 mm everywhere.
+- Every 10 mm less between the beam underside and the floor surface adds
+  10 mm everywhere.
 - A lower pitch evens out the front and back heights: about 50 mm per degree
   at the low wall.
 - A thinner roof build-up (rafter + deck + battens + roofing) adds height
@@ -253,6 +256,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-24 | Height limit (2.5 m) measured from the underside of the main sill beams | The owner's reading of the rule, backed up by a builder: sheds like this are rarely challenged unless a neighbour complains. Gains 200 mm of headroom compared with the earlier assumed reference. |
 | 2026-11-24 | Model zero = underside of the sill beams = laser reading 98 (2 cm above tube 1) | Tube 1 sits at ground level. A 2 cm gap lets water run off under the beam. |
 | 2026-11-24 | 100 × 100 threshold beam across tubes 13–15, under the sills | Stronger threshold for the wide west door, and support for the ramp. Tubes 13–15 were cast 10 cm lower for it. |
 | 2026-11-23 | Back wall (high side) = north = sea side. Window positions accepted | Given by the owner. |
@@ -266,6 +270,10 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-24 (3):** Height reference set to the underside of the sill
+  beams (Q-REG-1). Headroom is now about 1665 at the front and 2125 at the
+  back. **Next:** Q-FND-1b, the door size (Q-OPN-1), roof pitch and material
+  (Q-ROOF-2, Q-ROOF-3).
 - **2026-11-24 (2):** The ground beyond the tubes now follows the
   best-fit plane instead of being extended level.
 - **2026-11-24:** Added the site levels from `docs/concrete.csv`: measured
