@@ -225,7 +225,7 @@ def walls(g: Geometry) -> list[Wall]:
 
 def wall(m: Model, w: Wall, g: Geometry):
     """German-style wall: posts at corners and openings, full-height diagonal
-    braces (or knee braces in narrow bays), a few intermediate studs."""
+    braces (brace pairs in narrow bays), a few intermediate studs."""
     grp = f"wall-{w.name}"
     L = w.length
     z_bot = g.deck_top

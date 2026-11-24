@@ -71,7 +71,7 @@ JOIST_SPACING = FLOOR_SHEET[0] / 4  # 610 c/c so sheet ends land on a joist
 STUD = (45, 95)  # intermediate studs: thickness along wall x depth of wall
 STUD_MAX_SPACING = 1200  # studs evenly spaced in each bay, at most this far apart
 POST = (95, 95)  # long-wall corners, both sides of openings, bay-splitting posts
-BRACE = (95, 95)  # diagonals and knee braces: in-plane width x wall depth
+BRACE = (95, 95)  # diagonal braces: in-plane width x wall depth
 BRACE_MAX_BAY = 2400  # a clear bay wider than this gets a post in the middle
 # A single diagonal steeper than this (from horizontal) is replaced by a pair
 # of braces from the foot and head of the wall-end post, meeting halfway up the
