@@ -96,11 +96,15 @@ HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
 # The 2.5 m is measured from the underside of the main sill beams (model zero),
 # i.e. the top of the foundation (owner's decision 2026-11-24, see DESIGN.md).
 HEIGHT_REF_Z = 0
-ROOF_PITCH = 3.0  # degrees. Suggested; the west door fits up to ~4.2° (see DESIGN.md)
+ROOF_PITCH = 3.0  # degrees. Suggested; the west door fits up to ~4.45° (see DESIGN.md)
 RAFTER = (45, 145)  # thickness x depth
-EAVE_OVERHANG = 250  # horizontal, past front wall outer face
-BACK_OVERHANG = 150  # horizontal, past back wall outer face
-GABLE_OVERHANG = 100  # roof deck past gable walls
+# No overhangs (owner, 2026-11-25): the roof stops flush with the outer face
+# of the wall framing on all four sides. The cladding runs up over the rafter
+# ends to the flashing, which comes from the green roof over the raised edge
+# and down onto the outside of the wall.
+EAVE_OVERHANG = 0  # horizontal, past front wall outer face
+BACK_OVERHANG = 0  # horizontal, past back wall outer face
+GABLE_OVERHANG = 0  # roof deck past gable walls
 ROOF_DECK_SHEET = (2440, 1220, 18)
 RAFTER_SPACING = ROOF_DECK_SHEET[0] / 4
 # Green roof on the deck. The height limit counts to the top of the soil and

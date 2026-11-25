@@ -45,9 +45,8 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   480 mm at tube 15), so measured from the ground the shed is taller than
   2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
-  cladding), or as the inside floor area? Note that the roof overhangs
-  (250 front, 150 back, 100 at the gables) make the roof larger than the
-  walls (about 5.0 × 3.2 m in plan).
+  cladding), or as the inside floor area? Since 2026-11-25 the roof has
+  no overhangs, so it is no larger than the framing in plan (4.8 × 2.8 m).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
   distance to the shoreline, fire separation from the future house, or a
   ban on sleeping in it? Write down the source (regulation section or link)
@@ -219,25 +218,39 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     soil), ripped from 45 × 95. The eave edge needs drainage gaps or outlets.
   - The highest point (2.5 m) is the top of the edge at the back.
 - ⚠️ **3°** (suggested, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
-  long walls. 250 mm eave overhang at the front, 150 mm at the back, 100 mm at
-  the gable ends.
+  long walls.
+- ✅ **No overhangs (2026-11-25):** the roof stops flush with the outer face
+  of the wall framing on all four sides. The cladding / weather protection
+  runs up over the rafter ends to the flashing, which comes from the green
+  roof, over the raised edge and down onto the outside of the wall.
+  - Compared with the old overhangs (250 front, 150 back, 100 gables), the
+    back edge, which is the highest point, is 150 mm further in. That lets
+    the whole roof sit about 11 mm higher at 4.2° (8 mm at 3°).
+  - ⚠️ The deck and the raised edge are square to the slope, so at the
+    front (low) edge their top outer corner leans about 6 mm past the
+    framing face. The flashing and cladding cover it.
 - The roof height is **solved from the height limit**: the highest point is set
   exactly to `HEIGHT_REF_Z + HEIGHT_LIMIT` (= 2500 above the beam underside), and the wall heights follow from that.
 - ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
 - ⚠️ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
-  **The model uses 3°.** The west door (§9) fits up to about 4.2°, with
-  38 mm to spare at 3°. At 3° the birdsmouths are only 5 mm deep.
+  **The model uses 3°.** The west door (§9) fits up to about 4.45° (with no
+  overhangs), with 43 mm to spare at 3°. At 3° the birdsmouths are only 5 mm
+  deep.
   Model results (the back is fixed by the height limit, so a lower pitch
   mostly lifts the front):
 
   | Pitch | Fall | Headroom front | Headroom back |
   |---:|---:|---:|---:|
-  | 10° | 1:6 | 1651 | 2111 |
-  | 5° | 1:11 | 1905 | 2133 |
-  | 4° | 1:14 | 1955 | 2138 |
-  | 3° | 1:19 | 2005 | 2142 |
-  | 2° | 1:29 | 2055 | 2146 |
-  | 1.5° | 1:38 | 2080 | 2149 |
+  | 10° | 1:6 | 1677 | 2137 |
+  | 5° | 1:11 | 1918 | 2146 |
+  | 4.2° | 1:14 | 1956 | 2148 |
+  | 4° | 1:14 | 1966 | 2148 |
+  | 3° | 1:19 | 2013 | 2150 |
+  | 2° | 1:29 | 2060 | 2152 |
+  | 1.5° | 1:38 | 2084 | 2152 |
+
+  (No overhangs, 2026-11-25. Owner looked at 4.2° on 2026-11-25 to see how
+  it looks; not decided.)
 
   General membrane and green-roof practice treats about 1:40 (≈1.5°) as the
   minimum *finished* fall, and designers aim steeper to allow for rafter sag
@@ -246,8 +259,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   green-roof supplier.
 - ✅ Q-ROOF-3: Green roof (see above). ❓ Which membrane and which
   green-roof system (sedum mat or loose substrate)?
-- ❓ Q-ROOF-4: Overhangs at the eaves and gable ends? Fascia and barge boards?
-  Gutters?
+- ✅ Q-ROOF-4: Overhangs: **none** (2026-11-25, see above). The cladding
+  covers the rafter ends and a flashing covers the raised edge, so no fascia
+  or barge boards. ❓ Gutters?
 - ❓ Q-ROOF-5: Rafter size? Snow load for the site? A green roof is heavy:
   50 mm of saturated soil plus layers is very roughly 70–100 kg/m², on top of
   snow. The rafters (45 × 145 at 610 over ~2.7 m) and the 18 mm deck should
@@ -275,7 +289,8 @@ Things that change it, roughly:
 - A thinner roof build-up (rafter + deck + battens + roofing) adds height
   everywhere.
 - A gable roof puts the most height in the middle and less at the walls.
-- Cutting the back overhang shorter lowers the highest point.
+- Cutting the back overhang shorter lowers the highest point (done: no
+  overhangs since 2026-11-25).
 
 ❓ Q-HGT-1: What headroom is needed? Standing at the door? Along one side to
 sleep or work? For the boat?
@@ -343,15 +358,18 @@ seen from outside; sizes are rough opening):
   - ✅ **Decided (2026-11-24):** cut the floor deck out under the door, so
     the threshold sits on the beams and end joist (z = 100, +22 mm), and use
     a **single top plate** on the west wall with **no header** (+45 mm).
-    Then the door fits up to about 4.2°:
+    Then the door fits up to about 4.45° (with no overhangs, 2026-11-25;
+    it was about 4.1° with the old overhangs). Spare at the south (low)
+    door post:
 
     | Pitch | Spare above the 2000 opening |
     |---:|---:|
-    | 2° | 69 |
-    | 3° | 38 |
-    | 3.5° | 22 |
-    | 4° | 7 |
-    | 4.2° | 0 |
+    | 2° | 73 |
+    | 3° | 43 |
+    | 3.5° | 28 |
+    | 4° | 14 |
+    | 4.2° | 8 |
+    | 4.45° | 0 |
 
   - ✅ **Head board (2026-11-25):** with no header there was nothing above
     the door to screw the sheathing to. A **45 × 95 laid flat and level on
@@ -418,7 +436,8 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-11-25 | West door: level 45 × 95 head board laid flat on the rough opening, its top cut to the plate slope at the south end | Something to screw the sheathing to above the door. A level 45 board hits the sloped plate by 10 mm at the south end; trimming only that end keeps the 2000 rough opening and the 4.2° pitch margin. |
+| 2026-11-25 | No roof overhangs: the roof stops flush with the framing on all four sides | The owner will run the cladding up over the rafter ends to a flashing that comes over the raised edge from the green roof. It also brings the highest point in, so the roof sits ~11 mm higher and the west door fits up to ~4.45° instead of ~4.1°. |
+| 2026-11-25 | West door: level 45 × 95 head board laid flat on the rough opening, its top cut to the plate slope at the south end | Something to screw the sheathing to above the door. A level 45 board hits the sloped plate by 10 mm at the south end; trimming only that end keeps the 2000 rough opening and the pitch margin. |
 | 2026-11-24 | Narrow bays: a pair of braces meeting halfway up the opening post, replacing knee braces | The owner disliked the knee braces. This is the pattern from the Helden der Werkstatt plan, and keeps both braces near 45°. |
 | 2026-11-24 | German-style wall framing: 95×95 posts, full-height diagonals and knee braces, few 45×95 studs; wall depth stays 95 | The coastal site is erosive with extreme wind; the owner doesn't trust sheathing-braced thin-stud walls. Keeping 95 depth keeps the door fit and the inside size. |
 | 2026-11-24 | North and south windows: the same Genua 550 × 550 top-hung window at the same height | Owner's choice. |
@@ -440,6 +459,10 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-25 (2):** Removed all roof overhangs. Owner tried 4.2° to see
+  how it looks: at 4.2° with the old overhangs the door was 3 mm too high,
+  with no overhangs it has 8 mm spare. The model is committed at 3°.
+  **Next:** decide the pitch (Q-ROOF-2), window sill height (Q-OPN-2b).
 - **2026-11-25 (1):** Added a head board above the west door (owner's
   input), tapered at the south end to clear the top plate. No overlaps.
   **Next:** window sill height (Q-OPN-2b).
