@@ -96,7 +96,7 @@ HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
 # The 2.5 m is measured from the underside of the main sill beams (model zero),
 # i.e. the top of the foundation (owner's decision 2026-11-24, see DESIGN.md).
 HEIGHT_REF_Z = 0
-ROOF_PITCH = 3.0  # degrees. Suggested; the west door fits up to ~4.45° (see DESIGN.md)
+ROOF_PITCH = 4.2  # degrees. Owner's choice 2026-11-25; the west door fits up to ~4.45° (see DESIGN.md)
 RAFTER = (45, 145)  # thickness x depth
 # No overhangs (owner, 2026-11-25): the roof stops flush with the outer face
 # of the wall framing on all four sides. The cladding runs up over the rafter

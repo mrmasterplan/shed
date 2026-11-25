@@ -217,7 +217,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - a 45 mm wide timber edge all round, 60 mm high (top level with the
     soil), ripped from 45 × 95. The eave edge needs drainage gaps or outlets.
   - The highest point (2.5 m) is the top of the edge at the back.
-- ⚠️ **3°** (suggested, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
+- ✅ **4.2°** (owner, 2026-11-25, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls.
 - ✅ **No overhangs (2026-11-25):** the roof stops flush with the outer face
   of the wall framing on all four sides. The cladding / weather protection
@@ -232,10 +232,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - The roof height is **solved from the height limit**: the highest point is set
   exactly to `HEIGHT_REF_Z + HEIGHT_LIMIT` (= 2500 above the beam underside), and the wall heights follow from that.
 - ✅ Q-ROOF-1: Mono-pitch, sloping across the 2.8 m width.
-- ⚠️ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
-  **The model uses 3°.** The west door (§9) fits up to about 4.45° (with no
-  overhangs), with 43 mm to spare at 3°. At 3° the birdsmouths are only 5 mm
-  deep.
+- ✅ Q-ROOF-2: Pitch? The owner wants it low (for headroom) but not flat.
+  **Decided: 4.2° (2026-11-25)**, about 1:14. The west door (§9) fits up to
+  about 4.45° (with no overhangs), so 8 mm spare at 4.2°. Birdsmouths are
+  7 mm deep.
   Model results (the back is fixed by the height limit, so a lower pitch
   mostly lifts the front):
 
@@ -249,13 +249,12 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   | 2° | 1:29 | 2060 | 2152 |
   | 1.5° | 1:38 | 2084 | 2152 |
 
-  (No overhangs, 2026-11-25. Owner looked at 4.2° on 2026-11-25 to see how
-  it looks; not decided.)
+  (No overhangs, 2026-11-25.)
 
   General membrane and green-roof practice treats about 1:40 (≈1.5°) as the
   minimum *finished* fall, and designers aim steeper to allow for rafter sag
-  and tolerances; ponding is bad for the membrane and for sedum. Suggested:
-  **3°**, with 2° as the floor. Check the minimum given by the membrane /
+  and tolerances; ponding is bad for the membrane and for sedum. Suggested
+  was **3°**, with 2° as the floor; 4.2° gives more margin for drainage. Check the minimum given by the membrane /
   green-roof supplier.
 - ✅ Q-ROOF-3: Green roof (see above). ❓ Which membrane and which
   green-roof system (sedum mat or loose substrate)?
@@ -436,6 +435,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-25 | Roof pitch 4.2° (was 3°, suggested) | The owner's choice after seeing it in the model. Steeper fall drains the green roof better; with no overhangs the west door still fits (8 mm spare), at the cost of ~57 mm headroom at the front wall. |
 | 2026-11-25 | No roof overhangs: the roof stops flush with the framing on all four sides | The owner will run the cladding up over the rafter ends to a flashing that comes over the raised edge from the green roof. It also brings the highest point in, so the roof sits ~11 mm higher and the west door fits up to ~4.45° instead of ~4.1°. |
 | 2026-11-25 | West door: level 45 × 95 head board laid flat on the rough opening, its top cut to the plate slope at the south end | Something to screw the sheathing to above the door. A level 45 board hits the sloped plate by 10 mm at the south end; trimming only that end keeps the 2000 rough opening and the pitch margin. |
 | 2026-11-24 | Narrow bays: a pair of braces meeting halfway up the opening post, replacing knee braces | The owner disliked the knee braces. This is the pattern from the Helden der Werkstatt plan, and keeps both braces near 45°. |
@@ -459,9 +459,11 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-25 (3):** Pitch set to 4.2° (Q-ROOF-2 ✅). **Next:** window
+  sill height (Q-OPN-2b), gutters.
 - **2026-11-25 (2):** Removed all roof overhangs. Owner tried 4.2° to see
   how it looks: at 4.2° with the old overhangs the door was 3 mm too high,
-  with no overhangs it has 8 mm spare. The model is committed at 3°.
+  with no overhangs it has 8 mm spare.
   **Next:** decide the pitch (Q-ROOF-2), window sill height (Q-OPN-2b).
 - **2026-11-25 (1):** Added a head board above the west door (owner's
   input), tapered at the south end to clear the top plate. No overlaps.
