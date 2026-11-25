@@ -124,10 +124,10 @@ GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 
 # Window: Genua / RODA top-hung window 550 x 550, untreated pine, D56 profile,
 # double glazing, opens outwards (BAUHAUS 1008583). Both windows the same size
-# and height. ASSUMPTIONS: 10 mm fitting gap all round; sill height.
+# and height. ASSUMPTION: 10 mm fitting gap all round.
 WINDOW_UNIT = 550
 WINDOW_RO = WINDOW_UNIT + 20
-WINDOW_SILL = 1000  # ASSUMPTION: bottom of the rough opening above the floor deck
+WINDOW_SILL = 1000  # owner OK 2026-11-25: bottom of the rough opening above the floor deck
 WINDOW_OPEN = 0  # sash opening angle in degrees, to check it in the model
 
 

@@ -306,8 +306,9 @@ pine, BAUHAUS 1008583, 59,995 kr.
 - The face widths of the frame (~55) and sash (~50) are ⚠️ scaled from the
   photo.
 - ⚠️ Rough opening 570 × 570 (10 mm fitting gap all round).
-- ⚠️ **Sill height 1000 above the floor deck** (bottom of the rough opening).
-  Not given yet. ❓ Q-OPN-2b: what sill height?
+- ✅ **Sill height 1000 above the floor deck** (bottom of the rough opening).
+  ✅ Q-OPN-2b: kept as modelled (owner, 2026-11-25); it has little effect on
+  the rest of the design.
 - Drawn in the model (`genua_window` in doors.py). `WINDOW_OPEN` swings the
   sash out.
 
@@ -435,6 +436,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-25 | Window sill height stays 1000 above the floor deck | The owner is happy with it as modelled, and it has little effect on the rest of the design. |
 | 2026-11-25 | Roof pitch 4.2° (was 3°, suggested) | The owner's choice after seeing it in the model. Steeper fall drains the green roof better; with no overhangs the west door still fits (8 mm spare), at the cost of ~57 mm headroom at the front wall. |
 | 2026-11-25 | No roof overhangs: the roof stops flush with the framing on all four sides | The owner will run the cladding up over the rafter ends to a flashing that comes over the raised edge from the green roof. It also brings the highest point in, so the roof sits ~11 mm higher and the west door fits up to ~4.45° instead of ~4.1°. |
 | 2026-11-25 | West door: level 45 × 95 head board laid flat on the rough opening, its top cut to the plate slope at the south end | Something to screw the sheathing to above the door. A level 45 board hits the sloped plate by 10 mm at the south end; trimming only that end keeps the 2000 rough opening and the pitch margin. |
@@ -459,6 +461,8 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
+  **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
 - **2026-11-25 (3):** Pitch set to 4.2° (Q-ROOF-2 ✅). **Next:** window
   sill height (Q-OPN-2b), gutters.
 - **2026-11-25 (2):** Removed all roof overhangs. Owner tried 4.2° to see
