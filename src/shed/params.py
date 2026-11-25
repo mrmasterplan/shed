@@ -84,6 +84,10 @@ TOP_PLATES = 2  # double top plate
 TOP_PLATES_BY_WALL = {"left": 1}
 HEADER = (45, 145)  # each ply, on edge, between the opening posts
 HEADER_PLIES = 2
+# Openings without a header get a level board laid flat on top of the rough
+# opening (height x wall depth), to screw the sheathing to. Where it would hit
+# the sloped top plate its top is cut to the slope (owner, 2026-11-25).
+HEAD_BOARD = (45, 95)
 
 # --------------------------------------------------------------------------
 # Roof: mono-pitch, rising from the front wall (y=0) to the back wall

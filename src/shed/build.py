@@ -307,6 +307,16 @@ def wall(m: Model, w: Wall, g: Geometry):
                 vertical(a + (b - a) / 2 - PLY / 2, PLY, ro_top + hdr_h, math.inf, "cripple")
             elif room < 0:
                 m.warnings.append(f"{o.name}: {-room:.0f} mm too high for the {w.name} wall")
+            else:
+                # No header: a level board laid flat on top of the opening,
+                # so the sheathing above the opening has something to be
+                # screwed to. Where it would hit the sloped top plate, its top
+                # is cut to the slope.
+                hb = P.HEAD_BOARD[0]
+                taper = [s for s in (a, b) if under_plates(s) - ro_top < hb]
+                note = "level; top cut to the plate slope at the low end" if taper else ""
+                m.block(f"{grp}/head-board", a, b, 0, T, ro_top, ro_top + hb, axis="x",
+                        trims=trim_top if taper else (), note=note)
             if o.sill:
                 m.block(f"{grp}/sill", a, b, 0, T, ro_bot - PLY, ro_bot, axis="x")
             else:

@@ -353,6 +353,13 @@ seen from outside; sizes are rough opening):
     | 4° | 7 |
     | 4.2° | 0 |
 
+  - ✅ **Head board (2026-11-25):** with no header there was nothing above
+    the door to screw the sheathing to. A **45 × 95 laid flat and level on
+    top of the rough opening** (z 2100–2145), between the door posts. The
+    sloped top plate leaves 114 mm above the opening at the north post but
+    only 35 at the south post, so the board's top is **cut to the plate
+    slope at the south end**: the last ~180 mm, down to 35 high at the end.
+    The wedge above the rest of the board stays open.
   - In the model: rough opening y = 1160–2660 (s = 45–1545 from the back
     corner), one full-height stud each side, and the bottom plate and floor
     deck cut out across the opening.
@@ -411,6 +418,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-25 | West door: level 45 × 95 head board laid flat on the rough opening, its top cut to the plate slope at the south end | Something to screw the sheathing to above the door. A level 45 board hits the sloped plate by 10 mm at the south end; trimming only that end keeps the 2000 rough opening and the 4.2° pitch margin. |
 | 2026-11-24 | Narrow bays: a pair of braces meeting halfway up the opening post, replacing knee braces | The owner disliked the knee braces. This is the pattern from the Helden der Werkstatt plan, and keeps both braces near 45°. |
 | 2026-11-24 | German-style wall framing: 95×95 posts, full-height diagonals and knee braces, few 45×95 studs; wall depth stays 95 | The coastal site is erosive with extreme wind; the owner doesn't trust sheathing-braced thin-stud walls. Keeping 95 depth keeps the door fit and the inside size. |
 | 2026-11-24 | North and south windows: the same Genua 550 × 550 top-hung window at the same height | Owner's choice. |
@@ -432,6 +440,9 @@ Newest first. Record the reasons, not only the numbers.
 
 Short notes on what was done and what's next, so work can be picked up later.
 
+- **2026-11-25 (1):** Added a head board above the west door (owner's
+  input), tapered at the south end to clear the top plate. No overlaps.
+  **Next:** window sill height (Q-OPN-2b).
 - **2026-11-24 (10):** Replaced the knee braces in the two narrow bays with
   plan-style brace pairs. **Next:** window sill height (Q-OPN-2b).
 - **2026-11-24 (9):** Walls reframed in German style (posts, diagonals,
