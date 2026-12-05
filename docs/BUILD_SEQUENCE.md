@@ -96,20 +96,23 @@ Rafters with birdsmouths on both long walls, each tied down (Q-ROOF-7).
 
 ## Step 4: roof deck and membrane → Stop C
 
-Roof deck, the raised edge round it, and the membrane. **Do it all in one
-dry weather window.** At about 14 m² it is one or two days' work. Never
-leave the roof deck without its membrane: on a 4.2° slope, water sits on
-the sheets.
+Fascia, roof deck, the raised edge at the back and gables, the drip trim at
+the eave, and the membrane. **Do it all in one dry weather window.** At
+about 14 m² it is one or two days' work. Never leave the roof deck without
+its membrane: on a 4.2° slope, water sits on the sheets.
 
 ⚠️ Suggested: build the raised edge (45 × 60) together with the deck, and
 lay the membrane over it in its final form, so the membrane is laid only
 once. Then:
 
-- **The drainage gaps or outlets in the eave (front) edge must be there
-  from day one.** Otherwise the edge turns the roof into a pond. This is
-  also when gutters need deciding (Q-ROOF-4, ❓).
-- Fix the membrane down over the outside of the edge for now. The flashing
-  can come later.
+- At the eave there is no raised edge (✅ outside gutter, Q-ROOF-4): the
+  membrane runs over the deck edge onto the drip trim, so the roof can't
+  hold water even before the gutter is on. The gutter, the separation
+  profiles and the gravel can come later (step 7).
+- Close the gaps between the rafters above the front wall plate under the
+  eave overhang (Q-ROOF-9, ❓).
+- Fix the membrane down over the outside of the back and gable edges for
+  now. The flashing can come later.
 
 The green-roof layers and soil are not needed to keep the building dry.
 They can wait.
@@ -128,8 +131,9 @@ conditions.
   Q-WALL-5) must be the final ones, not temporary screws.
 - Rain and snow blowing in go through the joists onto the ground and drain
   away. Nothing inside holds water.
-- With no overhangs, the front edge drips straight down the outside of the
-  open south wall. The bottom plates sit on the sill beams and get wet, so
+- Until the gutter is up, the eave drips 50 mm outside the line of the
+  cladding, so splash and wind still wet the bottom of the open south
+  wall. The bottom plates sit on the sill beams and get wet anyway, so
   ⚠️ make the bottom plates pressure-treated.
 - The cut edges of the roof deck at the sides are open. Turn the membrane
   down over them.

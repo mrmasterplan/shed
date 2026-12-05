@@ -45,8 +45,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   480 mm at tube 15), so measured from the ground the shed is taller than
   2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
-  cladding), or as the inside floor area? Since 2026-11-25 the roof has
-  no overhangs, so it is no larger than the framing in plan (4.8 × 2.8 m).
+  cladding), or as the inside floor area? Since 2026-12-05 there is a
+  100 mm eave overhang and an outside gutter at the front, so the outside
+  width is about **3100 mm**, over the 3 m limit. The owner assumes this is
+  OK; if not, the fallback is the inside gutter (§7, Q-ROOF-4).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
   distance to the shoreline, fire separation from the future house, or a
   ban on sleeping in it? Write down the source (regulation section or link)
@@ -234,13 +236,17 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - 18 mm roof deck
   - ⚠️ 10 mm for membrane + root barrier + drainage/protection mat
   - 50 mm soil (the top of the range, for height and load)
-  - a 45 mm wide timber edge all round, 60 mm high (top level with the
-    soil), ripped from 45 × 95. The eave edge needs drainage gaps or outlets.
+  - a 45 mm wide timber edge at the back and the gables, 60 mm high (top
+    level with the soil), ripped from 45 × 95. **No edge at the eave**
+    since 2026-12-05 (Q-ROOF-4): perforated aluminium separation profiles
+    with a ⚠️ 300 mm gravel strip between them hold the soil back, and the
+    membrane runs over the deck edge onto a drip trim.
   - The highest point (2.5 m) is the top of the edge at the back.
 - ✅ **4.2°** (owner, 2026-11-25, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls.
-- ✅ **No overhangs (2026-11-25):** the roof stops flush with the outer face
-  of the wall framing on all four sides. The cladding / weather protection
+- ✅ **No overhangs (2026-11-25) at the back and gables:** the roof stops
+  flush with the outer face of the wall framing. (On all four sides until
+  2026-12-05; now the eave has a short overhang for the gutter, Q-ROOF-4.) The cladding / weather protection
   runs up over the rafter ends to the flashing, which comes from the green
   roof, over the raised edge and down onto the outside of the wall.
   - Compared with the old overhangs (250 front, 150 back, 100 gables), the
@@ -278,9 +284,27 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   green-roof supplier.
 - ✅ Q-ROOF-3: Green roof (see above). ❓ Which membrane and which
   green-roof system (sedum mat or loose substrate)?
-- ✅ Q-ROOF-4: Overhangs: **none** (2026-11-25, see above). The cladding
-  covers the rafter ends and a flashing covers the raised edge, so no fascia
-  or barge boards. ❓ Gutters?
+- ✅ Q-ROOF-4: Overhangs and gutters. Back and gables: **no overhang**
+  (2026-11-25, see above); the cladding covers the rafter ends and a
+  flashing covers the raised edge, so no barge boards. Eave: **outside
+  gutter (owner, 2026-12-05)**, option B in
+  [gutter_options.md](gutter_options.md), chosen for simple construction
+  (no holes in the membrane). In the model:
+  - ⚠️ **Eave overhang 100 mm** past the framing (50 past the cladding).
+    The owner asked to see it with a short overhang. In the Archigreen
+    detail the deck stops at the wall face and only the drip trim and
+    gutter stick out, so 0 is also possible.
+  - ⚠️ 45 × 145 fascia across the rafter tails, top level with the rafter
+    tops; the deck and drip trim run over it.
+  - ⚠️ 100 mm half-round gutter hanging on the fascia, rim 30 below its top.
+  - ⚠️ Two 2 mm aluminium separation profiles (eave edge; gravel / soil)
+    and a 300 mm washed gravel strip.
+  - ❓ Q-ROOF-8: Where does the downpipe go (east or west end), and where
+    does the water go on the ground?
+  - ❓ Q-ROOF-9: With the overhang, the gaps between the rafters above the
+    front wall plate are open under the eave. Close them with blocking
+    between the rafters, or with the cladding / weather barrier run up
+    between them?
 - ❓ Q-ROOF-5: Rafter size? Snow load for the site? A green roof is heavy:
   50 mm of saturated soil plus layers is very roughly 70–100 kg/m², on top of
   snow. The rafters (45 × 145 at 610 over ~2.7 m) and the 18 mm deck should
@@ -446,7 +470,8 @@ The order of work and the places to stop for a season are in
 ## 12. Not modelled yet
 
 - Wall sheathing and cladding, membranes, insulation, inside lining
-- Fascia, barge boards, gutters
+- Drip trim, gutter brackets and downpipe (the fascia, gutter and eave
+  profiles are drawn)
 - Trim around doors and windows, the door leaves and window units themselves
 - Hardware: joist hangers, ties, nuts, washers, screws
 - Drawings (elevations and plan views) exported as SVG/PDF for the build. A
@@ -461,6 +486,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Eave: outside gutter, no raised edge; separation profiles and a gravel strip hold the soil; 100 mm eave overhang with a fascia | The simplest to build: the membrane runs flat over the edge with no outlets through it, and the roof can't hold water. The owner accepts going over 3 m across (about 3100) and falls back on the inside gutter if that's not OK. The overhang is drawn to see how it looks. |
 | 2026-12-05 | Deck edges: triple end joists at both gables, 45 × 45 ledgers on the long sill beams | The walls now stand on the beams, and the bottom plates cover almost all of the beams and end joists, so the deck edges needed their own bearing. Triple joists reuse the joist section; the ledgers fit between the joist hangers. |
 | 2026-12-05 | Floor deck laid last; walls stand on the sill beams and end joists | The site is remote and work will stop for months at a time. The floor deck is what suffers most from rain; without it the bare frame (Stop B) and the roofed frame with open walls (Stop C) can stand through a winter. No workshop, so walls are stick-built in place rather than assembled on the deck. |
 | 2026-11-25 | Window sill height stays 1000 above the floor deck | The owner is happy with it as modelled, and it has little effect on the rest of the design. |
@@ -495,7 +521,13 @@ Short notes on what was done and what's next, so work can be picked up later.
   joists, ledgers on the long sills, deck inset between the walls
   (Q-FLR-4 ✅). Headroom and the height are unchanged. Only rods overlap
   (through tubes and beams, as expected). Owner looked at two gutter options
-  (docs/gutter_options.md). **Next:** gutters (Q-ROOF-4).
+  (docs/gutter_options.md).
+- **2026-12-05 (3):** Outside gutter chosen (Q-ROOF-4 ✅). Modelled a
+  100 mm eave overhang, fascia, half-round gutter, separation profiles and
+  gravel strip; eave timber edge removed. gutter_options.md turned into the
+  comparison. Height, headroom and the door fit unchanged; outside width
+  3100. **Next:** look at the eave in the viewer (overhang or none);
+  Q-ROOF-8 (downpipe), Q-ROOF-9 (closing the eave between the rafters).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.

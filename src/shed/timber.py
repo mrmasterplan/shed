@@ -35,6 +35,8 @@ COLORS = {
     "roofing": "#5b6770",
     "membrane": "#2b2b2b",
     "soil": "#5d7a2e",
+    "gravel": "#b8b2a6",
+    "metal": "#a9b0b5",
     "label": "#d62728",
     "door": "#e8d9a8",
     "hardwood": "#8b5a2b",

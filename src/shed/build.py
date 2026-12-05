@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from build123d import (
-    Align, Box, Face, FontStyle, Keep, Location, Plane, Shell, Text, Vector, Wire, extrude,
+    Align, Box, Cylinder, Face, FontStyle, Keep, Location, Plane, Rot, Shell, Text, Vector, Wire,
+    extrude, split,
 )
 
 from . import params as P
@@ -443,23 +444,46 @@ def roof(m: Model, g: Geometry):
     with m.at(loc):
         for a, b, c, d in tiles(0, Lr, 0, slope_len, *P.ROOF_DECK_SHEET[:2]):
             m.sheet("roof/deck", a, b, c, d, 0, dt)
-        # edge on the deck all round: eave and top edges full length, gable
-        # edges in between. Top level with the soil.
-        m.block("roof/edge", 0, Lr, 0, ew, dt, dt + eh, axis="x", name="roof-edge-eave",
-                note="drainage gaps / outlets needed")
+        # raised edge on the deck at the back (full length) and the gables
+        # (from the eave up). Top level with the soil. No edge at the eave.
         m.block("roof/edge", 0, Lr, slope_len - ew, slope_len, dt, dt + eh, axis="x", name="roof-edge-top")
         for x in (0, Lr - ew):
-            m.block("roof/edge", x, x + ew, ew, slope_len - ew, dt, dt + eh, axis="y")
-        inner = (Lr - 2 * ew) * (slope_len - 2 * ew)
-        m.solid("roof/membrane",
-                Location((ew, ew, dt)) * Box(Lr - 2 * ew, slope_len - 2 * ew, P.GREEN_ROOF_LAYERS,
-                                             align=(Align.MIN,) * 3),
-                "membrane", name="membrane",
-                note=f"{Lr * slope_len / 1e6:.1f} m² deck; turned up over the edges")
-        m.solid("roof/soil",
-                Location((ew, ew, dt + P.GREEN_ROOF_LAYERS)) * Box(Lr - 2 * ew, slope_len - 2 * ew,
-                                                                   P.SUBSTRATE, align=(Align.MIN,) * 3),
-                "soil", name="soil", note=f"{inner / 1e6:.1f} m², {inner * P.SUBSTRATE / 1e9:.2f} m³")
+            m.block("roof/edge", x, x + ew, 0, slope_len - ew, dt, dt + eh, axis="y")
+        lay = P.GREEN_ROOF_LAYERS
+        w_in, y_top = Lr - 2 * ew, slope_len - ew  # between the gable edges; up to the back edge
+
+        def flat(group, y0, y1, z0, h, material, name, note=""):
+            m.solid(group, Location((ew, y0, z0)) * Box(w_in, y1 - y0, h, align=(Align.MIN,) * 3),
+                    material, name=name, note=note)
+
+        flat("roof/membrane", 0, y_top, dt, lay, "membrane", "membrane",
+             f"{Lr * slope_len / 1e6:.1f} m² deck; up over the back and gable edges, "
+             "over the eave edge onto the drip trim")
+        # eave: separation profiles (perforated, so water passes) with gravel between
+        pt, gs = P.SEPARATION_PROFILE, P.EAVE_GRAVEL_STRIP
+        flat("roof/profile", 0, pt, dt + lay, P.SUBSTRATE, "metal", "profile-eave",
+             "perforated aluminium separation profile at the eave edge")
+        flat("roof/gravel", pt, gs - pt, dt + lay, P.SUBSTRATE, "gravel", "gravel",
+             f"washed gravel strip, {w_in * (gs - 2 * pt) * P.SUBSTRATE / 1e9:.2f} m³")
+        flat("roof/profile", gs - pt, gs, dt + lay, P.SUBSTRATE, "metal", "profile-soil",
+             "perforated aluminium separation profile, gravel / soil")
+        soil = w_in * (y_top - gs)
+        flat("roof/soil", gs, y_top, dt + lay, P.SUBSTRATE, "soil", "soil",
+             f"{soil / 1e6:.1f} m², {soil * P.SUBSTRATE / 1e9:.2f} m³")
+
+    # fascia across the rafter tails, top level with the rafter tops so the
+    # roof deck and the drip trim run over it; a half-round gutter hung on it
+    fw, fh = P.FASCIA
+    y_tail = g.y_start
+    z_ftop = g.z_under(y_tail) + rh / g.cos
+    m.block("roof/fascia", x0, x0 + Lr, y_tail - fw, y_tail, z_ftop - fh, z_ftop, axis="x",
+            note="gutter brackets screwed to it")
+    r = P.GUTTER_DIAMETER / 2
+    pipe = Cylinder(r, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(
+        r - 1, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    half = split(Rot(0, 90, 0) * pipe, Plane.XY, keep=Keep.BOTTOM)
+    m.solid("roof/gutter", Location((x0, y_tail - fw - r - 5, z_ftop - P.GUTTER_DROP)) * half,
+            "metal", name="gutter", note=f"half-round Ø{P.GUTTER_DIAMETER}, on brackets; downpipe not drawn")
 
 
 # --------------------------------------------------------------------------
@@ -481,7 +505,13 @@ def roof_area(g: Geometry) -> float:
 
 def soil_area(g: Geometry) -> float:
     e = P.ROOF_EDGE_WIDTH
-    return (P.LENGTH + 2 * P.GABLE_OVERHANG - 2 * e) * ((g.y_end - g.y_start) / g.cos - 2 * e)
+    return (P.LENGTH + 2 * P.GABLE_OVERHANG - 2 * e) * (
+        (g.y_end - g.y_start) / g.cos - e - P.EAVE_GRAVEL_STRIP)
+
+
+def gutter_out(g: Geometry) -> float:
+    """Outer edge of the gutter, global y (negative: south of the framing)."""
+    return g.y_start - P.FASCIA[0] - P.GUTTER_DIAMETER - 5
 
 
 def summary(m: Model, g: Geometry) -> str:
@@ -491,6 +521,8 @@ def summary(m: Model, g: Geometry) -> str:
         ("Outside, incl. {} mm cladding".format(P.CLADDING), "{:.0f} x {:.0f} mm = {:.2f} m² (limit 5000 x 3000)".format(
             P.LENGTH + 2 * P.CLADDING, P.WIDTH + 2 * P.CLADDING,
             (P.LENGTH + 2 * P.CLADDING) * (P.WIDTH + 2 * P.CLADDING) / 1e6)),
+        ("Outside across, incl. eave and gutter", "{:.0f} mm (limit 3000; owner accepts going over)".format(
+            P.WIDTH + P.CLADDING - gutter_out(g))),
         ("Highest point above underside of sill beams", f"{bb.max.Z - P.HEIGHT_REF_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
         ("Measured ground at the tubes", "{:.0f} (tube {}) to {:.0f} (tube {}) mm".format(
             *max(((t.ground, n) for n, t in tubes().items())),

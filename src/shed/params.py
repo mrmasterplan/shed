@@ -108,11 +108,14 @@ HEIGHT_LIMIT = 2500  # highest point of the building, above HEIGHT_REF_Z
 HEIGHT_REF_Z = 0
 ROOF_PITCH = 4.2  # degrees. Owner's choice 2026-11-25; the west door fits up to ~4.45° (see DESIGN.md)
 RAFTER = (45, 145)  # thickness x depth
-# No overhangs (owner, 2026-11-25): the roof stops flush with the outer face
-# of the wall framing on all four sides. The cladding runs up over the rafter
-# ends to the flashing, which comes from the green roof over the raised edge
-# and down onto the outside of the wall.
-EAVE_OVERHANG = 0  # horizontal, past front wall outer face
+# No overhangs at the back and the gables (owner, 2026-11-25): the roof stops
+# flush with the outer face of the wall framing. The cladding runs up over the
+# rafter ends to the flashing, which comes from the green roof over the raised
+# edge and down onto the outside of the wall.
+# Eave (front): outside gutter (owner, 2026-12-05). The owner asked to see it
+# with a short overhang. ASSUMPTION: 100 past the framing, i.e. 50 past the
+# cladding budget.
+EAVE_OVERHANG = 100  # horizontal, past front wall outer face
 BACK_OVERHANG = 0  # horizontal, past back wall outer face
 GABLE_OVERHANG = 0  # roof deck past gable walls
 ROOF_DECK_SHEET = (2440, 1220, 18)
@@ -122,6 +125,16 @@ RAFTER_SPACING = ROOF_DECK_SHEET[0] / 4
 GREEN_ROOF_LAYERS = 10  # ASSUMPTION: membrane + root barrier + drainage/protection mat
 SUBSTRATE = 50  # soil, 30-50 mm planned; the max is used for height and load
 ROOF_EDGE_WIDTH = 45  # timber edge round the roof, top level with the soil
+# (back and gables; none at the eave)
+# Eave (owner, 2026-12-05): no raised edge. The membrane runs over the deck
+# edge onto a drip trim into an outside gutter. Bought perforated metal
+# separation profiles on the membrane: one at the eave edge, one between the
+# gravel strip and the soil (as in the Archigreen detail).
+EAVE_GRAVEL_STRIP = 300  # ASSUMPTION: eave edge to the soil profile, along the slope
+SEPARATION_PROFILE = 2  # ASSUMPTION: aluminium thickness; top level with the soil
+FASCIA = (45, 145)  # ASSUMPTION: across the rafter tails, top level with the rafter tops
+GUTTER_DIAMETER = 100  # ASSUMPTION: half-round; ~13 m² of roof drains into it
+GUTTER_DROP = 30  # ASSUMPTION: gutter rim below the top of the fascia
 GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 
 # --------------------------------------------------------------------------
