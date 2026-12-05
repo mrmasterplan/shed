@@ -62,14 +62,16 @@ def export():
     from .cutlist import timber_report
 
     m, g = _build()
+    # The report measures every piece; do it before the 3D export, which
+    # meshes the shapes and makes measuring them afterwards very slow.
+    report = timber_report(m)
+    head, rest = report.split("\n", 1)
+    (ROOT / "CUTLIST.md").write_text(head + "\n\n" + summary(m, g) + rest)
     out = ROOT / "out"
     out.mkdir(exist_ok=True)
     c = m.to_compound()
     export_step(c, out / "shed.step")
     export_gltf(c, str(out / "shed.glb"), binary=True, linear_deflection=0.5, angular_deflection=0.5)
-    report = timber_report(m)
-    head, rest = report.split("\n", 1)
-    (ROOT / "CUTLIST.md").write_text(head + "\n\n" + summary(m, g) + rest)
     print(f"wrote {out}/shed.step, {out}/shed.glb, CUTLIST.md", file=sys.stderr)
 
 

@@ -474,10 +474,14 @@ def roof(m: Model, g: Geometry):
     # fascia across the rafter tails, top level with the rafter tops so the
     # roof deck and the drip trim run over it; a half-round gutter hung on it
     fw, fh = P.FASCIA
-    y_tail = g.y_start
-    z_ftop = g.z_under(y_tail) + rh / g.cos
-    m.block("roof/fascia", x0, x0 + Lr, y_tail - fw, y_tail, z_ftop - fh, z_ftop, axis="x",
-            note="gutter brackets screwed to it")
+    yf = g.y_start - P.CLADDING  # fascia face, flush with the cladding boards
+    z_ftop = fascia_top(g)
+    o_fx = P.SHEATHING + P.COUNTER_BATTEN[1]  # out to the gable horizontal battens
+    m.block("roof/fascia", x0 - o_fx, x0 + Lr + o_fx, yf, yf + fw, z_ftop - fh, z_ftop, axis="x",
+            note="on the sheathing and vertical battens; gutter brackets screwed to it")
+    # the gutter runs the full outside length
+    x0, Lr = x0 - P.CLADDING, Lr + 2 * P.CLADDING
+    y_tail = yf + fw
     r = P.GUTTER_DIAMETER / 2
     pipe = Cylinder(r, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(
         r - 1, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -501,6 +505,170 @@ def roof(m: Model, g: Geometry):
             note=f"Ø{P.DOWNPIPE_DIAMETER}, {z_top - z_bot:.0f} long; into a gravel soakaway")
 
 
+def fascia_top(g: Geometry) -> float:
+    """Top of the fascia: level with the roof deck top at the front wall face."""
+    return g.z_under(g.y_start) + (P.RAFTER[1] + P.ROOF_DECK_SHEET[2]) / g.cos
+
+
+# --------------------------------------------------------------------------
+# Sheathing and cladding
+# --------------------------------------------------------------------------
+# Each outside face has a frame with x along the face, y up and z outwards,
+# z = 0 on the outer face of the framing. The layers on the gable faces run
+# past the corners to cover the ends of the same layers on the long faces.
+FACES = [  # name, origin, direction, framing length, long face?
+    ("front", (0, 0), (1, 0), P.LENGTH, True),
+    ("right", (P.LENGTH, 0), (0, 1), P.WIDTH, False),
+    ("back", (P.LENGTH, P.WIDTH), (-1, 0), P.LENGTH, True),
+    ("left", (0, P.WIDTH), (0, -1), P.WIDTH, False),
+]
+BIG = 20_000
+
+
+def cladding(m: Model, g: Geometry):
+    cap = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT
+    above = P.RAFTER[1] + P.ROOF_DECK_SHEET[2] + P.GREEN_ROOF_BUILDUP
+
+    def roof_top(y):  # top of the raised roof edge above global y (uncapped)
+        return g.z_under(y) + above / g.cos
+
+    f_top = fascia_top(g)
+    f_bot = f_top - P.FASCIA[1]
+    rafter_top = g.z_under(g.y_start) + P.RAFTER[1] / g.cos
+    layers = [  # name, thickness, offset from the framing
+        ("sheathing", P.SHEATHING),
+        ("counter-batten", P.COUNTER_BATTEN[1]),
+        ("batten", P.BATTEN[1]),
+        ("board", P.BOARD[1]),
+    ]
+    offsets, o = {}, 0.0
+    for name, t in layers:
+        offsets[name] = (o, t)
+        o += t
+
+    for face, (ox, oy), (dx, dy), length, long_face in FACES:
+        nx, ny = dy, -dx  # outward
+        loc = Location(Plane(origin=(ox, oy, 0), x_dir=(dx, dy, 0), z_dir=(nx, ny, 0)))
+        grp = f"cladding-{face}"
+        holes = []
+        for op in P.OPENINGS:
+            if op.wall == face:
+                a = op.pos - op.width / 2 + (0 if long_face else T)
+                zb = (P.SILL[1] if op.floor_cut else g.deck_top) + op.sill
+                holes.append((a, a + op.width, zb, zb + op.height))
+
+        def extent(layer):
+            o, t = offsets[layer]
+            e = o if long_face else o + t
+            return -e, length + e
+
+        def top_line(layer):
+            """(t0, k): top of the layer at u is t0 + k*u (before the cap)."""
+            if face == "front":
+                return (rafter_top if layer in ("sheathing", "counter-batten") else f_bot), 0.0
+            if face == "back":
+                return min(roof_top(P.WIDTH), cap), 0.0
+            y0, y1 = oy, oy + dy  # global y at u = 0 and u = 1
+            return roof_top(y0), roof_top(y1) - roof_top(y0)
+
+        with m.at(loc):
+            def cutters(layer):
+                """Shapes (global) to cut off above the top line and the cap."""
+                t0, k = top_line(layer)
+                out = [Location((0, t0, -500), (0, 0, math.degrees(math.atan(k)))) *
+                       Box(4 * BIG, BIG, 1000, align=(Align.CENTER, Align.MIN, Align.MIN))]
+                if not long_face:
+                    out.append(Location((0, cap, -500)) *
+                               Box(4 * BIG, BIG, 1000, align=(Align.CENTER, Align.MIN, Align.MIN)))
+                return [loc * c for c in out]
+
+            def hole_cut(a, b, zb, zt, d, t):
+                return loc * (Location((a, zb, d - 1)) * Box(b - a, zt - zb, t + 2, align=(Align.MIN,) * 3))
+
+            def top_at(layer, u):
+                t0, k = top_line(layer)
+                return min(t0 + k * u, cap)
+
+            def member(layer, u0, u1, z0, z1, along, material, note=""):
+                """A batten or board, split where it crosses an opening fully,
+                notched where it crosses it partly, and cut to the top line."""
+                d, t = offsets[layer]
+                segs, notches = [(u0, u1, z0, z1)], []
+                for a, b, zb, zt in holes:
+                    new = []
+                    for p, q, r, s in segs:
+                        if q <= a or p >= b or s <= zb or r >= zt:
+                            new.append((p, q, r, s))
+                        elif along == "y" and a <= p and q <= b:
+                            new += [(p, q, r, zb), (p, q, zt, s)]
+                        elif along == "x" and zb <= r and s <= zt:
+                            new += [(p, a, r, s), (b, q, r, s)]
+                        else:
+                            new.append((p, q, r, s))
+                            notches.append((a, b, zb, zt))
+                    segs = new
+                for p, q, r, s in segs:
+                    if q - p < 1 or s - r < 1 or (along == "x" and q - p < 30) or (along == "y" and s - r < 30):
+                        continue
+                    if r >= max(top_at(layer, p), top_at(layer, q)) - 1:
+                        continue
+                    piece = m.block(f"{grp}/{layer}", p, q, r, s, d, d + t, axis=along,
+                                    material=material, note=note)
+                    piece.cut(*cutters(layer), *(hole_cut(*h, d, t) for h in notches))
+
+            # sheathing, standing sheets
+            d, t = offsets["sheathing"]
+            u0, u1 = extent("sheathing")
+            zmax = max(top_at("sheathing", u0), top_at("sheathing", u1))
+            for a, b, c, e in tiles(u0, u1, 0, zmax, *P.SHEATHING_SHEET, stagger=False):
+                if c >= max(top_at("sheathing", a), top_at("sheathing", b)) - 1:
+                    continue
+                p = m.sheet(f"{grp}/sheathing", a, b, c, e, d, t)
+                p.cut(*cutters("sheathing"), *(hole_cut(*h, d, t) for h in holes))
+
+            # vertical battens, evenly spaced at most COUNTER_BATTEN_SPACING
+            bw = P.COUNTER_BATTEN[0]
+            u0, u1 = extent("counter-batten")
+            n = max(1, math.ceil((u1 - u0 - bw) / P.COUNTER_BATTEN_SPACING))
+            for i in range(n + 1):
+                a = u0 + i * (u1 - u0 - bw) / n
+                member("counter-batten", a, a + bw, 0,
+                       max(top_at("counter-batten", a), top_at("counter-batten", a + bw)) + 1,
+                       "y", "treated")
+
+            # horizontal battens, evenly spaced up to the lowest point of the
+            # top; on the gables one more batten runs along the slope
+            bh = P.BATTEN[0]
+            u0, u1 = extent("batten")
+            ztop = min(top_at("batten", u0), top_at("batten", u1)) - bh
+            if not long_face:  # stay clear of the batten along the slope
+                ztop -= bh / g.cos
+            n = max(1, math.ceil(ztop / P.BATTEN_SPACING))
+            for i in range(n + 1):
+                z = i * ztop / n
+                member("batten", u0, u1, z, z + bh, "x", "treated")
+            if not long_face:
+                d, t = offsets["batten"]
+                t0, k = top_line("batten")
+                m.stick(f"{grp}/batten", (u0, t0 + k * u0, d), (u1, t0 + k * u1, d), (bh, t),
+                        up=(0, 0, 1), align_y=Align.MAX, align_z=Align.MIN, material="treated",
+                        extend=bh,
+                        trims=[(Plane(origin=(0, cap, 0), z_dir=(0, 1, 0)), Keep.BOTTOM),
+                               (Plane(origin=(u0, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
+                               (Plane(origin=(u1, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)],
+                        note="along the roof slope, ends cut plumb")
+
+            # boards with open joints; the last one ripped to fit
+            bw, gap = P.BOARD[0], P.BOARD_GAP
+            u0, u1 = extent("board")
+            a = u0
+            while a < u1 - 1:
+                b = min(a + bw, u1)
+                member("board", a, b, 0, max(top_at("board", a), top_at("board", b)) + 1, "y",
+                       "timber", note="" if b - a > bw - 1 else "ripped to fit")
+                a = b + gap
+
+
 # --------------------------------------------------------------------------
 def build() -> tuple[Model, Geometry]:
     m = Model()
@@ -511,6 +679,7 @@ def build() -> tuple[Model, Geometry]:
     for w in walls(g):
         wall(m, w, g)
     roof(m, g)
+    cladding(m, g)
     return m, g
 
 
@@ -526,7 +695,7 @@ def soil_area(g: Geometry) -> float:
 
 def gutter_out(g: Geometry) -> float:
     """Outer edge of the gutter, global y (negative: south of the framing)."""
-    return g.y_start - P.FASCIA[0] - P.GUTTER_DIAMETER - 5
+    return g.y_start - P.CLADDING - P.GUTTER_DIAMETER - 5
 
 
 def summary(m: Model, g: Geometry) -> str:

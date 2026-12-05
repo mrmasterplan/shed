@@ -43,9 +43,21 @@ LENGTH = ROD_SPAN_X + SILL[0]  # 4800
 # ROD_SPAN_Y + one beam width wide.
 WIDTH = ROD_SPAN_Y + SILL[0]  # 2800
 ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 50: rods centred in the beam ends
-# Budget for cladding and weather protection on every outside face. Outside
-# size = 4900 x 2900, i.e. 100 mm inside the 5 x 3 m limit each way.
-CLADDING = 50
+# Wall build-up outside the framing (owner, 2026-12-05), from the frame out:
+# 18 mm sheathing, a UV-stable facade foil rated for open joints (not drawn),
+# vertical battens (so water running down the foil isn't trapped), horizontal
+# battens, and vertical boards with open joints. The sheets stand upright.
+SHEATHING = 18  # plywood / OSB; spans the studs, which are up to 1.2 m apart
+SHEATHING_SHEET = (1220, 2440)  # along the wall x up the wall
+COUNTER_BATTEN = (50, 25)  # ASSUMPTION: vertical battens, width x thickness
+COUNTER_BATTEN_SPACING = 600  # ASSUMPTION: at most, centre to centre
+BATTEN = (50, 25)  # ASSUMPTION: horizontal battens, height x thickness
+BATTEN_SPACING = 600  # ASSUMPTION: at most, centre to centre
+BOARD = (120, 22)  # ASSUMPTION: cladding boards, width x thickness
+BOARD_GAP = 8  # ASSUMPTION: open joint between the boards
+# Thickness of everything outside the framing, on every face. Outside size =
+# 4980 x 2980: inside the 5 x 3 m limit (the gutter sticks out past it).
+CLADDING = SHEATHING + COUNTER_BATTEN[1] + BATTEN[1] + BOARD[1]  # 90
 
 # --------------------------------------------------------------------------
 # Floor
@@ -132,8 +144,9 @@ ROOF_EDGE_WIDTH = 45  # timber edge round the roof, top level with the soil
 # gravel strip and the soil (as in the Archigreen detail).
 EAVE_GRAVEL_STRIP = 300  # ASSUMPTION: eave edge to the soil profile, along the slope
 SEPARATION_PROFILE = 2  # ASSUMPTION: aluminium thickness; top level with the soil
-FASCIA = (45, 145)  # ASSUMPTION: on the rafter ends, top level with the rafter tops;
-# it sits in the cladding zone and closes the gaps between the rafters
+FASCIA = (45, 145)  # ASSUMPTION: over the sheathing and vertical battens at the
+# top of the front wall, face flush with the cladding boards, top level with
+# the roof deck top. The boards and horizontal battens stop under it.
 GUTTER_DIAMETER = 100  # ASSUMPTION: half-round; ~13 m² of roof drains into it
 GUTTER_DROP = 30  # ASSUMPTION: gutter rim below the top of the fascia
 GUTTER_FALL = 12  # ASSUMPTION: east end to west end (~1:400, 2.5 mm/m)

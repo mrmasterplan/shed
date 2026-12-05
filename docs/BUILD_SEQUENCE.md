@@ -37,9 +37,9 @@ What a stop needs before you leave it:
 | 2 | Walls, stick-built on the beams | a few weeks only |
 | 3 | Rafters, tied down | **Stop B**: a winter (see the notes) |
 | 4 | Roof deck + raised edge + membrane, in one weather window | **Stop C**: a winter |
-| 5 | Wall sheathing / weather barrier, one wall at a time; openings boarded | **Stop D**: after each wall |
+| 5 | Wall sheathing and facade foil, one wall at a time; openings boarded | **Stop D**: after each wall |
 | 6 | Door and windows, floor deck | any length |
-| 7 | Cladding, flashing, gutters, green-roof layers and soil, ramp | any length, but see the foil limit |
+| 7 | Battens and cladding boards, flashing, gutters, green-roof layers and soil, ramp | any length |
 | 8 | Insulation, inside lining | whenever |
 
 ## Step 1: undercarriage → Stop A
@@ -109,8 +109,9 @@ once. Then:
   membrane runs over the deck edge onto the drip trim, so the roof can't
   hold water even before the gutter is on. The gutter, the separation
   profiles and the gravel can come later (step 7).
-- The fascia on the rafter ends closes the gaps between the rafters above
-  the front wall.
+- At the front, the sheathing runs up over the rafter ends and closes the
+  gaps between them; the fascia goes on over it (with the vertical
+  battens behind it) before the drip trim.
 - Fix the membrane down over the outside of the back and gable edges for
   now. The flashing can come later.
 
@@ -139,9 +140,9 @@ conditions.
 
 ## Step 5: closing the walls → Stop D
 
-The wall build-up is still open (Q-WALL-2, ❓ including whether there is
-sheathing at all). Whatever it turns out to be, finish **one wall at a
-time**. Each finished wall is a new stop.
+✅ 18 mm sheathing and a UV-stable facade foil (Q-WALL-2). Finish **one
+wall at a time**: sheathing, then foil. Each finished wall is a new stop.
+The battens and boards come at step 7.
 
 - ⚠️ Do the north (sea) wall first, then the wall facing the storms
   (Q-SITE-1b, ❓).
@@ -165,7 +166,8 @@ go in.
 
 ## Step 7 onwards: outside finishes and inside
 
-Cladding, flashing, gutters, the green-roof layers and soil, the ramp. Then
+Battens and cladding boards, flashing, gutters, the green-roof layers and
+soil, the ramp. Then
 insulation and the inside lining whenever you like.
 
 - **How long the foil can stay bare.** ✅ The cladding has open joints, so

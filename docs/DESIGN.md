@@ -33,9 +33,11 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 - ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
   high.
-- ✅ **Size:** beam frame **4800 × 2800**. With 50 mm budgeted for cladding
-  and weather protection on every face, the outside is **4900 × 2900**,
-  100 mm inside the 5 × 3 m limit each way (14.2 m²).
+- ✅ **Size:** beam frame **4800 × 2800**. With the 90 mm wall build-up
+  outside the framing (§6, Q-WALL-2; it was a 50 mm budget until
+  2026-12-05), the outside is **4980 × 2980**, 20 mm inside the 5 × 3 m
+  limit each way (14.84 m²). The gutter sticks out past it at the front
+  (3085 across).
 - ✅ Q-REG-1: **The 2.5 m is measured from the underside of the main sill
   beams (model z = 0) to the highest point of the building.** (Decision
   2026-11-24.) Background: a builder said sheds like this are normally only
@@ -46,8 +48,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
   cladding), or as the inside floor area? Since 2026-12-05 there is an
-  outside gutter at the front. As modelled (no overhang, 100 mm gutter) the
-  outside width including the gutter is **3000 mm**, right at the limit.
+  outside gutter at the front. As modelled (no overhang, 100 mm gutter,
+  90 mm wall build-up) the outside width including the gutter is
+  **3085 mm**, over the limit.
   The owner assumes a gutter going over would be OK; if not, the fallback
   is the inside gutter (§7, Q-ROOF-4).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
@@ -228,14 +231,38 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     stand uncovered for a long time, which serves Stop D. A neighbouring
     house on the site has stood with only foil on sheathing for over a
     year.
-  - ⚠️ Battens: vertical battens on the foil, then horizontal battens for
-    the boards, so water running down the foil isn't trapped (about
-    25 + 25 mm). Boards about 22 mm. Gap width not set.
-  - ❓ Sheathing (plywood / OSB) under the foil, and how thick? The studs
-    are up to 1.2 m apart.
-  - ❓ Cladding allowance: the model budgets 50 mm per side (`CLADDING`);
-    this build-up is about 72 mm without sheathing, about 90 with 18 mm
-    sheathing. The plan limits allow up to about 100 per side.
+  - ✅ **Sheathing: 18 mm** plywood / OSB (owner, 2026-12-05), sheets
+    standing upright. 18 mm spans the studs, which are up to 1.2 m apart,
+    without extra studs. It makes a solid skin for Stop D.
+  - ⚠️ **Vertical battens 25 × 50** at most 600 c/c on the foil, then
+    **horizontal battens 25 × 50** at most 600 c/c for the boards, so water
+    running down the foil isn't trapped. Both pressure-treated (the gaps
+    let rain in behind the boards).
+  - ⚠️ **Boards 22 × 120 with an 8 mm gap**; the last board on each face
+    is ripped to fit. Species / treatment not chosen.
+  - ✅ **Cladding allowance = the sum of the layers** (owner, 2026-12-05):
+    18 + 25 + 25 + 22 = **90 mm** (`CLADDING` in params.py follows the
+    layers). The plan limits allow up to about 100 per side.
+  - **Drawn in the model** (groups `cladding-front`, `-right`, `-back`,
+    `-left`): sheathing sheets, both batten layers and the boards, cut
+    around the rough openings. The foil is not drawn.
+    - ⚠️ Corners: the gable faces' layers run past the corners and cover
+      the ends of the long faces' layers (see Q-WALL-3).
+    - ⚠️ Tops: on the gables, everything runs up to the top of the raised
+      roof edge, cut to the slope, with one batten along the slope; at
+      the back, up to the top of the edge (2500). The flashing over the
+      edge covers the top (not drawn). At the front the sheathing and
+      vertical battens run up over the rafter ends, and the horizontal
+      battens and boards stop under the fascia.
+    - ⚠️ Bottom: all layers start at the underside of the sill beams
+      (z = 0).
+    - ⚠️ Openings: every layer is cut to the rough opening. Trim boards
+      round the door and windows are not drawn.
+  - ❓ Q-WALL-6: How far above the ground should the boards stop? They
+    end at the underside of the sill beams, which is only about 20 mm above
+    the ground at tube 1 (south-east corner), so rain splashes up onto
+    them there. Options: lower the ground or lay a gravel strip along the
+    wall, or stop the boards higher with a flashing.
   - ❓ Insulation (now or later?), vapour barrier, inside lining?
 - ❓ Q-WALL-3: How should the corners be built?
 - ✅ Q-WALL-4: Diagonal braces (see above). ❓ Sheathing as well?
@@ -312,10 +339,12 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - ✅ **No eave overhang** (owner, 2026-12-05): a 100 mm overhang was
     tried and didn't look right. As in the Archigreen detail, the deck
     stops at the wall face and only the drip trim and gutter stick out.
-  - ⚠️ 45 × 145 fascia on the rafter ends, top level with the rafter tops;
-    the deck and drip trim run over it. It sits in the 50 mm cladding zone
-    (its face 5 mm behind the cladding face) and closes the gaps between
-    the rafters; the cladding stops under it.
+  - ⚠️ 45 × 145 fascia at the top of the front wall, fixed over the
+    sheathing and vertical battens (which run up over the rafter ends and
+    close the gaps between the rafters). Its face is flush with the
+    cladding boards and its top level with the roof deck top; the drip
+    trim runs from the deck over it. The horizontal battens and boards stop
+    under it.
   - ⚠️ 100 mm half-round gutter hanging on the fascia, rim 30 below its top
     at the east end.
   - ⚠️ **Gutter fall 12 mm** from east to west (about 1:400, 2.5 mm/m). A
@@ -501,7 +530,8 @@ The order of work and the places to stop for a season are in
 
 ## 12. Not modelled yet
 
-- Wall sheathing and cladding, membranes, insulation, inside lining
+- The facade foil and the roof flashing; trim boards round the openings;
+  insulation, inside lining
 - Drip trim and gutter brackets (the fascia, gutter, downpipe and eave
   profiles are drawn)
 - Trim around doors and windows, the door leaves and window units themselves
@@ -518,6 +548,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | 18 mm sheathing under the foil; cladding allowance set to the build-up (90 mm); sheathing, battens and boards drawn | 18 mm spans the 1.2 m stud spacing and gives a strong skin for Stop D. The allowance follows the layers so the outside size stays true (4980 × 2980, inside the limit). Drawing it gives quantities. The fascia moved out to sit flush with the boards. |
 | 2026-12-05 | Cladding: vertical boards with open joints over a UV-stable facade foil | The dearer foil is offset by fewer boards to cut and nail, and it can stand uncovered as a weather stop (Stop D). The owner has seen a neighbouring house stand with foil on sheathing for over a year. |
 | 2026-12-05 | Gravel soakaway at the foot of the downpipe | Owner's choice. |
 | 2026-12-05 | Downpipe at the west end; gutter falls 12 mm east to west | Owner's choice for the downpipe; the ground falls that way too. A level gutter drains but holds standing water that freezes and collects silt from the green roof, so a small fall (~1:400) is modelled. |
@@ -577,6 +608,12 @@ Short notes on what was done and what's next, so work can be picked up later.
   cladding type, sheathing or not, and the cladding thickness budget.
 - **2026-12-05 (7):** Open-joint vertical boards over a UV-stable facade
   foil (Q-WALL-2, part). **Next:** sheathing, the cladding allowance.
+- **2026-12-05 (8):** 18 mm sheathing; allowance 90 mm. Drew sheathing,
+  battens and boards on all four faces, cut round the openings; fascia and
+  gutter moved out with the cladding (3085 across incl. gutter). No
+  overlaps (except rods). `shed export` now writes the cut list before the
+  3D files: measuring pieces after the glTF export had become very slow.
+  **Next:** Q-WALL-6 (cladding above the ground), Q-WALL-3 (corners).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
