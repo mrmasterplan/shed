@@ -218,10 +218,25 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     around a centre post. West wall: the door, then a narrow bay
     with a brace pair.
 - ✅ Q-WALL-1: see above.
-- ❓ Q-WALL-2: Build-up from outside in: cladding type (vertical boards,
-  corrugated steel, …), battens / air gap, wind barrier, sheathing (plywood
-  or OSB for bracing?), insulation (now or later?), vapour barrier, inside
-  lining?
+- Q-WALL-2: Build-up from outside in.
+  - ✅ **Cladding: vertical boards with open joints** (owner, 2026-12-05):
+    one layer of identical boards with a few mm gap between them, over a
+    ventilated cavity. Options considered: board-on-board (the overlapping
+    Scandinavian type), board-and-batten, tongue-and-groove, open joints.
+  - ✅ **Wind barrier: a UV-stable facade foil rated for open joints**, so
+    rain and daylight through the gaps don't harm it. The same foil can
+    stand uncovered for a long time, which serves Stop D. A neighbouring
+    house on the site has stood with only foil on sheathing for over a
+    year.
+  - ⚠️ Battens: vertical battens on the foil, then horizontal battens for
+    the boards, so water running down the foil isn't trapped (about
+    25 + 25 mm). Boards about 22 mm. Gap width not set.
+  - ❓ Sheathing (plywood / OSB) under the foil, and how thick? The studs
+    are up to 1.2 m apart.
+  - ❓ Cladding allowance: the model budgets 50 mm per side (`CLADDING`);
+    this build-up is about 72 mm without sheathing, about 90 with 18 mm
+    sheathing. The plan limits allow up to about 100 per side.
+  - ❓ Insulation (now or later?), vapour barrier, inside lining?
 - ❓ Q-WALL-3: How should the corners be built?
 - ✅ Q-WALL-4: Diagonal braces (see above). ❓ Sheathing as well?
 - ❓ Q-WALL-5: How are the walls anchored to the sill beams / rods (storm
@@ -503,6 +518,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Cladding: vertical boards with open joints over a UV-stable facade foil | The dearer foil is offset by fewer boards to cut and nail, and it can stand uncovered as a weather stop (Stop D). The owner has seen a neighbouring house stand with foil on sheathing for over a year. |
 | 2026-12-05 | Gravel soakaway at the foot of the downpipe | Owner's choice. |
 | 2026-12-05 | Downpipe at the west end; gutter falls 12 mm east to west | Owner's choice for the downpipe; the ground falls that way too. A level gutter drains but holds standing water that freezes and collects silt from the green roof, so a small fall (~1:400) is modelled. |
 | 2026-12-05 | No eave overhang after all; the fascia sits on the rafter ends in the cladding zone | The 100 mm overhang didn't look right to the owner. Only the gutter needs to stick out. It also brings the width including the gutter down to 3000. |
@@ -559,6 +575,8 @@ Short notes on what was done and what's next, so work can be picked up later.
   Started on sheathing and cladding (Q-WALL-2): the owner wants vertical
   boards and asked about overlapping vs. gapped boards. **Next:** choose the
   cladding type, sheathing or not, and the cladding thickness budget.
+- **2026-12-05 (7):** Open-joint vertical boards over a UV-stable facade
+  foil (Q-WALL-2, part). **Next:** sheathing, the cladding allowance.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.

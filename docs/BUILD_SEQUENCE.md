@@ -168,10 +168,11 @@ go in.
 Cladding, flashing, gutters, the green-roof layers and soil, the ramp. Then
 insulation and the inside lining whenever you like.
 
-- ⚠️ **Limit on how long the weather barrier can stay bare.** Wind-barrier
-  foils are usually rated for only a few months in daylight before they
-  must be covered. Check the product: it limits how long Stop D / the end of
-  step 6 can last without cladding.
+- **How long the foil can stay bare.** ✅ The cladding has open joints, so
+  the foil is a UV-stable facade foil made to see daylight through the
+  gaps. It can stand uncovered much longer than an ordinary wind barrier
+  (a neighbouring house has stood like this for over a year). ⚠️ Still
+  check the product's rating for being fully uncovered.
 
 ## In the model
 
