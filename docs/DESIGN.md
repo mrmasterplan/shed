@@ -486,7 +486,7 @@ The order of work and the places to stop for a season are in
 ## 12. Not modelled yet
 
 - Wall sheathing and cladding, membranes, insulation, inside lining
-- Drip trim, gutter brackets and downpipe (the fascia, gutter and eave
+- Drip trim and gutter brackets (the fascia, gutter, downpipe and eave
   profiles are drawn)
 - Trim around doors and windows, the door leaves and window units themselves
 - Hardware: joist hangers, ties, nuts, washers, screws
