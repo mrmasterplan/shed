@@ -250,7 +250,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   eave overhang was tried on 2026-12-05 and didn't look right; only the
   gutter sticks out (Q-ROOF-4). The cladding / weather protection
   runs up over the rafter ends to the flashing, which comes from the green
-  roof, over the raised edge and down onto the outside of the wall.
+  roof, over the raised edge and down onto the outside of the wall. (At
+  the eave the cladding stops under the fascia instead, and a drip trim
+  takes the water into the gutter.)
   - Compared with the old overhangs (250 front, 150 back, 100 gables), the
     back edge, which is the highest point, is 150 mm further in. That lets
     the whole roof sit about 11 mm higher at 4.2° (8 mm at 3°).
