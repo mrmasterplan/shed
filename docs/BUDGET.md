@@ -141,6 +141,34 @@ east end must be triple-width. The screw count is rough.
 |---|---:|---|---:|---:|---|
 | Gravel (strip ≈ 0.7 m³, soakaway, roof eave strip) ≈ 1.1 m³ | 80 bags | BAUHAUS granite gravel 8–11 mm, 20 kg | 1,095 | 87,600 | Húsasmiðjan 2–10 mm 25 kg 2,125; BYKO 0–16 mm 25 kg 2,275. Upper bound: bulk gravel from a local pit or haulier costs far less per m³. |
 
+## Ways to cut the cost
+
+Options only: none of them is chosen. Savings are rough, against the
+summary above (≈ 1.51 million).
+
+| Option | Saves (ISK) | Downside |
+|---|---:|---|
+| One quote for the whole list. Trade accounts often get 10–20 % off list price, and BAUHAUS says it matches the lowest price on the market. | ~100–200k | Only effort. The discount is not confirmed. |
+| Build the door on site from framing timber and the cladding boards (a braced plank door) instead of the Palmako double door (153,500). | ~110k | Not insulated, no glass; seals and hanging are home-made. The model would change. |
+| Bulk gravel from a local pit instead of 80 bags. | ~70k | Needs a delivery to the site, probably one load anyway. |
+| Floor deck in 18 mm OSB instead of 21 mm plywood (or P5 chipboard, ~36k). | ~67k | Less stiff on the 610 joist spacing; neither likes getting wet. The floor goes in last, so this can be decided then. |
+| A4 stainless screws only outside (cladding, battens); hot-dip galvanised nails for the framing, with a rented nail gun. | ~30–40k | The screw count is rough, so the saving is too. |
+| Húsasmiðjan gutter parts instead of BAUHAUS (see Gutter and downpipe). | ~11k | Parts from different makers must fit together. |
+| C18 instead of C24 for the framing (BAUHAUS). | ~12k | Weaker grade; the spans would need checking. |
+
+Not recommended:
+
+- **OSB roof deck** under the green roof (~51k): a wet deck under a leak is
+  the worst place to save.
+- **Thinner sheathing** (15 mm, ~23k): 18 mm was chosen to span the studs,
+  up to 1.2 m apart.
+- **Closed-joint cladding with a cheap foil**: the foil is ~100k cheaper,
+  but overlapping boards cost about as much more, and it is more work.
+
+Bigger savings would need design changes: home-made fixed glazing instead
+of the two windows (120k; leak risk), or leaving out the green roof (not
+priced yet, probably large).
+
 ## Not priced yet
 
 - **Green roof:** root barrier (unless the membrane is root-resistant),

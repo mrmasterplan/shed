@@ -710,6 +710,9 @@ Short notes on what was done and what's next, so work can be picked up later.
   battens). No overlaps (except rods). Owner asked about galvanised hangers
   (Q-BUY-5, notes added) and ways to cut cost. **Next:** Q-BUY-5, cost
   cuts, Q-WALL-3.
+- **2026-12-05 (14):** Ways to cut the cost written up in
+  [BUDGET.md](BUDGET.md#ways-to-cut-the-cost) as options; none chosen.
+  **Next:** Q-BUY-5, Q-WALL-3.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
