@@ -9,6 +9,7 @@ The shed will be used for shelter, tool storage and occasional overnight stays
 until a house is built on the site. After that it will be the boat shed.
 
 - **Design facts, decisions, assumptions and open questions:** [docs/DESIGN.md](docs/DESIGN.md)
+- **Build sequence and stopping points:** [docs/BUILD_SEQUENCE.md](docs/BUILD_SEQUENCE.md)
 - **Current cut list and shopping list (generated):** [CUTLIST.md](CUTLIST.md)
 
 > **Status:** the foundation and floor match what has been built. The walls,

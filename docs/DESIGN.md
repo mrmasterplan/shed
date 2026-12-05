@@ -151,7 +151,17 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - ❓ Q-FLR-1: Floor material (plywood, OSB, boards)? Thickness? Must it
   carry a boat on a trailer or stands later?
 - ❓ Q-FLR-2: Insulate the floor now or later? Cover the underside against
-  wind (and mice)?
+  wind (and mice)? With the deck laid last (below), insulation can go in
+  from above before the deck.
+- ✅ **The floor deck goes in last (owner, 2026-12-05)**, after the walls
+  are closed, so the frame and roof can stand through a winter with nothing
+  that holds water. The walls stand on the sill beams and end joists. See
+  [BUILD_SEQUENCE.md](BUILD_SEQUENCE.md). **Not yet in the model.**
+- ❓ Q-FLR-4: What carries the deck edges along the walls? The bottom
+  plates cover 95 of the 100 mm sill beams and 90 mm doubled west joists,
+  and on the east wall the plate overhangs the single end joist by 50 mm.
+  ⚠️ Suggested: a 45 mm bearing inside every wall line (45 × 45 ledgers on
+  the sill beams between the joists, an extra joist at each gable end).
 
 ## 6. Walls
 
@@ -188,7 +198,8 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - ⚠️ Gable walls end in 45 × 95 nailer studs against the long-wall corner
     posts.
   - ⚠️ Long walls run the full 4.8 m. Gable walls fit between them. Walls
-    stand on the floor deck. Bottom plate 45 × 95, double top plate (single on
+    stand on the floor deck in the model; ✅ to change to the sill beams
+    (floor deck last, §5). Bottom plate 45 × 95, double top plate (single on
     the west wall).
   - Current layout: front wall `\ | window | /`. Back wall: two braced
     bays, the window, then a narrow bay with a brace pair (`<`). East wall `\ | /`
@@ -418,7 +429,12 @@ seen from outside; sizes are rough opening):
 - ❓ Q-BUY-3: Should screws, nails, hangers, ties, membranes and the like be
   listed too?
 
-## 11. Not modelled yet
+## 11. Build sequence
+
+The order of work and the places to stop for a season are in
+[BUILD_SEQUENCE.md](BUILD_SEQUENCE.md).
+
+## 12. Not modelled yet
 
 - Wall sheathing and cladding, membranes, insulation, inside lining
 - Fascia, barge boards, gutters
@@ -436,6 +452,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Floor deck laid last; walls stand on the sill beams and end joists | The site is remote and work will stop for months at a time. The floor deck is what suffers most from rain; without it the bare frame (Stop B) and the roofed frame with open walls (Stop C) can stand through a winter. No workshop, so walls are stick-built in place rather than assembled on the deck. |
 | 2026-11-25 | Window sill height stays 1000 above the floor deck | The owner is happy with it as modelled, and it has little effect on the rest of the design. |
 | 2026-11-25 | Roof pitch 4.2° (was 3°, suggested) | The owner's choice after seeing it in the model. Steeper fall drains the green roof better; with no overhangs the west door still fits (8 mm spare), at the cost of ~57 mm headroom at the front wall. |
 | 2026-11-25 | No roof overhangs: the roof stops flush with the framing on all four sides | The owner will run the cladding up over the rafter ends to a flashing that comes over the raised edge from the green roof. It also brings the highest point in, so the roof sits ~11 mm higher and the west door fits up to ~4.45° instead of ~4.1°. |
@@ -460,6 +477,11 @@ Newest first. Record the reasons, not only the numbers.
 ## Session notes
 
 Short notes on what was done and what's next, so work can be picked up later.
+
+- **2026-12-05:** Wrote [BUILD_SEQUENCE.md](BUILD_SEQUENCE.md) with stopping
+  points A–D. Owner decided the floor deck goes in last. Model not changed
+  yet. **Next:** deck edge support (Q-FLR-4), then move the walls onto the
+  beams in the model; gutters (Q-ROOF-4).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
