@@ -51,7 +51,7 @@ gutter stick out.
     gutter can go on later.
 - **Against:**
   - It sticks out past the south wall. As modelled, the outside width
-    including the gutter is 3085 mm, over the 3 m limit. The owner
+    including the gutter is 3074 mm, over the 3 m limit. The owner
     accepts going over if needed (2026-12-05).
   - The gutter needs something to hang on (a fascia board at the top of
     the front wall in the model).

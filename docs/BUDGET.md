@@ -55,13 +55,11 @@ BAUHAUS lists timber per metre.
 | 100×100 sill beams + threshold beam | 21 m | BYKO A-treated 95×95 (no 100×100 found) | 1,620 /m | 34,000 | Húsasmiðjan 1,645 /m |
 | 45×95 joists | 39 m | BAUHAUS treated 45×95, 3,870 kr / 6.0 m | 645 /m | 25,200 | Húsasmiðjan AB 695 /m; BYKO AB 761 /m |
 | 45×45 deck ledgers | 10 m | Húsasmiðjan AB 45×45, 1,723 kr / 4.2 m | 410 /m | 4,100 | BAUHAUS 45×45 385 /m (treatment not stated) |
-| Battens, both layers, skirt rails (model 25×50) | 190 m | BYKO AB 22×45, 793 kr / 3.9 m | 203 /m | 38,600 | Húsasmiðjan AB 22×45 205 /m → 39,000; 34×45 (BYKO 326 /m) is too thick, see below |
+| Battens 22×45, both layers, skirt rails | 190 m | BYKO AB 22×45, 793 kr / 3.9 m | 203 /m | 38,600 | Húsasmiðjan AB 22×45 205 /m → 39,000; 34×45 (BYKO 326 /m) is too thick, see below |
 
-⚠️ **Battens:** none of the shops sells a 25 mm treated batten. They all
-sell **AB-treated 22×45**. The model uses 25 × 50. With 22 mm in both layers
-the wall gets 6 mm thinner (cladding 84 instead of 90), which only helps the
-5 m and 3 m limits. The 34×45 alternative would make the outside length
-5,016, over the 5 m limit. Not changed in the model yet.
+**Battens:** none of the shops sells a 25 mm treated batten, so the model
+now uses **AB-treated 22×45** for both layers and the skirt rails (owner,
+2026-12-05; cladding 84 instead of 90).
 
 ### Cladding
 

@@ -474,7 +474,7 @@ def roof(m: Model, g: Geometry):
     # fascia across the rafter tails, top level with the rafter tops so the
     # roof deck and the drip trim run over it; a half-round gutter hung on it
     fw, fh = P.FASCIA
-    yf = g.y_start - P.CLADDING  # fascia face, flush with the cladding boards
+    yf = g.y_start - fascia_out()  # fascia face, on the vertical battens
     z_ftop = fascia_top(g)
     o_fx = P.SHEATHING + P.COUNTER_BATTEN[1]  # out to the gable horizontal battens
     m.block("roof/fascia", x0 - o_fx, x0 + Lr + o_fx, yf, yf + fw, z_ftop - fh, z_ftop, axis="x",
@@ -744,12 +744,13 @@ def cladding(m: Model, g: Geometry):
                         # starts 3 mm out: the deck, edges and membrane are square
                         # to the slope and lean that far past the wall line
                         Location((0, ft, 3)) * Box(length, FT, e - 3, align=(Align.MIN,) * 3)
-                        + Location((-e, ft, e)) * Box(length + 2 * e, FT, C + 1 - e,
+                        + Location((-e, ft, e)) * Box(length + 2 * e, FT, fascia_out() + 1 - e,
                                                        align=(Align.MIN,) * 3),
                         "metal", name=None, note="drip trim over the fascia top")
-                m.block(f"{grp}/flashing", -e, length + e, ft - leg, ft, C, C + 1, axis="x",
+                F = fascia_out()
+                m.block(f"{grp}/flashing", -e, length + e, ft - leg, ft, F, F + 1, axis="x",
                         material="metal", note="drip trim leg down the fascia")
-                m.block(f"{grp}/flashing", -e, length + e, ft - leg - FT, ft - leg, C, C + 1 + lip,
+                m.block(f"{grp}/flashing", -e, length + e, ft - leg - FT, ft - leg, F, F + 1 + lip,
                         axis="x", material="metal", note="drip trim lip over the gutter")
 
             # openings: window linings and sill / head flashings; a flashing
@@ -828,7 +829,14 @@ def soil_area(g: Geometry) -> float:
 
 def gutter_out(g: Geometry) -> float:
     """Outer edge of the gutter, global y (negative: south of the framing)."""
-    return g.y_start - P.CLADDING - P.GUTTER_DIAMETER - 5
+    return g.y_start - fascia_out() - P.GUTTER_DIAMETER - 5
+
+
+def fascia_out() -> float:
+    """How far the fascia face stands out from the framing. The fascia sits on
+    the vertical battens, so with 22 mm battens and boards (44) the 45 mm
+    fascia stands 1 mm proud of the boards."""
+    return max(P.CLADDING, P.SHEATHING + P.COUNTER_BATTEN[1] + P.FASCIA[0])
 
 
 def summary(m: Model, g: Geometry) -> str:

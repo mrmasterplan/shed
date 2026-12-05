@@ -49,15 +49,15 @@ ROD_X0 = (LENGTH - ROD_SPAN_X) / 2  # 50: rods centred in the beam ends
 # battens, and vertical boards with open joints. The sheets stand upright.
 SHEATHING = 18  # plywood / OSB; spans the studs, which are up to 1.2 m apart
 SHEATHING_SHEET = (1220, 2440)  # along the wall x up the wall
-COUNTER_BATTEN = (50, 25)  # ASSUMPTION: vertical battens, width x thickness
+COUNTER_BATTEN = (45, 22)  # vertical battens, width x thickness: AB-treated 22x45 stock (owner, 2026-12-05)
 COUNTER_BATTEN_SPACING = 600  # ASSUMPTION: at most, centre to centre
-BATTEN = (50, 25)  # ASSUMPTION: horizontal battens, height x thickness
+BATTEN = (45, 22)  # horizontal battens, height x thickness: AB-treated 22x45 stock (owner, 2026-12-05)
 BATTEN_SPACING = 600  # ASSUMPTION: at most, centre to centre
 BOARD = (120, 22)  # ASSUMPTION: cladding boards, width x thickness
 BOARD_GAP = 8  # ASSUMPTION: open joint between the boards
 # Thickness of everything outside the framing, on every face. Outside size =
-# 4980 x 2980: inside the 5 x 3 m limit (the gutter sticks out past it).
-CLADDING = SHEATHING + COUNTER_BATTEN[1] + BATTEN[1] + BOARD[1]  # 90
+# 4968 x 2968: inside the 5 x 3 m limit (the gutter sticks out past it).
+CLADDING = SHEATHING + COUNTER_BATTEN[1] + BATTEN[1] + BOARD[1]  # 84
 
 # Bottom of the walls (owner, 2026-12-05): a gravel strip along all four
 # walls, and the cladding boards carried on down to just above it, closing
@@ -69,7 +69,7 @@ GRAVEL_STRIP = 300  # ASSUMPTION: width past the cladding face (it starts at the
 GRAVEL_DEPTH = 100  # ASSUMPTION
 GRAVEL_TOP_MAX = -100  # ASSUMPTION: dug down where the ground is higher (the south-east corner)
 SKIRT_GAP = 50  # ASSUMPTION: the boards end this far above the gravel
-SKIRT_RAIL = (50, 25)  # ASSUMPTION: height x thickness, in the horizontal batten layer
+SKIRT_RAIL = (45, 22)  # height x thickness, same 22x45 stock, in the horizontal batten layer
 
 # Flashings and trims (owner, 2026-12-05). ASSUMPTION for all the sizes.
 FLASHING_T = 1  # coated steel / aluminium (~0.7 mm), drawn 1 mm; counts towards the height

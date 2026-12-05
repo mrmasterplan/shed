@@ -33,11 +33,11 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 
 - ✅ Small outbuilding rule (as understood): up to **15 m²** and up to **2.5 m**
   high.
-- ✅ **Size:** beam frame **4800 × 2800**. With the 90 mm wall build-up
+- ✅ **Size:** beam frame **4800 × 2800**. With the 84 mm wall build-up
   outside the framing (§6, Q-WALL-2; it was a 50 mm budget until
-  2026-12-05), the outside is **4980 × 2980**, 20 mm inside the 5 × 3 m
-  limit each way (14.84 m²). The gutter sticks out past it at the front
-  (3085 across).
+  2026-12-05, then 90 with 25 mm battens), the outside is **4968 × 2968**,
+  32 mm inside the 5 × 3 m limit each way (14.75 m²). The gutter sticks
+  out past it at the front (3074 across).
 - ✅ Q-REG-1: **The 2.5 m is measured from the underside of the main sill
   beams (model z = 0) to the highest point of the building.** (Decision
   2026-11-24.) Background: a builder said sheds like this are normally only
@@ -49,8 +49,8 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
   cladding), or as the inside floor area? Since 2026-12-05 there is an
   outside gutter at the front. As modelled (no overhang, 100 mm gutter,
-  90 mm wall build-up) the outside width including the gutter is
-  **3085 mm**, over the limit.
+  84 mm wall build-up) the outside width including the gutter is
+  **3074 mm**, over the limit.
   The owner assumes a gutter going over would be OK; if not, the fallback
   is the inside gutter (§7, Q-ROOF-4).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
@@ -236,14 +236,15 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - ✅ **Sheathing: 18 mm** plywood / OSB (owner, 2026-12-05), sheets
     standing upright. 18 mm spans the studs, which are up to 1.2 m apart,
     without extra studs. It makes a solid skin for Stop D.
-  - ⚠️ **Vertical battens 25 × 50** at most 600 c/c on the foil, then
-    **horizontal battens 25 × 50** at most 600 c/c for the boards, so water
+  - ✅ **Vertical battens 22 × 45** at most 600 c/c on the foil, then
+    **horizontal battens 22 × 45** at most 600 c/c for the boards (AB-treated
+    stock in all three shops; owner, 2026-12-05, Q-BUY-4), so water
     running down the foil isn't trapped. Both pressure-treated (the gaps
     let rain in behind the boards).
   - ⚠️ **Boards 22 × 120 with an 8 mm gap**; the last board on each face
     is ripped to fit. Species / treatment not chosen.
   - ✅ **Cladding allowance = the sum of the layers** (owner, 2026-12-05):
-    18 + 25 + 25 + 22 = **90 mm** (`CLADDING` in params.py follows the
+    18 + 22 + 22 + 22 = **84 mm** (`CLADDING` in params.py follows the
     layers). The plan limits allow up to about 100 per side.
   - **Drawn in the model** (groups `cladding-front`, `-right`, `-back`,
     `-left`): sheathing sheets, both batten layers and the boards, cut
@@ -270,7 +271,7 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     - ⚠️ The boards end 50 mm above the gravel; their bottoms step with
       the ground, board by board.
     - ⚠️ Below the beams there are no battens: the tubes stand 50 mm out,
-      in the batten layers. **Treated 25 × 50 rails between the tubes**, in
+      in the batten layers. **Treated 22 × 45 rails between the tubes**, in
       the horizontal batten layer and fixed to the tube sides with stainless
       angles, hold the bottom ends of the boards. Where the boards hang less
       than about 100 below the beams the rail is left out.
@@ -386,8 +387,8 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     stops at the wall face and only the drip trim and gutter stick out.
   - ⚠️ 45 × 145 fascia at the top of the front wall, fixed over the
     sheathing and vertical battens (which run up over the rafter ends and
-    close the gaps between the rafters). Its face is flush with the
-    cladding boards and its top level with the roof deck top; the drip
+    close the gaps between the rafters). With 22 mm battens and boards
+    (44) its face stands 1 mm proud of the cladding boards; its top level with the roof deck top; the drip
     trim runs from the deck over it. The horizontal battens and boards stop
     under it.
   - ⚠️ 100 mm half-round gutter hanging on the fascia, rim 30 below its top
@@ -568,11 +569,18 @@ seen from outside; sizes are rough opening):
   first price list with alternatives is in [BUDGET.md](BUDGET.md)
   (priced items ≈ 1.51 M ISK incl. door and facade foil, 2026-12-05). BYKO
   cuts timber to any length 1.2–6.6 m in 30 cm steps.
-- ❓ Q-BUY-4: None of the shops sells a 25 mm treated batten; all sell
-  AB-treated **22×45**. Use 22×45 for both batten layers (cladding 84
-  instead of 90)? The model still uses 25 × 50.
+- ✅ Q-BUY-4: None of the shops sells a 25 mm treated batten; all sell
+  AB-treated 22×45. **Both batten layers and the skirt rails are 22 × 45**
+  (owner, 2026-12-05). Cladding 84 instead of 90.
 - ❓ Q-BUY-5: No stainless joist hangers found in the three shops (only
-  galvanised). Galvanised, or order stainless elsewhere?
+  galvanised). The owner's reasoning for galvanised: the A4 steel was
+  chosen in the foundation because it meets ground moisture; the hangers
+  are dry and don't touch the A4 rods or bolts, so there's no galvanic
+  contact. Note from Claude: the joists and sills are AB (copper-based)
+  treated timber, which corrodes zinc faster, so the hangers should be
+  **hot-dip galvanised** (not thin pre-galvanised), fixed with the maker's
+  galvanised nails or screws, and the space under the floor is closed off
+  by the skirt on a salty coast. Awaiting the owner's decision.
 - ⚠️ Facade foil priced as Siga Majvest 700 SOB (BYKO), made for open
   joints. No 22 mm plywood found: floor priced as 21 mm TG4.
 - ❓ Q-BUY-2: Which timber is treated and which is untreated?
@@ -603,6 +611,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Battens and skirt rails 22 × 45 instead of 25 × 50; cladding 84 | None of the three shops sells 25 mm treated battens; 22 × 45 AB-treated is stock everywhere and cheaper (≈ 203 kr/m). The thinner build-up only helps the 5 × 3 m limit. |
 | 2026-12-05 | Door stays 80 mm back from the face of the cladding; hold-open hooks, threshold flashing falls outwards | The recess shelters the joints round the frame. The leaves stop at about 90°, which doesn't narrow the opening; hooks keep the wind from slamming them. |
 | 2026-12-05 | Gravel strip along the walls; boards carried down to 50 above it on rails between the tubes, closing off the space under the shed | Owner's choice: keeps rain splash off the boards and closes the space under the floor. The open joints keep it ventilated; mesh keeps mice out. The tubes (Ø200, owner) stand in the batten layers, so rails between them carry the board ends. |
 | 2026-12-05 | Cap flashing on the back and gables, drip trim at the eave, window linings with head and sill flashings, flashing under the door; the flashing counts towards the 2.5 m | Owner asked for flashings along the top and something to close the gap between the sheathing and the boards at the openings. Counting the flashing keeps the true highest point at 2500 (the roof sits 1 mm lower). |
@@ -695,6 +704,12 @@ Short notes on what was done and what's next, so work can be picked up later.
   foil (123,183). 22×45 treated battens found (Q-BUY-4), no stainless
   hangers (Q-BUY-5). Model not changed. **Next:** Q-BUY-4, Q-BUY-5,
   Q-WALL-3.
+- **2026-12-05 (13):** Battens and skirt rails 22 × 45 (Q-BUY-4 ✅):
+  cladding 84, outside 4968 × 2968, 3074 across with the gutter. The
+  45 mm fascia now stands 1 mm proud of the boards (it sits on the vertical
+  battens). No overlaps (except rods). Owner asked about galvanised hangers
+  (Q-BUY-5, notes added) and ways to cut cost. **Next:** Q-BUY-5, cost
+  cuts, Q-WALL-3.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
