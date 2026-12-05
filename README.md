@@ -10,6 +10,7 @@ until a house is built on the site. After that it will be the boat shed.
 
 - **Design facts, decisions, assumptions and open questions:** [docs/DESIGN.md](docs/DESIGN.md)
 - **Build sequence and stopping points:** [docs/BUILD_SEQUENCE.md](docs/BUILD_SEQUENCE.md)
+  (each step can be shown in the viewer: `uv run shed show stage N`)
 - **Current cut list and shopping list (generated):** [CUTLIST.md](CUTLIST.md)
 
 > **Status:** the foundation and floor match what has been built. The walls,
@@ -41,6 +42,7 @@ Requirements: [uv](https://docs.astral.sh/uv/), plus VS Code with the
 uv sync                 # install dependencies (first time)
 uv run shed show        # send the model to the OCP CAD Viewer
 uv run shed show roof   # only the groups whose names start with "roof"
+uv run shed show stage 4  # as built at the end of step 4 (or a stop: stage C)
 uv run shed export      # write CUTLIST.md and out/shed.step, out/shed.glb
 ```
 
@@ -59,6 +61,7 @@ to measure or edit the model by hand there.
 | [src/shed/build.py](src/shed/build.py) | Builds the foundation, floor, walls (with openings) and roof from the params. Also holds the key-dimensions summary. |
 | [src/shed/doors.py](src/shed/doors.py) | Bought units drawn in their openings: the BYKO double door and the Genua 550 window. |
 | [src/shed/timber.py](src/shed/timber.py) | The modelling layer: `Model`, `Piece`, `stick()`, `block()`, `sheet()`, trims and cuts. |
+| [src/shed/stages.py](src/shed/stages.py) | Which build step (docs/BUILD_SEQUENCE.md) each group of pieces belongs to. |
 | [src/shed/cutlist.py](src/shed/cutlist.py) | Cut list, stock-length optimiser, sheet counts, and the CUTLIST.md report. |
 | [src/shed/\_\_init\_\_.py](src/shed/__init__.py) | The `shed` command line (`show`, `export`). |
 | [docs/DESIGN.md](docs/DESIGN.md) | Design record: site, rules, decisions, assumptions, open questions. |

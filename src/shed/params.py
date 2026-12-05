@@ -25,7 +25,7 @@ ROD_SPAN_Y = 2700  # c/c first to last row
 ROD_DIAMETER = 20  # M20 A4 threaded rod
 ROD_STICKOUT = 85  # rod top above the beam underside (z=0); nut + washer
 # counterbored into the sill beam so nothing protrudes above it.
-SONOTUBE_DIAMETER = 250  # ASSUMPTION
+SONOTUBE_DIAMETER = 200  # owner, 2026-12-05: sticks out 50 past the framing
 # Tube heights, ground and rock levels come from docs/concrete.csv (see
 # site.py). LASER_ZERO is the laser reading (cm) of the beam underside: 2 cm
 # above the top of tube 1, which was cast to ground level at reading 100.
@@ -58,6 +58,27 @@ BOARD_GAP = 8  # ASSUMPTION: open joint between the boards
 # Thickness of everything outside the framing, on every face. Outside size =
 # 4980 x 2980: inside the 5 x 3 m limit (the gutter sticks out past it).
 CLADDING = SHEATHING + COUNTER_BATTEN[1] + BATTEN[1] + BOARD[1]  # 90
+
+# Bottom of the walls (owner, 2026-12-05): a gravel strip along all four
+# walls, and the cladding boards carried on down to just above it, closing
+# off the space under the shed. The open joints ventilate it; stainless mesh
+# behind the boards below the beams keeps mice out (not drawn). Below the
+# beams there are no battens (the tubes are in the way): the bottom ends of
+# the boards are held by treated rails between the tubes.
+GRAVEL_STRIP = 300  # ASSUMPTION: width past the cladding face (it starts at the framing line)
+GRAVEL_DEPTH = 100  # ASSUMPTION
+GRAVEL_TOP_MAX = -100  # ASSUMPTION: dug down where the ground is higher (the south-east corner)
+SKIRT_GAP = 50  # ASSUMPTION: the boards end this far above the gravel
+SKIRT_RAIL = (50, 25)  # ASSUMPTION: height x thickness, in the horizontal batten layer
+
+# Flashings and trims (owner, 2026-12-05). ASSUMPTION for all the sizes.
+FLASHING_T = 1  # coated steel / aluminium (~0.7 mm), drawn 1 mm; counts towards the height
+FLASHING_LEG = 50  # cap flashing: down over the top of the cladding boards
+FLASHING_CLEAR = 2  # between the boards and a flashing leg
+DRIP_TRIM = (25, 15)  # eave: leg down the fascia face, then a lip out over the gutter
+REVEAL = 22  # timber lining boards round the windows (thickness)
+SILL_FLASHING = (30, 30)  # window sill / below the door: past the board face, drip leg
+HEAD_FLASHING_LEG = 15  # window head flashing: drip leg just past the board face
 
 # --------------------------------------------------------------------------
 # Floor

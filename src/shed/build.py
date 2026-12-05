@@ -55,8 +55,8 @@ def geometry() -> Geometry:
     deck_top = P.SILL[1] + P.FLOOR_SHEET[2]
     y_start, y_end = -P.EAVE_OVERHANG, P.WIDTH + P.BACK_OVERHANG
     above_rafter = P.ROOF_DECK_SHEET[2] + P.GREEN_ROOF_BUILDUP
-    # highest point = top back corner of the roof edge / soil
-    top = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT
+    # highest point = the cap flashing on the top back corner of the roof edge
+    top = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT - P.FLASHING_T
     z0 = top - (y_end * tan + P.RAFTER[1] / cos + above_rafter * cos)
     return Geometry(deck_top, tan, cos, y_start, y_end, z0)
 
@@ -526,7 +526,11 @@ BIG = 20_000
 
 
 def cladding(m: Model, g: Geometry):
-    cap = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT
+    cap = P.HEIGHT_REF_Z + P.HEIGHT_LIMIT - P.FLASHING_T  # under the cap flashing
+    ga, gb, gc = ground_plane()
+
+    def gravel_top(x, y):
+        return min(ga + gb * x + gc * y, P.GRAVEL_TOP_MAX)
     above = P.RAFTER[1] + P.ROOF_DECK_SHEET[2] + P.GREEN_ROOF_BUILDUP
 
     def roof_top(y):  # top of the raised roof edge above global y (uncapped)
@@ -546,16 +550,26 @@ def cladding(m: Model, g: Geometry):
         offsets[name] = (o, t)
         o += t
 
+    C, FT = P.CLADDING, P.FLASHING_T
     for face, (ox, oy), (dx, dy), length, long_face in FACES:
         nx, ny = dy, -dx  # outward
         loc = Location(Plane(origin=(ox, oy, 0), x_dir=(dx, dy, 0), z_dir=(nx, ny, 0)))
         grp = f"cladding-{face}"
-        holes = []
+        holes, units = [], []
         for op in P.OPENINGS:
             if op.wall == face:
                 a = op.pos - op.width / 2 + (0 if long_face else T)
                 zb = (P.SILL[1] if op.floor_cut else g.deck_top) + op.sill
                 holes.append((a, a + op.width, zb, zb + op.height))
+                units.append(op.unit)
+
+        def xy(u, d):  # face (u, outward d) -> global (x, y)
+            return ox + dx * u + nx * d, oy + dy * u + ny * d
+
+        def skirt_bottom(u0, u1):
+            """Bottom of the boards between u0 and u1: SKIRT_GAP above the gravel."""
+            d = C - P.BOARD[1] / 2
+            return min(gravel_top(*xy(u0, d)), gravel_top(*xy(u1, d))) + P.SKIRT_GAP
 
         def extent(layer):
             o, t = offsets[layer]
@@ -658,15 +672,134 @@ def cladding(m: Model, g: Geometry):
                                (Plane(origin=(u1, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)],
                         note="along the roof slope, ends cut plumb")
 
-            # boards with open joints; the last one ripped to fit
+            # skirt rails between the tubes, for the bottom ends of the boards
+            # (only where the boards hang down far enough below the beams)
+            rh_, rt_ = P.SKIRT_RAIL
+            d, _ = offsets["batten"]
+            tube_r = P.SONOTUBE_DIAMETER / 2
+            ends = []
+            for _, x, y in rod_positions():
+                # tube centre in face coordinates; keep the tubes along this face
+                u = (x - ox) * dx + (y - oy) * dy
+                dist = (x - ox) * nx + (y - oy) * ny  # negative: inside the framing line
+                if abs(dist) < tube_r + 1:
+                    half = math.sqrt(max(tube_r**2 - (d - dist) ** 2, 0)) + 5
+                    ends.append((u - half, u + half))
+            u0, u1 = extent("batten")
+            cuts = [u0] + [v for e in sorted(ends) for v in e] + [u1]
+            for p, q in zip(cuts[::2], cuts[1::2]):
+                if q - p < 100:
+                    continue
+                zp, zq = skirt_bottom(p, p) + 10, skirt_bottom(q, q) + 10
+                if max(zp, zq) + rh_ > -5:
+                    continue  # the boards are short here; the lowest batten holds them
+                m.stick(f"{grp}/skirt-rail", (p, zp, d), (q, zq, d), (rh_, rt_), up=(0, 0, 1),
+                        align_y=Align.MIN, align_z=Align.MIN, material="treated",
+                        extend=rh_, trims=[(Plane(origin=(p, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
+                                           (Plane(origin=(q, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)],
+                        note="between the tubes, fixed to them with stainless angles")
+
+            # boards with open joints, down to just above the gravel; the last
+            # one ripped to fit
             bw, gap = P.BOARD[0], P.BOARD_GAP
             u0, u1 = extent("board")
             a = u0
             while a < u1 - 1:
                 b = min(a + bw, u1)
-                member("board", a, b, 0, max(top_at("board", a), top_at("board", b)) + 1, "y",
+                member("board", a, b, skirt_bottom(a, b),
+                       max(top_at("board", a), top_at("board", b)) + 1, "y",
                        "timber", note="" if b - a > bw - 1 else "ripped to fit")
                 a = b + gap
+
+            # cap flashing over the raised roof edge and the top of the
+            # cladding (back and gables), drip trim at the eave
+            ew = P.ROOF_EDGE_WIDTH
+            d_out = C + P.FLASHING_CLEAR  # inner face of the flashing leg
+            if face == "back":
+                e = d_out + FT
+                m.block(f"{grp}/flashing", -e, length + e, cap, cap + FT, -ew, e, axis="x",
+                        material="metal", note="cap flashing over the roof edge and cladding")
+                m.block(f"{grp}/flashing", -e, length + e, cap - P.FLASHING_LEG, cap, d_out, e,
+                        axis="x", material="metal", note="leg over the cladding")
+            elif not long_face:
+                t0, k = top_line("board")
+                # from past the front cladding to where the back flashing starts
+                ys = (-(d_out + FT), P.WIDTH - ew)
+                ua, ub = sorted(((y - oy) * dy for y in ys))
+                plumb = [(Plane(origin=(ua, 0, 0), z_dir=(1, 0, 0)), Keep.TOP),
+                         (Plane(origin=(ub, 0, 0), z_dir=(1, 0, 0)), Keep.BOTTOM)]
+                dm = (-ew + d_out + FT) / 2
+                m.stick(f"{grp}/flashing", (ua, t0 + k * ua, dm), (ub, t0 + k * ub, dm),
+                        (d_out + FT + ew, FT), up=(0, 1, 0), align_z=Align.MIN,
+                        material="metal", extend=50, trims=plumb,
+                        note="cap flashing over the roof edge and cladding, along the slope")
+                m.stick(f"{grp}/flashing", (ua, t0 + k * ua, d_out), (ub, t0 + k * ub, d_out),
+                        (P.FLASHING_LEG, FT), up=(0, 0, 1), align_y=Align.MAX, align_z=Align.MIN,
+                        material="metal", extend=50, trims=plumb, note="leg over the cladding")
+            else:  # front: drip trim from the roof deck over the fascia into the gutter
+                ft = fascia_top(g)
+                leg, lip = P.DRIP_TRIM
+                e = P.SHEATHING + P.COUNTER_BATTEN[1]  # the gable layers stand up past this
+                m.solid(f"{grp}/flashing",
+                        # starts 3 mm out: the deck, edges and membrane are square
+                        # to the slope and lean that far past the wall line
+                        Location((0, ft, 3)) * Box(length, FT, e - 3, align=(Align.MIN,) * 3)
+                        + Location((-e, ft, e)) * Box(length + 2 * e, FT, C + 1 - e,
+                                                       align=(Align.MIN,) * 3),
+                        "metal", name=None, note="drip trim over the fascia top")
+                m.block(f"{grp}/flashing", -e, length + e, ft - leg, ft, C, C + 1, axis="x",
+                        material="metal", note="drip trim leg down the fascia")
+                m.block(f"{grp}/flashing", -e, length + e, ft - leg - FT, ft - leg, C, C + 1 + lip,
+                        axis="x", material="metal", note="drip trim lip over the gutter")
+
+            # openings: window linings and sill / head flashings; a flashing
+            # under the door threshold. The units' outer faces are 10 proud of
+            # the framing.
+            t_unit = 10
+            sp, sleg = P.SILL_FLASHING
+            R = P.REVEAL
+            for (a, b, zb, zt), unit in zip(holes, units):
+                if unit == "genua-550":
+                    f0 = (zb + zt) / 2 - 275  # bottom of the window frame
+                    m.block(f"{grp}/sill-flashing", a, b, f0 - FT, f0, t_unit, C + sp, axis="x",
+                            material="metal", note="window sill flashing, falls outwards")
+                    m.block(f"{grp}/sill-flashing", a, b, f0 - sleg, f0 - FT, C + sp - FT, C + sp,
+                            axis="x", material="metal", note="drip leg")
+                    m.block(f"{grp}/head-flashing", a, b, zt - FT, zt, P.SHEATHING, C + 5, axis="x",
+                            material="metal", note="window head flashing, behind the foil above")
+                    m.block(f"{grp}/head-flashing", a, b, zt - FT - P.HEAD_FLASHING_LEG, zt - FT,
+                            C + 4, C + 5, axis="x", material="metal", note="drip leg")
+                    m.block(f"{grp}/reveal", a, b, zt - FT - R, zt - FT, t_unit, C, axis="x",
+                            note="window head lining")
+                    for s0 in (a, b - R):
+                        m.block(f"{grp}/reveal", s0, s0 + R, f0, zt - FT - R, t_unit, C, axis="y",
+                                note="window side lining")
+                elif unit == "byko-double":
+                    m.block(f"{grp}/sill-flashing", a, b, zb, zb + FT, t_unit, C + 5, axis="x",
+                            material="metal", note="under the door threshold, over the boards")
+                    m.block(f"{grp}/sill-flashing", a, b, zb - 25, zb, C + 4, C + 5, axis="x",
+                            material="metal", note="drip leg")
+
+    # gravel strip along all four walls, from the framing line out
+    w = C + P.GRAVEL_STRIP
+    L, W = P.LENGTH, P.WIDTH
+    nrm = (-gb, -gc, 1)
+    below_ground = Plane(origin=(0, 0, ga), z_dir=nrm)
+    for name, (x0, x1, y0, y1) in (("front", (-w, L + w, -w, 0)), ("back", (-w, L + w, W, W + w)),
+                                   ("left", (-w, 0, 0, W)), ("right", (L, L + w, 0, W))):
+        box = Location((x0, y0, -3000)) * Box(x1 - x0, y1 - y0, 3000, align=(Align.MIN,) * 3)
+        top = split(split(box, bisect_by=below_ground, keep=Keep.BOTTOM),
+                    bisect_by=Plane(origin=(0, 0, P.GRAVEL_TOP_MAX), z_dir=(0, 0, 1)),
+                    keep=Keep.BOTTOM)
+        lower = split(top, bisect_by=Plane(origin=(0, 0, ga - P.GRAVEL_DEPTH), z_dir=nrm),
+                      keep=Keep.TOP)
+        flat = split(top, bisect_by=Plane(origin=(0, 0, P.GRAVEL_TOP_MAX - P.GRAVEL_DEPTH),
+                                          z_dir=(0, 0, 1)), keep=Keep.TOP)
+        shape = lower + flat
+        for p in m.group("foundation/sonotube"):
+            shape = shape - p.shape
+        m.solid("site/gravel-strip", shape, "gravel", name=f"gravel-strip-{name}",
+                note=f"{P.GRAVEL_DEPTH} deep, {P.GRAVEL_STRIP} past the cladding")
 
 
 # --------------------------------------------------------------------------

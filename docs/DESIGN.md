@@ -82,7 +82,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - Each rod: **M20 A4 threaded rod** cast in a sonotube that goes down to the
   rock surface. **12 mm rods** were epoxied 300 mm into holes drilled in the
   rock and cast into the same sonotube.
-- ⚠️ Sonotube diameter 250 mm (only affects the picture).
+- ✅ Sonotube diameter **200 mm** (owner, 2026-12-05). Centred under the
+  sill beams, the tubes stick out 50 mm past the wall framing, into the
+  batten layers of the cladding (§6) but 18 mm short of the boards.
 - ✅ **Site levels** are in [concrete.csv](concrete.csv), measured with a
   laser level at an arbitrary height. Readings are in cm below the laser line
   (bigger = lower). They were taken to estimate concrete, so the real tube
@@ -250,19 +252,48 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
       the ends of the long faces' layers (see Q-WALL-3).
     - ⚠️ Tops: on the gables, everything runs up to the top of the raised
       roof edge, cut to the slope, with one batten along the slope; at
-      the back, up to the top of the edge (2500). The flashing over the
-      edge covers the top (not drawn). At the front the sheathing and
+      the back, up to the top of the edge (2499). The cap flashing over
+      the edge covers the top (§7). At the front the sheathing and
       vertical battens run up over the rafter ends, and the horizontal
       battens and boards stop under the fascia.
-    - ⚠️ Bottom: all layers start at the underside of the sill beams
-      (z = 0).
-    - ⚠️ Openings: every layer is cut to the rough opening. Trim boards
-      round the door and windows are not drawn.
-  - ❓ Q-WALL-6: How far above the ground should the boards stop? They
-    end at the underside of the sill beams, which is only about 20 mm above
-    the ground at tube 1 (south-east corner), so rain splashes up onto
-    them there. Options: lower the ground or lay a gravel strip along the
-    wall, or stop the boards higher with a flashing.
+    - Bottom: the sheathing and both batten layers start at the underside
+      of the sill beams (z = 0); the boards go on down (Q-WALL-6).
+    - ⚠️ Openings: every layer is cut to the rough opening (see the
+      linings and flashings below).
+  - ✅ Q-WALL-6: The bottom of the walls (owner, 2026-12-05): **a gravel
+    strip along all four walls, and the boards carried on down to just
+    above it, closing off the space under the shed.**
+    - ⚠️ Gravel strip 300 mm past the cladding (it starts at the framing
+      line, under the boards), 100 mm deep, its top at the ground. Where
+      the ground is higher than 100 below the beams (the south-east corner,
+      ground -20 at tube 1) it's dug down to -100.
+    - ⚠️ The boards end 50 mm above the gravel; their bottoms step with
+      the ground, board by board.
+    - ⚠️ Below the beams there are no battens: the tubes stand 50 mm out,
+      in the batten layers. **Treated 25 × 50 rails between the tubes**, in
+      the horizontal batten layer and fixed to the tube sides with stainless
+      angles, hold the bottom ends of the boards. Where the boards hang less
+      than about 100 below the beams the rail is left out.
+    - ⚠️ Stainless mesh behind the boards below the beams keeps mice out
+      (not drawn). The open joints ventilate the space under the floor,
+      which matters now that it's closed off.
+  - ✅ **Linings and flashings at the openings** (owner, 2026-12-05: cover
+    the gap between the sheathing and the cladding). The door and window
+    frames' outer faces are 10 mm proud of the framing, so 80 mm back from
+    the face of the boards. ⚠️ In the model:
+    - Windows: 22 mm timber linings round the opening (sides and head),
+      from the window frame out to the face of the boards; a metal head
+      flashing over the head lining, tucked up behind the foil, with a
+      15 mm drip leg past the boards; a metal sill flashing under the
+      frame, 30 mm past the boards with a 30 mm drip leg (drawn level; it
+      should fall outwards).
+    - Door: a metal flashing under the threshold, out over the boards
+      below it with a 25 mm drip leg. No linings at the sides or head (not
+      asked for; see Q-OPN-4).
+  - ❓ Q-OPN-4: The door frame sits 80 mm back from the face of the boards
+    and the door opens outwards, so the leaves stop at about 90° against
+    the cladding beside the opening. OK, or move the door frame out
+    (it is 105 deep and 10 proud of the framing now)?
   - ❓ Insulation (now or later?), vapour barrier, inside lining?
 - ❓ Q-WALL-3: How should the corners be built?
 - ✅ Q-WALL-4: Diagonal braces (see above). ❓ Sheathing as well?
@@ -284,7 +315,14 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     since 2026-12-05 (Q-ROOF-4): perforated aluminium separation profiles
     with a ⚠️ 300 mm gravel strip between them hold the soil back, and the
     membrane runs over the deck edge onto a drip trim.
-  - The highest point (2.5 m) is the top of the edge at the back.
+  - The highest point (2.5 m) is the top of the cap flashing on the edge
+    at the back (✅ the flashing counts, 2026-12-05).
+  - ✅ **Cap flashing** (owner, 2026-12-05) over the raised edge and the
+    top of the cladding on the back and both gables: ⚠️ coated steel or
+    aluminium (~0.7 mm, drawn 1 mm), from the inner face of the edge out
+    over the boards, with a 50 mm leg down over them (2 mm clear). On the
+    gables it follows the slope and stops where the back flashing begins.
+    The membrane runs up over the edge under it.
 - ✅ **4.2°** (owner, 2026-11-25, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls.
 - ✅ **No overhangs (2026-11-25):** the roof stops
@@ -351,8 +389,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     level gutter does still drain (the depth of the water drives the flow),
     but water stands in it: it freezes, and the fine soil washed off the
     green roof settles in it. A small fall keeps it flushed. The usual range
-    is about 1:350 to 1:600. The drip trim's down-leg must reach into the
-    gutter at the low (west) end, where the rim is 42 below the fascia top.
+    is about 1:350 to 1:600. ⚠️ In the model the drip trim runs from the
+    roof deck over the fascia top, 25 mm down its face, then a 15 mm lip
+    out over the gutter. The rim is 30 below the fascia top at the east
+    end and 42 at the west end, so the lip stays above it.
   - ⚠️ Two 2 mm aluminium separation profiles (eave edge; gravel / soil)
     and a 300 mm washed gravel strip.
   - ✅ Q-ROOF-8: **Downpipe at the west end** (owner, 2026-12-05). The
@@ -530,11 +570,10 @@ The order of work and the places to stop for a season are in
 
 ## 12. Not modelled yet
 
-- The facade foil and the roof flashing; trim boards round the openings;
-  insulation, inside lining
-- Drip trim and gutter brackets (the fascia, gutter, downpipe and eave
-  profiles are drawn)
-- Trim around doors and windows, the door leaves and window units themselves
+- The facade foil, the mesh under the shed; insulation, inside lining
+- Gutter brackets, the corner details of the flashings and cladding
+  (Q-WALL-3)
+- The ramp at the west door
 - Hardware: joist hangers, ties, nuts, washers, screws
 - Drawings (elevations and plan views) exported as SVG/PDF for the build. A
   first attempt was dropped for now, see the log below.
@@ -548,6 +587,9 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Gravel strip along the walls; boards carried down to 50 above it on rails between the tubes, closing off the space under the shed | Owner's choice: keeps rain splash off the boards and closes the space under the floor. The open joints keep it ventilated; mesh keeps mice out. The tubes (Ø200, owner) stand in the batten layers, so rails between them carry the board ends. |
+| 2026-12-05 | Cap flashing on the back and gables, drip trim at the eave, window linings with head and sill flashings, flashing under the door; the flashing counts towards the 2.5 m | Owner asked for flashings along the top and something to close the gap between the sheathing and the boards at the openings. Counting the flashing keeps the true highest point at 2500 (the roof sits 1 mm lower). |
+| 2026-12-05 | Build stages in the model (`shed show stage N` / `stage C`) | Owner wants to see the model at every step of the build sequence. |
 | 2026-12-05 | 18 mm sheathing under the foil; cladding allowance set to the build-up (90 mm); sheathing, battens and boards drawn | 18 mm spans the 1.2 m stud spacing and gives a strong skin for Stop D. The allowance follows the layers so the outside size stays true (4980 × 2980, inside the limit). Drawing it gives quantities. The fascia moved out to sit flush with the boards. |
 | 2026-12-05 | Cladding: vertical boards with open joints over a UV-stable facade foil | The dearer foil is offset by fewer boards to cut and nail, and it can stand uncovered as a weather stop (Stop D). The owner has seen a neighbouring house stand with foil on sheathing for over a year. |
 | 2026-12-05 | Gravel soakaway at the foot of the downpipe | Owner's choice. |
@@ -614,6 +656,15 @@ Short notes on what was done and what's next, so work can be picked up later.
   overlaps (except rods). `shed export` now writes the cut list before the
   3D files: measuring pieces after the glTF export had become very slow.
   **Next:** Q-WALL-6 (cladding above the ground), Q-WALL-3 (corners).
+- **2026-12-05 (9):** Sonotubes Ø200. Gravel strip, boards down to it on
+  skirt rails between the tubes (Q-WALL-6 ✅). Cap flashing (back,
+  gables), eave drip trim, window linings and head / sill flashings, door
+  flashing. The flashing now counts towards the height (roof 1 mm lower,
+  headroom 1955 / 2147, door spare 7). Build stages added:
+  `uv run shed show stage N` (0–8) or `stage A`–`D`, documented in
+  BUILD_SEQUENCE.md. Fascia and drip trim moved to step 7 (they sit on the
+  front wall's cladding layers). No overlaps (except rods).
+  **Next:** Q-OPN-4 (door opening angle), Q-WALL-3 (corners).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.

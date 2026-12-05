@@ -1,7 +1,10 @@
 """Parametric timber model of a 3 x 5 m shed.
 
-    uv run shed show     # send the model to the OCP CAD Viewer
-    uv run shed export   # write out/ (STEP, glTF) and CUTLIST.md
+    uv run shed show            # send the model to the OCP CAD Viewer
+    uv run shed show roof       # only the groups whose names start with "roof"
+    uv run shed show stage 4    # as built at the end of step 4 (docs/BUILD_SEQUENCE.md)
+    uv run shed show stage C    # at a stop: A, B, C or D
+    uv run shed export          # write out/ (STEP, glTF) and CUTLIST.md
 """
 
 import sys
@@ -48,7 +51,16 @@ def show(groups: list[str]):
         sys.exit(1)
     from ocp_vscode import show as ocp_show
 
+    from .stages import STAGES, parse, stage_of
+
     m, _ = _build()
+    if "stage" in groups:
+        i = groups.index("stage")
+        step = parse(groups[i + 1])
+        groups = groups[:i] + groups[i + 2:]
+        m.pieces = [p for p in m.pieces if stage_of(p) <= step]
+        title, stop = STAGES[step]
+        print(f"step {step}{f' (stop {stop})' if stop else ''}: {title}", file=sys.stderr)
     c = m.to_compound()
     if groups:
         c.children = [ch for ch in c.children if any(ch.label.startswith(gr) for gr in groups)]
@@ -61,7 +73,11 @@ def export():
     from .build import summary
     from .cutlist import timber_report
 
+    from .stages import stage_of
+
     m, g = _build()
+    for p in m.pieces:  # every piece must belong to a build step
+        stage_of(p)
     # The report measures every piece; do it before the 3D export, which
     # meshes the shapes and makes measuring them afterwards very slow.
     report = timber_report(m)

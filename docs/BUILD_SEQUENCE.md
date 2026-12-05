@@ -38,9 +38,13 @@ What a stop needs before you leave it:
 | 3 | Rafters, tied down | **Stop B**: a winter (see the notes) |
 | 4 | Roof deck + raised edge + membrane, in one weather window | **Stop C**: a winter |
 | 5 | Wall sheathing and facade foil, one wall at a time; openings boarded | **Stop D**: after each wall |
-| 6 | Door and windows, floor deck | any length |
-| 7 | Battens and cladding boards, flashing, gutters, green-roof layers and soil, ramp | any length |
-| 8 | Insulation, inside lining | whenever |
+| 6 | Door and windows with their flashings, floor deck | any length |
+| 7 | Outside: battens, boards down to the gravel, window linings, fascia, drip trim, gutter, downpipe, cap flashing, gravel strip, ramp | any length |
+| 8 | Green roof: separation profiles, gravel, soil | any length |
+| 9 | Insulation, inside lining (not in the model) | whenever |
+
+Every step up to 8 can be shown in the model, see
+[Seeing each stage in the model](#seeing-each-stage-in-the-model).
 
 ## Step 1: undercarriage → Stop A
 
@@ -96,8 +100,8 @@ Rafters with birdsmouths on both long walls, each tied down (Q-ROOF-7).
 
 ## Step 4: roof deck and membrane → Stop C
 
-Fascia, roof deck, the raised edge at the back and gables, the drip trim at
-the eave, and the membrane. **Do it all in one dry weather window.** At
+Roof deck, the raised edge at the back and gables, and the membrane. **Do
+it all in one dry weather window.** At
 about 14 m² it is one or two days' work. Never leave the roof deck without
 its membrane: on a 4.2° slope, water sits on the sheets.
 
@@ -105,15 +109,16 @@ its membrane: on a 4.2° slope, water sits on the sheets.
 lay the membrane over it in its final form, so the membrane is laid only
 once. Then:
 
-- At the eave there is no raised edge (✅ outside gutter, Q-ROOF-4): the
-  membrane runs over the deck edge onto the drip trim, so the roof can't
-  hold water even before the gutter is on. The gutter, the separation
-  profiles and the gravel can come later (step 7).
-- At the front, the sheathing runs up over the rafter ends and closes the
-  gaps between them; the fascia goes on over it (with the vertical
-  battens behind it) before the drip trim.
+- At the eave there is no raised edge (✅ outside gutter, Q-ROOF-4), so
+  the roof can't hold water. For now, turn the membrane down over the
+  eave edge of the deck and fix it there.
+- The fascia, drip trim and gutter come at step 7: the fascia is fixed
+  over the front wall's sheathing and vertical battens, so the walls come
+  first. ⚠️ The drip trim normally goes under the membrane's edge: ask the
+  membrane supplier how to add it later (lift and re-seal, or a cover
+  strip).
 - Fix the membrane down over the outside of the back and gable edges for
-  now. The flashing can come later.
+  now. The cap flashing comes at step 7.
 
 The green-roof layers and soil are not needed to keep the building dry.
 They can wait.
@@ -153,6 +158,14 @@ The battens and boards come at step 7.
 
 ## Step 6: door, windows, floor deck
 
+Fit the door and windows with their flashings:
+
+- **Windows:** a metal **head flashing** over each window, tucked up
+  behind the foil above it, and a metal **sill flashing** under the frame
+  that falls outwards and reaches 30 mm past the cladding boards.
+- **Door:** a metal flashing under the threshold, out over the top of the
+  boards below it.
+
 Once all four walls are closed the inside stays dry, and the floor deck can
 go in.
 
@@ -164,17 +177,64 @@ go in.
   and mice (Q-FLR-2, ❓). That's far easier than doing it from underneath
   later.
 
-## Step 7 onwards: outside finishes and inside
+## Step 7: outside finishes
 
-Battens and cladding boards, flashing, gutters, the green-roof layers and
-soil, the ramp. Then
-insulation and the inside lining whenever you like.
+- **Gravel strip** along all four walls (⚠️ 300 mm past the cladding,
+  100 mm deep), with the gravel soakaway at the downpipe. Where the ground
+  is higher than 100 mm below the beams (the south-east corner) it is dug
+  down so the boards can still reach below the beams.
+- **Battens:** vertical, then horizontal, over the foil.
+- **Under the shed:** treated rails between the tubes for the bottom ends
+  of the boards, and stainless mesh behind the boards below the beams
+  against mice (not drawn). The open joints ventilate the space under the
+  floor.
+- **Boards** from 50 mm above the gravel to the top of the walls.
+- **Window linings:** 22 mm timber boards round the inside of each window
+  opening, from the window frame out to the face of the boards.
+- **Front:** fascia over the sheathing and vertical battens, then the
+  drip trim from the roof deck over the fascia, then the gutter and the
+  downpipe.
+- **Cap flashing** over the raised roof edge and the top of the cladding on
+  the back and both gables.
+- The ramp at the west door (not in the model).
+
+## Step 8: green roof
+
+Separation profiles and the gravel strip at the eave, then the green-roof
+layers and the soil.
+
+## Step 9: inside
+
+Insulation and the inside lining, whenever you like.
 
 - **How long the foil can stay bare.** ✅ The cladding has open joints, so
   the foil is a UV-stable facade foil made to see daylight through the
   gaps. It can stand uncovered much longer than an ordinary wind barrier
   (a neighbouring house has stood like this for over a year). ⚠️ Still
   check the product's rating for being fully uncovered.
+
+## Seeing each stage in the model
+
+`uv run shed show stage N` sends the model to the OCP CAD Viewer as it
+stands at the end of step N: everything from steps 0 to N, nothing later. A
+stop letter works too: `uv run shed show stage C`. A group filter can be
+added, e.g. `uv run shed show stage 5 cladding`.
+
+| Step | Stop | Added at this step (model groups) |
+|---|---|---|
+| 0 | | ground, sonotubes, rods, tube numbers |
+| 1 | A | sill beams, threshold beam, joists, deck-edge ledgers (`floor/…`) |
+| 2 | | wall framing (`wall-…`) |
+| 3 | B | rafters (`roof/rafter`) |
+| 4 | C | roof deck, raised edge, membrane (`roof/deck`, `roof/edge`, `roof/membrane`) |
+| 5 | D | wall sheathing (`cladding-…/sheathing`; the foil isn't drawn) |
+| 6 | | door, windows, their head and sill flashings, floor deck |
+| 7 | | battens, skirt rails, boards, window linings, fascia, drip trim, gutter, downpipe, cap flashing (`cladding-…`, `roof/…`), gravel strip (`site/`) |
+| 8 | | separation profiles, gravel, soil (`roof/profile`, `roof/gravel`, `roof/soil`) |
+
+The steps are defined in [src/shed/stages.py](../src/shed/stages.py). Every
+piece must belong to a step: `uv run shed export` fails if a new group has
+no step.
 
 ## In the model
 
