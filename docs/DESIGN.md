@@ -566,10 +566,15 @@ seen from outside; sizes are rough opening):
 - ⚠️ Saw kerf 4 mm.
 - Q-BUY-1 (part): The owner buys from BYKO, Húsasmiðjan and BAUHAUS. A
   first price list with alternatives is in [BUDGET.md](BUDGET.md)
-  (priced items ≈ 1.34 M ISK, 2026-12-05). ❓ Still open: which stock
-  lengths each shop actually holds, and BYKO's prices.
-- ⚠️ No 25 mm treated batten found in the three shops; 34 mm in both layers
-  would take the outside length to 5016, over the 5 m limit.
+  (priced items ≈ 1.51 M ISK incl. door and facade foil, 2026-12-05). BYKO
+  cuts timber to any length 1.2–6.6 m in 30 cm steps.
+- ❓ Q-BUY-4: None of the shops sells a 25 mm treated batten; all sell
+  AB-treated **22×45**. Use 22×45 for both batten layers (cladding 84
+  instead of 90)? The model still uses 25 × 50.
+- ❓ Q-BUY-5: No stainless joist hangers found in the three shops (only
+  galvanised). Galvanised, or order stainless elsewhere?
+- ⚠️ Facade foil priced as Siga Majvest 700 SOB (BYKO), made for open
+  joints. No 22 mm plywood found: floor priced as 21 mm TG4.
 - ❓ Q-BUY-2: Which timber is treated and which is untreated?
 - ❓ Q-BUY-3: Should screws, nails, hangers, ties, membranes and the like be
   listed too?
@@ -685,6 +690,11 @@ Short notes on what was done and what's next, so work can be picked up later.
   could not be read; door, facade foil, green roof and flashings not priced.
   Model not changed. **Next:** Q-WALL-3 (corners); check batten thickness
   with the shops.
+- **2026-12-05 (12):** Budget redone with all three shops read in a
+  headless browser: ≈ 1.51 M ISK incl. door (153,499) and Majvest 700 facade
+  foil (123,183). 22×45 treated battens found (Q-BUY-4), no stainless
+  hangers (Q-BUY-5). Model not changed. **Next:** Q-BUY-4, Q-BUY-5,
+  Q-WALL-3.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
