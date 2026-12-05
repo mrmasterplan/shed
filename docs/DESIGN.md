@@ -290,10 +290,17 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     - Door: a metal flashing under the threshold, out over the boards
       below it with a 25 mm drip leg. No linings at the sides or head (not
       asked for; see Q-OPN-4).
-  - ❓ Q-OPN-4: The door frame sits 80 mm back from the face of the boards
+  - ✅ Q-OPN-4: The door frame sits 80 mm back from the face of the boards
     and the door opens outwards, so the leaves stop at about 90° against
-    the cladding beside the opening. OK, or move the door frame out
-    (it is 105 deep and 10 proud of the framing now)?
+    the cladding beside the opening. **Decided (owner, 2026-12-05): keep
+    the door where it is.** The recess keeps driving rain off the joints
+    round the frame. Because of that:
+    - **Hold-open hooks or stays** for both leaves: the wind would
+      otherwise slam them against the board edges. (Not drawn.)
+    - The flashing under the threshold must **fall outwards** so the rain
+      that lands on the ledge runs off (drawn level in the model).
+    - A leaf at 90° stands clear of the frame, so the clear width isn't
+      reduced.
   - ❓ Insulation (now or later?), vapour barrier, inside lining?
 - ❓ Q-WALL-3: How should the corners be built?
 - ✅ Q-WALL-4: Diagonal braces (see above). ❓ Sheathing as well?
@@ -587,6 +594,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Door stays 80 mm back from the face of the cladding; hold-open hooks, threshold flashing falls outwards | The recess shelters the joints round the frame. The leaves stop at about 90°, which doesn't narrow the opening; hooks keep the wind from slamming them. |
 | 2026-12-05 | Gravel strip along the walls; boards carried down to 50 above it on rails between the tubes, closing off the space under the shed | Owner's choice: keeps rain splash off the boards and closes the space under the floor. The open joints keep it ventilated; mesh keeps mice out. The tubes (Ø200, owner) stand in the batten layers, so rails between them carry the board ends. |
 | 2026-12-05 | Cap flashing on the back and gables, drip trim at the eave, window linings with head and sill flashings, flashing under the door; the flashing counts towards the 2.5 m | Owner asked for flashings along the top and something to close the gap between the sheathing and the boards at the openings. Counting the flashing keeps the true highest point at 2500 (the roof sits 1 mm lower). |
 | 2026-12-05 | Build stages in the model (`shed show stage N` / `stage C`) | Owner wants to see the model at every step of the build sequence. |
@@ -665,6 +673,9 @@ Short notes on what was done and what's next, so work can be picked up later.
   BUILD_SEQUENCE.md. Fascia and drip trim moved to step 7 (they sit on the
   front wall's cladding layers). No overlaps (except rods).
   **Next:** Q-OPN-4 (door opening angle), Q-WALL-3 (corners).
+- **2026-12-05 (10):** Door stays where it is (Q-OPN-4 ✅), with hold-open
+  hooks and the threshold flashing falling outwards. **Next:** Q-WALL-3
+  (corners).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
