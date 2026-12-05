@@ -12,6 +12,7 @@ until a house is built on the site. After that it will be the boat shed.
 - **Build sequence and stopping points:** [docs/BUILD_SEQUENCE.md](docs/BUILD_SEQUENCE.md)
   (each step can be shown in the viewer: `uv run shed show stage N`)
 - **Current cut list and shopping list (generated):** [CUTLIST.md](CUTLIST.md)
+- **Rough materials budget (BYKO, Húsasmiðjan, BAUHAUS):** [docs/BUDGET.md](docs/BUDGET.md)
 
 > **Status:** the foundation and floor match what has been built. The walls,
 > roof and openings are **placeholders** until the real design is filled in

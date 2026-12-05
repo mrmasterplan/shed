@@ -564,8 +564,12 @@ seen from outside; sizes are rough opening):
 
 - ⚠️ Stock lengths assumed for every section: 3000, 3600, 4200, 4800, 5400.
 - ⚠️ Saw kerf 4 mm.
-- ❓ Q-BUY-1: Supplier, and which sections and lengths do they stock? Price per
-  metre, to estimate cost?
+- Q-BUY-1 (part): The owner buys from BYKO, Húsasmiðjan and BAUHAUS. A
+  first price list with alternatives is in [BUDGET.md](BUDGET.md)
+  (priced items ≈ 1.34 M ISK, 2026-12-05). ❓ Still open: which stock
+  lengths each shop actually holds, and BYKO's prices.
+- ⚠️ No 25 mm treated batten found in the three shops; 34 mm in both layers
+  would take the outside length to 5016, over the 5 m limit.
 - ❓ Q-BUY-2: Which timber is treated and which is untreated?
 - ❓ Q-BUY-3: Should screws, nails, hangers, ties, membranes and the like be
   listed too?
@@ -676,6 +680,11 @@ Short notes on what was done and what's next, so work can be picked up later.
 - **2026-12-05 (10):** Door stays where it is (Q-OPN-4 ✅), with hold-open
   hooks and the threshold flashing falling outwards. **Next:** Q-WALL-3
   (corners).
+- **2026-12-05 (11):** First budget from the three shops' web pages
+  ([BUDGET.md](BUDGET.md)): ≈ 1.34 M ISK for the priced items. BYKO prices
+  could not be read; door, facade foil, green roof and flashings not priced.
+  Model not changed. **Next:** Q-WALL-3 (corners); check batten thickness
+  with the shops.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
