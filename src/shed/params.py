@@ -112,10 +112,10 @@ RAFTER = (45, 145)  # thickness x depth
 # flush with the outer face of the wall framing. The cladding runs up over the
 # rafter ends to the flashing, which comes from the green roof over the raised
 # edge and down onto the outside of the wall.
-# Eave (front): outside gutter (owner, 2026-12-05). The owner asked to see it
-# with a short overhang. ASSUMPTION: 100 past the framing, i.e. 50 past the
-# cladding budget.
-EAVE_OVERHANG = 100  # horizontal, past front wall outer face
+# Eave (front): outside gutter (owner, 2026-12-05). A 100 mm overhang was
+# tried and didn't look right: the roof stays flush here too, and only the
+# gutter sticks out (as in the Archigreen detail).
+EAVE_OVERHANG = 0  # horizontal, past front wall outer face
 BACK_OVERHANG = 0  # horizontal, past back wall outer face
 GABLE_OVERHANG = 0  # roof deck past gable walls
 ROOF_DECK_SHEET = (2440, 1220, 18)
@@ -132,7 +132,8 @@ ROOF_EDGE_WIDTH = 45  # timber edge round the roof, top level with the soil
 # gravel strip and the soil (as in the Archigreen detail).
 EAVE_GRAVEL_STRIP = 300  # ASSUMPTION: eave edge to the soil profile, along the slope
 SEPARATION_PROFILE = 2  # ASSUMPTION: aluminium thickness; top level with the soil
-FASCIA = (45, 145)  # ASSUMPTION: across the rafter tails, top level with the rafter tops
+FASCIA = (45, 145)  # ASSUMPTION: on the rafter ends, top level with the rafter tops;
+# it sits in the cladding zone and closes the gaps between the rafters
 GUTTER_DIAMETER = 100  # ASSUMPTION: half-round; ~13 m² of roof drains into it
 GUTTER_DROP = 30  # ASSUMPTION: gutter rim below the top of the fascia
 GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck

@@ -109,8 +109,8 @@ once. Then:
   membrane runs over the deck edge onto the drip trim, so the roof can't
   hold water even before the gutter is on. The gutter, the separation
   profiles and the gravel can come later (step 7).
-- Close the gaps between the rafters above the front wall plate under the
-  eave overhang (Q-ROOF-9, ❓).
+- The fascia on the rafter ends closes the gaps between the rafters above
+  the front wall.
 - Fix the membrane down over the outside of the back and gable edges for
   now. The flashing can come later.
 
@@ -131,9 +131,8 @@ conditions.
   Q-WALL-5) must be the final ones, not temporary screws.
 - Rain and snow blowing in go through the joists onto the ground and drain
   away. Nothing inside holds water.
-- Until the gutter is up, the eave drips 50 mm outside the line of the
-  cladding, so splash and wind still wet the bottom of the open south
-  wall. The bottom plates sit on the sill beams and get wet anyway, so
+- Until the gutter is up, the eave drips straight down the south wall,
+  so the open south wall gets wet. The bottom plates sit on the sill beams and get wet anyway, so
   ⚠️ make the bottom plates pressure-treated.
 - The cut edges of the roof deck at the sides are open. Turn the membrane
   down over them.

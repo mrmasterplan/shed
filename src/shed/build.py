@@ -521,7 +521,7 @@ def summary(m: Model, g: Geometry) -> str:
         ("Outside, incl. {} mm cladding".format(P.CLADDING), "{:.0f} x {:.0f} mm = {:.2f} m² (limit 5000 x 3000)".format(
             P.LENGTH + 2 * P.CLADDING, P.WIDTH + 2 * P.CLADDING,
             (P.LENGTH + 2 * P.CLADDING) * (P.WIDTH + 2 * P.CLADDING) / 1e6)),
-        ("Outside across, incl. eave and gutter", "{:.0f} mm (limit 3000; owner accepts going over)".format(
+        ("Outside across, incl. gutter", "{:.0f} mm (limit 3000; the owner accepts the gutter going over)".format(
             P.WIDTH + P.CLADDING - gutter_out(g))),
         ("Highest point above underside of sill beams", f"{bb.max.Z - P.HEIGHT_REF_Z:.0f} mm (limit {P.HEIGHT_LIMIT})"),
         ("Measured ground at the tubes", "{:.0f} (tube {}) to {:.0f} (tube {}) mm".format(

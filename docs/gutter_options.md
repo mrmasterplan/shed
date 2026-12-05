@@ -50,20 +50,22 @@ gutter stick out.
   - It helps the build sequence: at Stop C a drip trim is enough, and the
     gutter can go on later.
 - **Against:**
-  - It sticks out past the south wall: with the eave overhang drawn in the
-    model, the outside width is about 3100 mm, over the 3 m limit. The owner
-    accepts this (2026-12-05).
-  - The gutter needs something to hang on (a fascia board across the rafter
-    tails in the model).
+  - It sticks out past the south wall. As modelled, the outside width
+    including the gutter is 3000 mm, right at the 3 m limit. The owner
+    accepts going over if needed (2026-12-05).
+  - The gutter needs something to hang on (a fascia board on the rafter
+    ends in the model).
   - A hanging gutter takes the full force of storms and ice.
   - The separation profiles are bought parts.
 
 ## In the model
 
-- Eave overhang 100 mm past the framing (the owner asked to see it with a
-  short overhang).
-- 45 × 145 fascia across the rafter tails, its top level with the rafter
-  tops, so the roof deck and the drip trim run over it.
+- No eave overhang. A 100 mm overhang was tried and didn't look right; as
+  in the Archigreen drawing, only the gutter sticks out.
+- 45 × 145 fascia on the rafter ends, its top level with the rafter tops,
+  so the roof deck and the drip trim run over it. It sits in the 50 mm
+  cladding zone, closes the gaps between the rafters, and the cladding
+  stops under it.
 - Two 2 mm aluminium separation profiles, level with the soil, with a
   300 mm washed gravel strip between them.
 - A 100 mm half-round gutter hanging on the fascia, its rim 30 mm below the

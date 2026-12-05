@@ -45,10 +45,11 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   480 mm at tube 15), so measured from the ground the shed is taller than
   2.5 m.
 - ❓ Q-REG-2: Is the 15 m² measured to the outside of the walls (including
-  cladding), or as the inside floor area? Since 2026-12-05 there is a
-  100 mm eave overhang and an outside gutter at the front, so the outside
-  width is about **3100 mm**, over the 3 m limit. The owner assumes this is
-  OK; if not, the fallback is the inside gutter (§7, Q-ROOF-4).
+  cladding), or as the inside floor area? Since 2026-12-05 there is an
+  outside gutter at the front. As modelled (no overhang, 100 mm gutter) the
+  outside width including the gutter is **3000 mm**, right at the limit.
+  The owner assumes a gutter going over would be OK; if not, the fallback
+  is the inside gutter (§7, Q-ROOF-4).
 - ❓ Q-REG-3: Any other conditions, such as distance to the plot boundary,
   distance to the shoreline, fire separation from the future house, or a
   ban on sleeping in it? Write down the source (regulation section or link)
@@ -244,9 +245,10 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - The highest point (2.5 m) is the top of the edge at the back.
 - ✅ **4.2°** (owner, 2026-11-25, see Q-ROOF-2), rafters 45 × 145 at 610 mm centres with birdsmouths on both
   long walls.
-- ✅ **No overhangs (2026-11-25) at the back and gables:** the roof stops
-  flush with the outer face of the wall framing. (On all four sides until
-  2026-12-05; now the eave has a short overhang for the gutter, Q-ROOF-4.) The cladding / weather protection
+- ✅ **No overhangs (2026-11-25):** the roof stops
+  flush with the outer face of the wall framing. The eave is flush too: a 100 mm
+  eave overhang was tried on 2026-12-05 and didn't look right; only the
+  gutter sticks out (Q-ROOF-4). The cladding / weather protection
   runs up over the rafter ends to the flashing, which comes from the green
   roof, over the raised edge and down onto the outside of the wall.
   - Compared with the old overhangs (250 front, 150 back, 100 gables), the
@@ -290,21 +292,20 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   gutter (owner, 2026-12-05)**, option B in
   [gutter_options.md](gutter_options.md), chosen for simple construction
   (no holes in the membrane). In the model:
-  - ⚠️ **Eave overhang 100 mm** past the framing (50 past the cladding).
-    The owner asked to see it with a short overhang. In the Archigreen
-    detail the deck stops at the wall face and only the drip trim and
-    gutter stick out, so 0 is also possible.
-  - ⚠️ 45 × 145 fascia across the rafter tails, top level with the rafter
-    tops; the deck and drip trim run over it.
+  - ✅ **No eave overhang** (owner, 2026-12-05): a 100 mm overhang was
+    tried and didn't look right. As in the Archigreen detail, the deck
+    stops at the wall face and only the drip trim and gutter stick out.
+  - ⚠️ 45 × 145 fascia on the rafter ends, top level with the rafter tops;
+    the deck and drip trim run over it. It sits in the 50 mm cladding zone
+    (its face 5 mm behind the cladding face) and closes the gaps between
+    the rafters; the cladding stops under it.
   - ⚠️ 100 mm half-round gutter hanging on the fascia, rim 30 below its top.
   - ⚠️ Two 2 mm aluminium separation profiles (eave edge; gravel / soil)
     and a 300 mm washed gravel strip.
   - ❓ Q-ROOF-8: Where does the downpipe go (east or west end), and where
     does the water go on the ground?
-  - ❓ Q-ROOF-9: With the overhang, the gaps between the rafters above the
-    front wall plate are open under the eave. Close them with blocking
-    between the rafters, or with the cladding / weather barrier run up
-    between them?
+  - ✅ Q-ROOF-9: The gaps between the rafters above the front wall plate:
+    with no overhang the fascia covers them (2026-12-05).
 - ❓ Q-ROOF-5: Rafter size? Snow load for the site? A green roof is heavy:
   50 mm of saturated soil plus layers is very roughly 70–100 kg/m², on top of
   snow. The rafters (45 × 145 at 610 over ~2.7 m) and the 18 mm deck should
@@ -486,6 +487,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | No eave overhang after all; the fascia sits on the rafter ends in the cladding zone | The 100 mm overhang didn't look right to the owner. Only the gutter needs to stick out. It also brings the width including the gutter down to 3000. |
 | 2026-12-05 | Eave: outside gutter, no raised edge; separation profiles and a gravel strip hold the soil; 100 mm eave overhang with a fascia | The simplest to build: the membrane runs flat over the edge with no outlets through it, and the roof can't hold water. The owner accepts going over 3 m across (about 3100) and falls back on the inside gutter if that's not OK. The overhang is drawn to see how it looks. |
 | 2026-12-05 | Deck edges: triple end joists at both gables, 45 × 45 ledgers on the long sill beams | The walls now stand on the beams, and the bottom plates cover almost all of the beams and end joists, so the deck edges needed their own bearing. Triple joists reuse the joist section; the ledgers fit between the joist hangers. |
 | 2026-12-05 | Floor deck laid last; walls stand on the sill beams and end joists | The site is remote and work will stop for months at a time. The floor deck is what suffers most from rain; without it the bare frame (Stop B) and the roofed frame with open walls (Stop C) can stand through a winter. No workshop, so walls are stick-built in place rather than assembled on the deck. |
@@ -528,6 +530,10 @@ Short notes on what was done and what's next, so work can be picked up later.
   comparison. Height, headroom and the door fit unchanged; outside width
   3100. **Next:** look at the eave in the viewer (overhang or none);
   Q-ROOF-8 (downpipe), Q-ROOF-9 (closing the eave between the rafters).
+- **2026-12-05 (4):** Eave overhang removed (owner: didn't look right);
+  fascia now on the rafter ends, in the cladding zone. Width including the
+  gutter 3000. Q-ROOF-9 settled by the fascia. **Next:** Q-ROOF-8
+  (downpipe).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.
