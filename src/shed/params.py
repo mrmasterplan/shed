@@ -140,7 +140,7 @@ GUTTER_FALL = 12  # ASSUMPTION: east end to west end (~1:400, 2.5 mm/m)
 # Downpipe at the west end (owner, 2026-12-05), straight down the south wall.
 DOWNPIPE_X = 100  # ASSUMPTION: centre, from the west end of the framing
 DOWNPIPE_DIAMETER = 75  # ASSUMPTION: round, usual with a 100 half-round gutter
-DOWNPIPE_ABOVE_GROUND = 100  # ASSUMPTION: drawn stopping here; the discharge is open
+DOWNPIPE_ABOVE_GROUND = 100  # ASSUMPTION: drawn stopping here, over a gravel soakaway (not drawn)
 GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 
 # --------------------------------------------------------------------------

@@ -315,10 +315,11 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
     ground also falls to the west. ⚠️ In the model: Ø75 round, straight
     down the south wall, centre 100 from the west end of the framing,
     drawn stopping 100 above the ground.
-  - ❓ Q-ROOF-8b: Where does the water go at the foot of the downpipe
-    (splash block, gravel soakaway, a pipe away from the shed, a water
-    butt)? It comes out at the south-west corner, near the door and ramp
-    on the west wall.
+  - ✅ Q-ROOF-8b: At the foot of the downpipe: a **gravel soakaway**
+    (owner, 2026-12-05), at the south-west corner, near the door and ramp
+    on the west wall. Not drawn. ⚠️ Size and depth not set: rock lies just
+    below the topsoil (about 660 mm down at tube 13), so it will be shallow;
+    the ground falls away to the north and west.
   - ✅ Q-ROOF-9: The gaps between the rafters above the front wall plate:
     with no overhang the fascia covers them (2026-12-05).
 - ❓ Q-ROOF-5: Rafter size? Snow load for the site? A green roof is heavy:
@@ -502,6 +503,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Gravel soakaway at the foot of the downpipe | Owner's choice. |
 | 2026-12-05 | Downpipe at the west end; gutter falls 12 mm east to west | Owner's choice for the downpipe; the ground falls that way too. A level gutter drains but holds standing water that freezes and collects silt from the green roof, so a small fall (~1:400) is modelled. |
 | 2026-12-05 | No eave overhang after all; the fascia sits on the rafter ends in the cladding zone | The 100 mm overhang didn't look right to the owner. Only the gutter needs to stick out. It also brings the width including the gutter down to 3000. |
 | 2026-12-05 | Eave: outside gutter, no raised edge; separation profiles and a gravel strip hold the soil; 100 mm eave overhang with a fascia | The simplest to build: the membrane runs flat over the edge with no outlets through it, and the roof can't hold water. The owner accepts going over 3 m across (about 3100) and falls back on the inside gutter if that's not OK. The overhang is drawn to see how it looks. |
@@ -553,6 +555,10 @@ Short notes on what was done and what's next, so work can be picked up later.
 - **2026-12-05 (5):** Downpipe at the west end (Q-ROOF-8 ✅); gutter given a
   12 mm fall to it; downpipe drawn. **Next:** Q-ROOF-8b (where the water
   goes on the ground).
+- **2026-12-05 (6):** Gravel soakaway at the downpipe (Q-ROOF-8b ✅).
+  Started on sheathing and cladding (Q-WALL-2): the owner wants vertical
+  boards and asked about overlapping vs. gapped boards. **Next:** choose the
+  cladding type, sheathing or not, and the cladding thickness budget.
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.

@@ -498,7 +498,7 @@ def roof(m: Model, g: Geometry):
     pipe = Cylinder(rd, z_top - z_bot, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(
         rd - 1, z_top - z_bot, align=(Align.CENTER, Align.CENTER, Align.MIN))
     m.solid("roof/downpipe", Location((xd, yc, z_bot)) * pipe, "metal", name="downpipe",
-            note=f"Ø{P.DOWNPIPE_DIAMETER}, {z_top - z_bot:.0f} long; where the water goes is open")
+            note=f"Ø{P.DOWNPIPE_DIAMETER}, {z_top - z_bot:.0f} long; into a gravel soakaway")
 
 
 # --------------------------------------------------------------------------
