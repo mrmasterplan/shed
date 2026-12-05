@@ -69,6 +69,8 @@ gutter stick out.
 - Two 2 mm aluminium separation profiles, level with the soil, with a
   300 mm washed gravel strip between them.
 - A 100 mm half-round gutter hanging on the fascia, its rim 30 mm below the
-  top of the fascia.
-- Not drawn: the drip trim, the gutter brackets, the downpipe.
+  top of the fascia at the east end, falling 12 mm to the west end.
+- A Ø75 downpipe at the west end, straight down the south wall.
+- Not drawn: the drip trim, the gutter brackets, and what happens at the
+  foot of the downpipe.
 - All of these sizes are ⚠️ assumptions.

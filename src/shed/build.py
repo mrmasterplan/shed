@@ -482,8 +482,23 @@ def roof(m: Model, g: Geometry):
     pipe = Cylinder(r, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(
         r - 1, Lr, align=(Align.CENTER, Align.CENTER, Align.MIN))
     half = split(Rot(0, 90, 0) * pipe, Plane.XY, keep=Keep.BOTTOM)
-    m.solid("roof/gutter", Location((x0, y_tail - fw - r - 5, z_ftop - P.GUTTER_DROP)) * half,
-            "metal", name="gutter", note=f"half-round Ø{P.GUTTER_DIAMETER}, on brackets; downpipe not drawn")
+    # falls towards the downpipe at the west end: rim GUTTER_DROP below the
+    # fascia top at the east end, GUTTER_FALL more at the west end
+    fall = math.degrees(math.atan2(P.GUTTER_FALL, Lr))
+    yc = y_tail - fw - r - 5
+    z_west = z_ftop - P.GUTTER_DROP - P.GUTTER_FALL
+    m.solid("roof/gutter", Location((x0, yc, z_west)) * (Rot(0, -fall, 0) * half),
+            "metal", name="gutter",
+            note=f"half-round Ø{P.GUTTER_DIAMETER}, on brackets, falls {P.GUTTER_FALL} mm to the west")
+    # downpipe straight down from the outlet near the west end
+    a, b, c = ground_plane()
+    xd, rd = P.DOWNPIPE_X, P.DOWNPIPE_DIAMETER / 2
+    z_bot = a + b * xd + c * yc + P.DOWNPIPE_ABOVE_GROUND
+    z_top = z_west - r + (xd - x0) * P.GUTTER_FALL / Lr
+    pipe = Cylinder(rd, z_top - z_bot, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(
+        rd - 1, z_top - z_bot, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    m.solid("roof/downpipe", Location((xd, yc, z_bot)) * pipe, "metal", name="downpipe",
+            note=f"Ø{P.DOWNPIPE_DIAMETER}, {z_top - z_bot:.0f} long; where the water goes is open")
 
 
 # --------------------------------------------------------------------------

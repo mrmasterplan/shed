@@ -136,6 +136,11 @@ FASCIA = (45, 145)  # ASSUMPTION: on the rafter ends, top level with the rafter 
 # it sits in the cladding zone and closes the gaps between the rafters
 GUTTER_DIAMETER = 100  # ASSUMPTION: half-round; ~13 m² of roof drains into it
 GUTTER_DROP = 30  # ASSUMPTION: gutter rim below the top of the fascia
+GUTTER_FALL = 12  # ASSUMPTION: east end to west end (~1:400, 2.5 mm/m)
+# Downpipe at the west end (owner, 2026-12-05), straight down the south wall.
+DOWNPIPE_X = 100  # ASSUMPTION: centre, from the west end of the framing
+DOWNPIPE_DIAMETER = 75  # ASSUMPTION: round, usual with a 100 half-round gutter
+DOWNPIPE_ABOVE_GROUND = 100  # ASSUMPTION: drawn stopping here; the discharge is open
 GREEN_ROOF_BUILDUP = GREEN_ROOF_LAYERS + SUBSTRATE  # on top of the roof deck
 
 # --------------------------------------------------------------------------
