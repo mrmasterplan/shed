@@ -50,6 +50,8 @@ west end joists on the threshold beam, and the other joists in hangers.
 Before leaving it:
 
 - Nuts and washers tightened on all 15 rods.
+- Triple end joists at both gables, and the 45 × 45 deck-edge ledgers on
+  the front and back sill beams, are in (see the end of this document).
 - ⚠️ **The counterbores for the nuts will hold water.** Drill a small drain
   hole down from each one, or fill it (e.g. with sealant over the nut).
 - If there is to be a damp-proof strip between concrete and timber
@@ -168,20 +170,16 @@ insulation and the inside lining whenever you like.
   must be covered. Check the product: it limits how long Stop D / the end of
   step 6 can last without cladding.
 
-## Changes the model still needs
+## In the model
 
-The model still has the walls standing on the floor deck. To match this
-sequence:
+✅ The model follows this sequence (2026-12-05):
 
-- Walls on the sill beams / end joists (bottom plate 22 mm lower, studs
-  22 mm longer). The roof height, the headroom above the deck and the window
-  sill height (1000 above the deck) don't change.
-- Floor deck fitted between the bottom plates.
-- ❓ **Q-FLR-4: what carries the deck edges along the walls?** The bottom
-  plates (95) cover almost all of the sill beams (100) and the doubled west
-  end joists (90), so the deck edge has nothing to sit on. On the east wall,
-  the plate (95) is wider than the single end joist (45) and overhangs it
-  by 50 mm. ⚠️ Suggested: a 45 mm wide bearing inside every wall line, top
-  flush with the joists: short 45 × 45 ledgers screwed to the inside of the
-  sill beams between the joists on the long walls, and an extra joist next
-  to the end joist(s) on both gable walls.
+- The walls stand on the sill beams and end joists. The studs are 22 mm
+  longer; the roof height, the headroom above the deck and the window sill
+  height (1000 above the deck) don't change.
+- The end joists are three plies at both gables, carrying the bottom plate
+  and a 40 mm deck bearing.
+- 45 × 45 ledgers on the inside of the front and back sill beams, between
+  the joists, carry the deck edges along the long walls. **They go in at
+  step 1**, with the joists, while you can still reach the hangers.
+- The floor deck is fitted between the walls (inside 4610 × 2610).

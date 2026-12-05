@@ -54,10 +54,20 @@ CLADDING = 50
 # (cast 10 cm lower to make room). Carries the wide door's threshold and the ramp.
 THRESHOLD_BEAM = (100, 100)  # along X x height
 THRESHOLD_LENGTH = WIDTH  # ASSUMPTION: flush with the outside of the sills
-# The west end joist is doubled under the door threshold and rests on the
-# threshold beam (no hangers). ASSUMPTION: 5 mm packers between them, since the
-# joists are 95 high and their tops are flush with the 100 high sills.
-WEST_END_JOISTS = 2
+# The floor deck is laid last (owner, 2026-12-05): the walls stand on the
+# sill beams and end joists, and the deck is fitted between the walls. The
+# deck edges need their own bearing inside the wall line (owner OK 2026-12-05):
+# * gable ends: the end joists are three plies (135), so the 95 bottom plate
+#   and a 40 mm deck bearing both sit on them.
+# * long walls: 45 x 45 ledgers on the inside of the front and back sill
+#   beams, between the joists, top flush with the beam top.
+# West end: the first two plies (doubled under the door threshold) rest on
+# the threshold beam (no hangers). ASSUMPTION: 5 mm packers between them, since
+# the joists are 95 high and their tops are flush with the 100 high sills. The
+# third ply is screwed to them and bears 10 mm on the threshold beam.
+WEST_END_JOISTS = 3
+EAST_END_JOISTS = 3  # ASSUMPTION: plies screwed together, in triple-width hangers
+DECK_LEDGER = (45, 45)  # width (into the room) x height
 
 JOIST = (45, 95)  # hung between sill beams, top flush with beam tops
 FLOOR_SHEET = (2440, 1220, 22)  # length, width, thickness (plywood / OSB)
@@ -142,8 +152,8 @@ class Opening:
     # False: no header; the top plate (and the roof above) is
     # the head. Only for walls that don't carry roof load.
     header: bool = True
-    # True: the floor deck is cut out and the opening starts on the beams /
-    # rim joist (z = top of sill beams) instead of on the deck.
+    # True: the opening starts on the beams / end joists (z = top of sill
+    # beams, where the walls stand) instead of on the floor deck.
     floor_cut: bool = False
     # Bought unit to draw in the opening (see doors.py), or None.
     unit: str | None = None

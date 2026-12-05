@@ -156,12 +156,20 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
 - ✅ **The floor deck goes in last (owner, 2026-12-05)**, after the walls
   are closed, so the frame and roof can stand through a winter with nothing
   that holds water. The walls stand on the sill beams and end joists. See
-  [BUILD_SEQUENCE.md](BUILD_SEQUENCE.md). **Not yet in the model.**
-- ❓ Q-FLR-4: What carries the deck edges along the walls? The bottom
-  plates cover 95 of the 100 mm sill beams and 90 mm doubled west joists,
-  and on the east wall the plate overhangs the single end joist by 50 mm.
-  ⚠️ Suggested: a 45 mm bearing inside every wall line (45 × 45 ledgers on
-  the sill beams between the joists, an extra joist at each gable end).
+  [BUILD_SEQUENCE.md](BUILD_SEQUENCE.md).
+- ✅ Q-FLR-4: What carries the deck edges along the walls? (The bottom
+  plates cover 95 of the 100 mm sill beams.) **Decided (2026-12-05):**
+  - **Gable ends:** the end joists are **three plies** (0–135 at the west,
+    4665–4800 at the east), so the bottom plate (95) and a 40 mm deck
+    bearing both sit on them. At the west end the third ply is screwed to
+    the doubled joists and bears 10 mm on the threshold beam. ⚠️ At the
+    east end the plies are screwed together in triple-width hangers.
+  - **Long walls:** **45 × 45 treated ledgers** on the inside of the front
+    and back sill beams, between the joists, tops flush with the beams
+    (the deck edge gets 50 mm bearing). ⚠️ Cut short to clear the joist
+    hanger flanges.
+  - The deck (inside 4610 × 2610) is laid on the full-frame 610 grid, so
+    sheet ends still land on joists.
 
 ## 6. Walls
 
@@ -198,8 +206,9 @@ Legend: ✅ confirmed · ⚠️ assumption (in the model, needs checking) · ❓
   - ⚠️ Gable walls end in 45 × 95 nailer studs against the long-wall corner
     posts.
   - ⚠️ Long walls run the full 4.8 m. Gable walls fit between them. Walls
-    stand on the floor deck in the model; ✅ to change to the sill beams
-    (floor deck last, §5). Bottom plate 45 × 95, double top plate (single on
+    stand on the sill beams and end joists (✅ 2026-12-05, floor deck
+    last, §5); studs 22 mm longer than before, window sills still 1000
+    above the deck. Bottom plate 45 × 95, double top plate (single on
     the west wall).
   - Current layout: front wall `\ | window | /`. Back wall: two braced
     bays, the window, then a narrow bay with a brace pair (`<`). East wall `\ | /`
@@ -452,6 +461,7 @@ Newest first. Record the reasons, not only the numbers.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Deck edges: triple end joists at both gables, 45 × 45 ledgers on the long sill beams | The walls now stand on the beams, and the bottom plates cover almost all of the beams and end joists, so the deck edges needed their own bearing. Triple joists reuse the joist section; the ledgers fit between the joist hangers. |
 | 2026-12-05 | Floor deck laid last; walls stand on the sill beams and end joists | The site is remote and work will stop for months at a time. The floor deck is what suffers most from rain; without it the bare frame (Stop B) and the roofed frame with open walls (Stop C) can stand through a winter. No workshop, so walls are stick-built in place rather than assembled on the deck. |
 | 2026-11-25 | Window sill height stays 1000 above the floor deck | The owner is happy with it as modelled, and it has little effect on the rest of the design. |
 | 2026-11-25 | Roof pitch 4.2° (was 3°, suggested) | The owner's choice after seeing it in the model. Steeper fall drains the green roof better; with no overhangs the west door still fits (8 mm spare), at the cost of ~57 mm headroom at the front wall. |
@@ -480,8 +490,12 @@ Short notes on what was done and what's next, so work can be picked up later.
 
 - **2026-12-05:** Wrote [BUILD_SEQUENCE.md](BUILD_SEQUENCE.md) with stopping
   points A–D. Owner decided the floor deck goes in last. Model not changed
-  yet. **Next:** deck edge support (Q-FLR-4), then move the walls onto the
-  beams in the model; gutters (Q-ROOF-4).
+  yet.
+- **2026-12-05 (2):** Model updated: walls on the sill beams, triple end
+  joists, ledgers on the long sills, deck inset between the walls
+  (Q-FLR-4 ✅). Headroom and the height are unchanged. Only rods overlap
+  (through tubes and beams, as expected). Owner looked at two gutter options
+  (docs/gutter_options.md). **Next:** gutters (Q-ROOF-4).
 
 - **2026-11-25 (4):** Window sill height 1000 confirmed (Q-OPN-2b ✅).
   **Next:** gutters (Q-ROOF-4); the owner asked to be reminded of this.

@@ -183,16 +183,35 @@ def floor(m: Model, g: Geometry):
             note=f"under the sills across tubes 13-15; drill Ø{P.ROD_DIAMETER + 2} at rods")
     jt, jh = P.JOIST
     west = P.WEST_END_JOISTS * jt
-    xs = [c - jt / 2 for c in layout(west, P.LENGTH - jt, P.JOIST_SPACING)] + [P.LENGTH - jt]
+    east = P.LENGTH - P.EAST_END_JOISTS * jt
+    xs = [c - jt / 2 for c in layout(west, east, P.JOIST_SPACING)]
     for ya, yb in zip(rows, rows[1:]):
         for k in range(P.WEST_END_JOISTS):
+            note = ("west end: on the threshold beam, 5 mm packers" if k < 2 else
+                    "west end: screwed to the doubled joists, 10 mm on the threshold beam")
             m.block("floor/joist", k * jt, (k + 1) * jt, ya + w / 2, yb - w / 2, h - jh, h,
-                    material="treated", note="west end: on the threshold beam, 5 mm packers")
+                    material="treated", note=note)
         for x in xs:
             m.block("floor/joist", x, x + jt, ya + w / 2, yb - w / 2, h - jh, h, material="treated",
                     note="joist hangers both ends")
+        for k in range(P.EAST_END_JOISTS):
+            m.block("floor/joist", east + k * jt, east + (k + 1) * jt, ya + w / 2, yb - w / 2,
+                    h - jh, h, material="treated",
+                    note="east end: plies screwed together, triple-width hangers")
+    # ledgers for the deck edge on the inside of the front and back sills,
+    # between the joists
+    lw, lh = P.DECK_LEDGER
+    joists = [(0, west)] + [(x, x + jt) for x in xs] + [(east, P.LENGTH)]
+    for y0, y1 in ((w, w + lw), (P.WIDTH - w - lw, P.WIDTH - w)):
+        for (_, a), (b, _) in zip(joists, joists[1:]):
+            m.block("floor/ledger", a, b, y0, y1, h - lh, h, axis="x", material="treated",
+                    note="deck edge bearing; cut to clear the joist hangers")
+    # The deck is laid last, between the walls. It is tiled on the full-frame
+    # 610 grid and clipped to the inside, so sheet ends still land on joists.
     for a, b, c, d in tiles(0, P.LENGTH, 0, P.WIDTH, *P.FLOOR_SHEET[:2]):
-        m.sheet("floor/deck", a, b, c, d, h, P.FLOOR_SHEET[2])
+        a, b, c, d = max(a, T), min(b, P.LENGTH - T), max(c, T), min(d, P.WIDTH - T)
+        if b - a > 1 and d - c > 1:
+            m.sheet("floor/deck", a, b, c, d, h, P.FLOOR_SHEET[2])
 
 
 # --------------------------------------------------------------------------
@@ -228,7 +247,7 @@ def wall(m: Model, w: Wall, g: Geometry):
     braces (brace pairs in narrow bays), a few intermediate studs."""
     grp = f"wall-{w.name}"
     L = w.length
-    z_bot = g.deck_top
+    z_bot = P.SILL[1]  # the walls stand on the sill beams; the deck goes in later
     zb = z_bot + PLY  # top of the bottom plate
     slope = (w.top(L) - w.top(0)) / L
     vplate = PLY * math.sqrt(1 + slope**2)  # vertical thickness of one sloped plate
@@ -280,16 +299,10 @@ def wall(m: Model, w: Wall, g: Geometry):
             a, b = o.pos - o.width / 2, o.pos + o.width / 2
             if a - PW < -1e-6 or b + PW > L + 1e-6:
                 m.warnings.append(f"{o.name}: does not fit in the {w.name} wall with its posts")
-            ro_bot = (P.SILL[1] if o.floor_cut else z_bot) + o.sill
+            ro_bot = (P.SILL[1] if o.floor_cut else g.deck_top) + o.sill
             ro_top = ro_bot + o.height
             members += [(a - PW, a, "post"), (b, b + PW, "post")]
             gaps.append((a, b))
-            if o.floor_cut:
-                cutter = w.loc * (Location((a, 0, P.SILL[1])) * Box(
-                    b - a, T, P.FLOOR_SHEET[2] + 1, align=(Align.MIN,) * 3))
-                for p in m.group("floor/deck"):
-                    if p.shape.bounding_box().overlaps(cutter.bounding_box()):
-                        p.cut(cutter)
             if o.unit == "byko-double":
                 byko_double_door(m, "door", a, b, ro_bot, open_deg=P.DOOR_OPEN)
             elif o.unit == "genua-550":
